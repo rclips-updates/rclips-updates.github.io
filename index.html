@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rclips · R Speed Edit</title>
+<title>R Editing</title>
 <meta name="description" content="Apps and scripts for video editors. Rclips: every clip of your character, cut automatically, in 100% original quality.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff3b5c'/%3E%3Cstop offset='1' stop-color='%23ff607a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-family='Segoe UI,Arial,sans-serif' font-size='38' font-weight='800' fill='%23fff' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
 <meta name="theme-color" content="#0b0b0c">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://getrclips.com/">
 <link rel="canonical" href="https://getrclips.com/">
-<meta property="og:site_name" content="Rclips">
+<meta property="og:site_name" content="R Editing">
 <meta property="og:title" content="Rclips: every clip of your character, cut automatically">
 <meta property="og:description" content="Apps and scripts for video editors. Rclips: every clip of your character, cut automatically, in 100% original quality.">
 <meta property="og:image" content="https://getrclips.com/rclips-promo-poster.jpg">
@@ -1028,6 +1028,137 @@ document.querySelectorAll('[data-checkout]').forEach(function (a) {
       }
     });
   });
+})();
+</script>
+<!-- ============ Sales effects (inspired by UI Moments, MIT) ============ -->
+<style>
+/* Toast */
+.fx-toast { position: fixed; left: 50%; bottom: 24px; z-index: 9999; transform: translate(-50%, 140%); opacity: 0;
+  display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 32px); padding: 13px 18px; border-radius: 14px;
+  background: #151517; border: 1px solid #222225; color: #fff; font-size: 15px; font-weight: 600;
+  box-shadow: 0 20px 50px -12px rgba(0,0,0,.8), 0 0 0 1px rgba(255,59,92,.12);
+  transition: transform .45s cubic-bezier(.2,.9,.2,1.1), opacity .3s; pointer-events: none; }
+.fx-toast.is-on { transform: translate(-50%, 0); opacity: 1; }
+.fx-toast__dot { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: #ff3b5c; }
+.fx-toast__dot svg { width: 13px; height: 13px; }
+/* Download ring inside the download button */
+.fx-dl-ring { display: inline-grid; place-items: center; width: 18px; height: 18px; }
+.fx-dl-ring circle { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round;
+  stroke-dasharray: 50.3; stroke-dashoffset: 50.3; transform: rotate(-90deg); transform-origin: center; animation: fx-ring .9s ease-out forwards; }
+.fx-dl-ring path { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 14; stroke-dashoffset: 14; animation: fx-tick .3s .85s ease-out forwards; }
+@keyframes fx-ring { to { stroke-dashoffset: 0; } }
+@keyframes fx-tick { to { stroke-dashoffset: 0; } }
+/* Launch offer: countdown + copy code */
+.fx-launch-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-top: 12px; }
+.fx-count { display: inline-flex; gap: 6px; font-variant-numeric: tabular-nums; }
+.fx-count span { min-width: 46px; padding: 6px 8px; border-radius: 10px; background: rgba(255,59,92,.12); border: 1px solid rgba(255,59,92,.3);
+  text-align: center; font-weight: 800; font-size: 17px; line-height: 1.1; color: #fff; }
+.fx-count small { display: block; font-size: 10px; font-weight: 600; letter-spacing: .06em; color: #ff8fa3; text-transform: uppercase; }
+.fx-code { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 10px; cursor: pointer;
+  border: 1px dashed rgba(255,59,92,.6); background: transparent; color: #fff; font: inherit; font-weight: 800; letter-spacing: .08em;
+  transition: background .2s, border-color .2s; }
+.fx-code:hover { background: rgba(255,59,92,.1); }
+.fx-code svg { width: 15px; height: 15px; }
+.fx-code.is-done { border-style: solid; border-color: #ff3b5c; }
+/* Plan cards slide in one after another */
+.fx-rise { opacity: 0; transform: translateY(26px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
+.fx-rise.is-in { opacity: 1; transform: none; }
+/* Shine across the "Best value" badge and the Lifetime button */
+.rc-plan--best .rc-plan__badge, .rc-plan__buy--solid { position: relative; overflow: hidden; }
+.rc-plan--best .rc-plan__badge::after, .rc-plan__buy--solid::before { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.45), transparent); animation: fx-shine 3.2s ease-in-out infinite; pointer-events: none; }
+@keyframes fx-shine { 0%, 55% { left: -60%; } 100% { left: 130%; } }
+@media (prefers-reduced-motion: reduce) {
+  .fx-rise { opacity: 1; transform: none; transition: none; }
+  .rc-plan--best .rc-plan__badge::after, .rc-plan__buy--solid::before { display: none; }
+  .fx-dl-ring circle, .fx-dl-ring path { animation: none; stroke-dashoffset: 0; }
+}
+</style>
+<script>
+(function () {
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var tick = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+  // Toast
+  var toast = document.createElement('div'), tt;
+  toast.className = 'fx-toast'; toast.setAttribute('role', 'status'); toast.setAttribute('aria-live', 'polite');
+  document.body.appendChild(toast);
+  function say(msg) {
+    toast.innerHTML = '<span class="fx-toast__dot">' + tick + '</span><span></span>';
+    toast.lastChild.textContent = msg;
+    toast.classList.add('is-on');
+    clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('is-on'); }, 3800);
+  }
+
+  // 1) Download button: ring fills, then a check, then a toast
+  document.querySelectorAll('a[href$="Rclips-Setup.exe"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      say('Download started. Open Rclips-Setup.exe when it finishes.');
+      if (!a.classList.contains('rc-how__cta') || a.dataset.busy) return;
+      a.dataset.busy = '1';
+      var icon = a.querySelector('svg'), keep = icon && icon.outerHTML;
+      if (icon) icon.outerHTML = '<svg class="fx-dl-ring" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M6 10.3l2.6 2.6L14 7.6"/></svg>';
+      setTimeout(function () {
+        var r = a.querySelector('.fx-dl-ring'); if (r && keep) r.outerHTML = keep;
+        delete a.dataset.busy;
+      }, 3200);
+    });
+  });
+
+  // 2) Buy buttons: tell people the checkout is opening
+  document.querySelectorAll('[data-checkout]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      if (/^https:\/\/buy\.polar\.sh\//.test(a.href)) say('Opening secure checkout…');
+    });
+  });
+
+  // 3) Launch offer: live countdown + copy the code
+  var banner = document.querySelector('.rc-launch.js-launch');
+  var L = window.LAUNCH;
+  if (banner && L && L.end && L.code) {
+    var end = new Date(L.end + 'T23:59:59+03:00').getTime();
+    if (end > Date.now()) {
+      var row = document.createElement('div');
+      row.className = 'fx-launch-row';
+      row.innerHTML = '<span class="fx-count" aria-label="Time left"></span>' +
+        '<button type="button" class="fx-code" title="Copy code"><span></span>' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button>';
+      row.querySelector('.fx-code span').textContent = L.code;
+      banner.appendChild(row);
+      var cEl = row.querySelector('.fx-count');
+      var draw = function () {
+        var s = Math.max(0, Math.floor((end - Date.now()) / 1000));
+        var parts = [[Math.floor(s / 86400), 'days'], [Math.floor(s % 86400 / 3600), 'hrs'], [Math.floor(s % 3600 / 60), 'min'], [s % 60, 'sec']];
+        cEl.innerHTML = parts.map(function (p) { return '<span>' + (p[0] < 10 ? '0' : '') + p[0] + '<small>' + p[1] + '</small></span>'; }).join('');
+        if (s === 0) clearInterval(iv);
+      };
+      draw(); var iv = setInterval(draw, 1000);
+      var btn = row.querySelector('.fx-code');
+      btn.addEventListener('click', function () {
+        var done = function () {
+          btn.classList.add('is-done'); say('Code ' + L.code + ' copied. It is also added at checkout for you.');
+          setTimeout(function () { btn.classList.remove('is-done'); }, 2500);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(L.code).then(done, done);
+        else done();
+      });
+    }
+  }
+
+  // 4) Plan cards rise in one after another
+  var cards = document.querySelectorAll('.rc-plans__cards .rc-plan');
+  if (!still && cards.length && 'IntersectionObserver' in window) {
+    cards.forEach(function (c, i) { c.classList.add('fx-rise'); c.style.transitionDelay = (i * 90) + 'ms'; });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var c = e.target; c.classList.add('is-in'); io.unobserve(c);
+        setTimeout(function () { c.style.transitionDelay = ''; c.classList.remove('fx-rise', 'is-in'); }, 1200);
+      });
+    }, { threshold: .15 });
+    cards.forEach(function (c) { io.observe(c); });
+  }
 })();
 </script>
 </body>

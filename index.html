@@ -31,7 +31,7 @@
   .top__in { max-width: 1240px; margin: 0 auto; height: 68px; padding: 0 24px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; }
   .top__in .logo { justify-self: start; }
   .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 19px; letter-spacing: -.01em; }
-  .logo__mark { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; font-size: 13px; font-weight: 800; letter-spacing: -.02em; color: #0b0b0c;
+  .logo__mark { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; font-size: 18px; font-weight: 800; letter-spacing: -.02em; color: #0b0b0c;
     background: linear-gradient(135deg, var(--red), var(--teal)); }
   .tabs { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.03); border: 1px solid var(--line); }
   .tab { cursor: pointer; text-decoration: none; font-size: 15px; font-weight: 500; color: var(--muted); padding: 8px 18px; border-radius: 999px;
@@ -137,7 +137,7 @@
   @media (max-width: 760px) {
     .top__in { gap: 10px; padding: 0 14px; grid-template-columns: auto 1fr; }
     .tabs { justify-self: end; }
-    .top .logo > span:last-child { display: none; }
+    .top .logo > span:not(.logo__mark) { display: none; }
     .tab { padding: 8px 13px; }
     .tab small { display: none; }
     .top__cta { padding: 9px 13px; font-size: 13px; }

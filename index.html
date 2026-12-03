@@ -904,5 +904,131 @@ document.querySelectorAll('[data-checkout]').forEach(function (a) {
   });
 })();
 </script>
+<!-- ============ UI effects (inspired by UI Moments, MIT) ============ -->
+<style>
+/* Ripple on buttons */
+.fx-ripple { position: relative; overflow: hidden; }
+.fx-ripple__wave { position: absolute; border-radius: 50%; pointer-events: none; transform: scale(0);
+  background: rgba(255,255,255,.35); animation: fx-ripple .6s ease-out forwards; }
+@keyframes fx-ripple { to { transform: scale(1); opacity: 0; } }
+/* Cursor glow on plan cards */
+.rc-plan { --mx: 50%; --my: 0%; }
+.rc-plan.fx-glow::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(260px circle at var(--mx) var(--my), rgba(255,59,92,.14), transparent 70%);
+  opacity: 0; transition: opacity .3s; }
+.rc-plan.fx-glow:hover::after { opacity: 1; }
+/* Odometer digits for the download count */
+.fx-odo { display: inline-flex; vertical-align: bottom; }
+.fx-odo__d { display: inline-block; height: 1.25em; line-height: 1.25em; overflow: hidden; }
+.fx-odo__s { display: flex; flex-direction: column; transition: transform 1.4s cubic-bezier(.2,.8,.2,1); }
+.fx-odo__s > span { height: 1.25em; }
+/* FAQ: smooth open/close + arrow */
+.rc-faq details { overflow: hidden; }
+.rc-faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.rc-faq summary::-webkit-details-marker { display: none; }
+.rc-faq summary::after { content: ""; flex: none; width: 9px; height: 9px; margin-right: 4px; border-right: 2px solid var(--red); border-bottom: 2px solid var(--red);
+  transform: rotate(45deg) translateY(-3px); transition: transform .3s; }
+.rc-faq details[open] summary::after { transform: rotate(-135deg) translateY(-3px); }
+@media (prefers-reduced-motion: reduce) {
+  .fx-odo__s { transition: none; }
+  .fx-ripple__wave { display: none; }
+}
+</style>
+<script>
+(function () {
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia && matchMedia('(pointer: fine)').matches;
+
+  // 1) Ripple where you press a button
+  document.querySelectorAll('.rc-how__cta, .rc-plan__buy, .btn').forEach(function (b) {
+    b.classList.add('fx-ripple');
+    b.addEventListener('pointerdown', function (e) {
+      if (still) return;
+      var r = b.getBoundingClientRect(), s = Math.max(r.width, r.height) * 2.2;
+      var w = document.createElement('span');
+      w.className = 'fx-ripple__wave';
+      w.style.width = w.style.height = s + 'px';
+      w.style.left = (e.clientX - r.left - s / 2) + 'px';
+      w.style.top = (e.clientY - r.top - s / 2) + 'px';
+      b.appendChild(w);
+      setTimeout(function () { w.remove(); }, 700);
+    });
+  });
+
+  // 2) Download button gently follows the mouse (magnet)
+  var cta = document.querySelector('.rc-how__cta');
+  if (cta && fine && !still) {
+    cta.addEventListener('pointermove', function (e) {
+      var r = cta.getBoundingClientRect();
+      var x = (e.clientX - r.left - r.width / 2) / r.width, y = (e.clientY - r.top - r.height / 2) / r.height;
+      cta.style.transform = 'translate(' + (x * 10).toFixed(1) + 'px,' + (y * 8 - 2).toFixed(1) + 'px)';
+    });
+    cta.addEventListener('pointerleave', function () { cta.style.transform = ''; });
+  }
+
+  // 3) Soft red light follows the mouse on the plan cards
+  if (fine) document.querySelectorAll('.rc-plan').forEach(function (c) {
+    if (getComputedStyle(c).position === 'static') c.style.position = 'relative';
+    c.classList.add('fx-glow');
+    c.addEventListener('pointermove', function (e) {
+      var r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  // 4) Download count rolls up like an odometer
+  function odo(el) {
+    var m = (el.textContent || '').match(/^([\d,]+)(.*)$/);
+    if (!m) return;
+    var digits = m[1], rest = m[2], html = '<span class="fx-odo" aria-hidden="true">';
+    for (var i = 0; i < digits.length; i++) {
+      var ch = digits[i];
+      if (!/\d/.test(ch)) { html += '<span>' + ch + '</span>'; continue; }
+      html += '<span class="fx-odo__d"><span class="fx-odo__s" data-d="' + ch + '">';
+      for (var k = 0; k <= 9; k++) html += '<span>' + k + '</span>';
+      html += '</span></span>';
+    }
+    html += '</span>';
+    el.setAttribute('aria-label', el.textContent);
+    el.dataset.fx = '1';
+    el.innerHTML = html + '<span>' + rest + '</span>';
+    var roll = function () {
+      el.querySelectorAll('.fx-odo__s').forEach(function (s) { s.style.transform = 'translateY(-' + (+s.dataset.d * 1.25) + 'em)'; });
+    };
+    if (still || !('IntersectionObserver' in window)) return roll();
+    var io = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { setTimeout(roll, 150); io.disconnect(); }
+    });
+    io.observe(el);
+  }
+  document.querySelectorAll('.js-dl').forEach(function (el) {
+    if (el.textContent && !el.dataset.fx) odo(el);
+    new MutationObserver(function () {
+      if (!el.dataset.fx && el.textContent) odo(el);
+    }).observe(el, { childList: true, characterData: true, subtree: true });
+  });
+
+  // 5) FAQ opens and closes smoothly
+  if (!still) document.querySelectorAll('.rc-faq details').forEach(function (d) {
+    var s = d.querySelector('summary'), busy = false;
+    s.addEventListener('click', function (e) {
+      if (busy || !d.animate) return;
+      e.preventDefault(); busy = true;
+      var start = d.offsetHeight;
+      if (d.open) {
+        var end = s.offsetHeight + parseFloat(getComputedStyle(d).paddingTop) + parseFloat(getComputedStyle(d).paddingBottom) + 2;
+        var a = d.animate({ height: [start + 'px', end + 'px'] }, { duration: 260, easing: 'ease-out' });
+        a.onfinish = function () { d.open = false; busy = false; };
+      } else {
+        d.open = true;
+        var full = d.offsetHeight;
+        var b = d.animate({ height: [start + 'px', full + 'px'] }, { duration: 300, easing: 'ease-out' });
+        b.onfinish = function () { busy = false; };
+      }
+    });
+  });
+})();
+</script>
 </body>
 </html>

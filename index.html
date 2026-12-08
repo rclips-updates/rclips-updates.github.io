@@ -3,26 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>R Editing</title>
+<title>Rclips: every clip of your character, cut automatically | R Editing</title>
 <meta name="description" content="Apps and scripts for video editors. Rclips: every clip of your character, cut automatically, in 100% original quality.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff3b5c'/%3E%3Cstop offset='1' stop-color='%23ff607a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-family='Segoe UI,Arial,sans-serif' font-size='38' font-weight='800' fill='%23fff' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0b0b0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rediting.com/">
 <link rel="canonical" href="https://rediting.com/">
 <meta property="og:site_name" content="R Editing">
 <meta property="og:title" content="Rclips: every clip of your character, cut automatically">
 <meta property="og:description" content="Apps and scripts for video editors. Rclips: every clip of your character, cut automatically, in 100% original quality.">
-<meta property="og:image" content="https://rediting.com/rclips-promo-poster.jpg">
+<meta property="og:image" content="https://rediting.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rclips: every clip of your character, cut automatically. Free for Windows.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Rclips: every clip of your character, cut automatically">
 <meta name="twitter:description" content="Apps and scripts for video editors. Rclips: every clip of your character, cut automatically, in 100% original quality.">
-<meta name="twitter:image" content="https://rediting.com/rclips-promo-poster.jpg">
+<meta name="twitter:image" content="https://rediting.com/og-image.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Rclips","description":"Rclips finds every face in an episode and exports each character's shots in 100% original quality.","url":"https://rediting.com/","downloadUrl":"https://github.com/rclips-updates/rclips-releases/releases/latest/download/Rclips-Setup.exe","image":"https://rediting.com/og-image.jpg","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"2.6.0","publisher":{"@type":"Organization","name":"R Editing","url":"https://rediting.com/","logo":"https://rediting.com/icon-512.png"},"offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Pro Monthly","price":"3.99","priceCurrency":"USD"},{"@type":"Offer","name":"Pro Yearly","price":"19.99","priceCurrency":"USD"},{"@type":"Offer","name":"Pro Lifetime","price":"49.99","priceCurrency":"USD"}]}</script>
 <style>
   :root { --bg:#0b0b0c; --line:#222225; --text:#ffffff; --muted:#8a8a90; --red:#ff3b5c; --teal:#ff607a; }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin:0; background:var(--bg); color:var(--text); font-family:"Outfit","Segoe UI",system-ui,-apple-system,sans-serif; -webkit-font-smoothing:antialiased; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:"Schibsted Grotesk","Segoe UI",system-ui,-apple-system,sans-serif; -webkit-font-smoothing:antialiased; }
   a { color: inherit; }
 
   /* Top bar */
@@ -160,7 +169,7 @@
     --rc-teal: #ff607a;
     position: relative;
     color: var(--rc-text);
-    font-family: "Outfit", "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-family: "Schibsted Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
     background:
       radial-gradient(60% 40% at 0% 0%, rgba(150,30,45,.35), transparent 70%),
       radial-gradient(50% 40% at 100% 100%, rgba(196,49,75,.30), transparent 70%),
@@ -438,6 +447,7 @@
     <p>In 100% original quality. Free for Windows.</p>
     <p class="js-dl" hidden style="margin:10px 0 0;font-size:14px;opacity:.7"></p>
     <div class="app-hero__btns">
+      <a class="btn btn--red" href="https://github.com/rclips-updates/rclips-releases/releases/latest/download/Rclips-Setup.exe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>Download free for Windows</a>
       <a class="btn btn--ghost" href="#how-it-works">See how it works</a>
     </div>
     <div class="promo" id="promo">
@@ -604,7 +614,7 @@
     </div>
 
     <!-- Step 10: Free and Pro -->
-    <div class="rc-plans" id="rc-step-10">
+    <div class="rc-plans" id="plans">
       <div>
         <span class="rc-how__eyebrow">Free and Pro</span>
         <h3 class="rc-plans__title">Same original quality on every plan</h3>

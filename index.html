@@ -518,7 +518,7 @@ a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px
     });
   }
   // Terms and privacy open on #terms / #privacy
-  const openLegal = () => { const el = document.querySelector(location.hash); if (el && el.classList.contains('legal')) el.scrollIntoView(); };
+  const openLegal = () => { if (!/^#[\w-]+$/.test(location.hash)) return; const el = document.getElementById(location.hash.slice(1)); if (el && el.classList.contains('legal')) el.scrollIntoView(); };
   window.addEventListener('hashchange', openLegal); openLegal();
 }
 </script>

@@ -7,7 +7,7 @@
 <meta name="description" content="Apps and scripts for video editors. Rclips: every clip of your character, cut automatically, in 100% original quality.">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#0b0b0c">
+<meta name="theme-color" content="#070708">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rediting.com/">
 <link rel="canonical" href="https://rediting.com/">
@@ -25,315 +25,518 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Rclips","description":"Rclips finds every face in an episode and exports each character's shots in 100% original quality.","url":"https://rediting.com/","downloadUrl":"https://github.com/rclips-updates/rclips-releases/releases/latest/download/Rclips-Setup.exe","image":"https://rediting.com/og-image.jpg","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"2.6.0","publisher":{"@type":"Organization","name":"R Editing","url":"https://rediting.com/","logo":"https://rediting.com/icon-512.png"},"offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Pro Monthly","price":"3.99","priceCurrency":"USD"},{"@type":"Offer","name":"Pro Yearly","price":"19.99","priceCurrency":"USD"},{"@type":"Offer","name":"Pro Lifetime","price":"49.99","priceCurrency":"USD"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-/* Hallmark · shape: Workbench · genre: atmospheric · theme: custom (DESIGN.md, locked) · job: try · idea: "a tour of Rclips at work, one real screen per section" · vibe: "dark cinematic editing bay, one red signal"
- * paper: #0b0b0c · accent: #ff3b5c · display: Schibsted Grotesk 700 · body: Schibsted Grotesk 400 (picked by the user from four trials) · hero: Stage, head on 5 columns, video below, the picked character and its export panel on 7 · nav: edge-aligned, wordmark and two actions · footer: mast, the wordmark over the links · imagery: screenshots 8 (Rclips 2.6.0, the user's own) · signature: the real Rclips window with one character picked, 133 shots ready to export
- * axes: dark/grotesk-sans/chromatic-red · posture: Restrained · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: P, a tool page with no argument; the comparison table says plainly what the scrubbing costs */
-/* Hallmark · waive 78 · section heads at 36px, the RED scale in DESIGN.md · Rclips captures carry each section */
-/* Hallmark · dismissed 58 · the FAQ, buying steps and the legal pages carried over from the live site are reference text, the legal pages hidden until opened */
-/* Hallmark · dismissed 41 · the red buttons set 19px bold, large text at 3.3:1 against the lighter gradient stop, above 3:1 */
-/* Hallmark · answered F4 · the close repeats the hero's one action, Download for Windows, nothing new is filled */
-/* VOICE occasion, a quiet editing bay
-   IDEA the Rclips window itself, walked through screen by screen
-   PICTURE real Rclips 2.6.0 captures, the character cards first
-   COLOUR near-black ground, white ink, one red signal per view
-   TYPE Schibsted Grotesk throughout, 700 heads, 400 body (the user's pick)
-   LAYOUT laptop: head left, capture bleeding right; phone: head, capture, buttons */
-:root {
-  color-scheme: dark;
-  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
-  --text-sm: 0.875rem; --text-md: 1rem; --text-lead: clamp(1.0625rem, 0.3vw + 1rem, 1.25rem); --text-title: 1.375rem;
-  --text-section: clamp(1.875rem, 1.2vw + 1.25rem, 2.25rem); --text-display: clamp(2.5rem, 3.6vw + 1rem, 4.25rem); --text-mast: clamp(3.5rem, 9vw, 8.5rem);
-  --ease-out: cubic-bezier(.2, .8, .2, 1); --dur-micro: 120ms; --dur-short: 150ms;
-  --container: 1328px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px;
-  --z-sticky-nav: 300;
-  --color-paper: #0b0b0c; --color-paper-2: #111113; --color-paper-3: #141416; --color-input: #151517;
-  --color-ink: #f4f4f6; --color-ink-2: #c9c9ce; --color-muted: #8a8a90; --color-dim: #6d6d73;
-  --color-rule: #222225; --color-accent: #ff3b5c; --color-accent-dark: #c4314b; --color-accent-ink: #fff7f8; --color-focus: #ff607a;
-  --bloom: rgba(255, 59, 92, .10); --select: rgba(255, 59, 92, .3); --accent-40: rgba(255, 59, 92, .4); --shot-edge: rgba(255, 255, 255, .07);
-  --font-display: "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif; --font-body: "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif; --w-display: 700; --stretch-display: 100%; --track-display: -0.03em; --scale-display: 1.02;
-  --radius-card: 14px; --radius-btn: 10px; --radius-pill: 999px;
-}
+/* R Editing home, December 2026: no screenshots, the app is drawn in code and the visitor can try it. Colours and type from DESIGN.md. */
+:root { color-scheme: dark; --bg: #070708; --bg2: #0b0b0c; --card: #0f0f11; --card2: #111113; --input: #151517; --line: #222225; --line2: #2c2c31;
+  --ink: #fff; --ink2: #c8c8ce; --soft: #a6a6ad; --muted: #8a8a90; --red: #ff3b5c; --red-d: #c4314b; --red-s: #ff8ea0; --green: #3ddc84;
+  --grad: linear-gradient(135deg, #ff3b5c, #c4314b); --ease: cubic-bezier(.2, .8, .2, 1); --wrap: 1200px; --pad: 24px; }
 *, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; scrollbar-color: var(--line) var(--bg); }
 html, body { overflow-x: clip; }
-html { scroll-padding-top: var(--space-3xl); scrollbar-color: var(--color-rule) var(--color-paper); }
-body { margin: 0; color: var(--color-ink); font: 400 var(--text-md)/1.6 var(--font-body); -webkit-font-smoothing: antialiased;
-  background: radial-gradient(42rem 30rem at 82% 18%, var(--bloom), transparent 70%) fixed, radial-gradient(36rem 26rem at 10% 92%, var(--bloom), transparent 70%) fixed, var(--color-paper); }
-::selection { background: var(--select); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.6 "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+::selection { background: rgba(255, 59, 92, .35); }
 [hidden] { display: none !important; }
-.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: var(--w-display); font-stretch: var(--stretch-display); letter-spacing: var(--track-display); line-height: 1.1; font-synthesis: none; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
-h1 { font-size: calc(var(--text-display) * var(--scale-display)); max-width: 14ch; line-height: 1.02; }
-h2 { font-size: calc(var(--text-section) * var(--scale-display)); max-width: 24ch; }
-h3 { font-size: var(--text-title); }
-p { margin: 0; text-wrap: pretty; }
-img { max-width: 100%; height: auto; display: block; }
-a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px; }
-.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
-.lead { font-size: var(--text-lead); color: var(--color-ink-2); max-width: 44ch; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 48px; padding: 0 var(--space-lg); border-radius: var(--radius-btn); border: 1px solid transparent; font: 600 var(--text-md)/1 var(--font-body); white-space: nowrap; text-decoration: none; cursor: pointer; transition: filter var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
-.btn--red { font-size: 1.1875rem; font-weight: 700; background: linear-gradient(135deg, var(--color-accent), var(--color-accent-dark)); color: var(--color-accent-ink); }
-.btn--red:hover { filter: brightness(1.1); }
-.btn--ghost { background: transparent; border-color: var(--color-rule); color: var(--color-ink-2); }
-.btn--ghost:hover { background: var(--color-paper-3); color: var(--color-ink); }
-.btn:active { transform: scale(.98); }
-.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
-.btn svg { width: 20px; height: 20px; flex-shrink: 0; }
-.shot { margin: 0; }
-.shot img { width: 100%; border-radius: var(--radius-card); outline: 1px solid var(--shot-edge); outline-offset: -1px; background: var(--color-paper-3); }
-.shot figcaption, .note { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); max-width: 60ch; }
-@media (max-width: 60rem) { :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; } }
-@media (max-width: 40rem) { :root { --gutter: 16px; --section-gap-s: 56px; --section-gap: 72px; --gap-columns: 16px; } }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:focus-visible { outline: 2px solid #ff607a; outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { letter-spacing: -0.04em; line-height: 1.02; text-wrap: balance; font-synthesis: none; }
+h2 { font-size: clamp(2.25rem, 4.2vw, 4rem); font-weight: 800; }
+h3 { font-size: 1.625rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+p { text-wrap: pretty; }
+a { color: inherit; text-underline-offset: .18em; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.wrap { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: var(--pad); }
+.soft { color: var(--soft); }
+.kicker { font-size: .875rem; font-weight: 600; color: var(--red-s); margin-bottom: 12px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 24px; border-radius: 12px; border: 1px solid transparent; font-weight: 600; white-space: nowrap; text-decoration: none; transition: filter .15s var(--ease), transform .12s var(--ease), background-color .15s var(--ease), border-color .15s var(--ease); }
+.btn svg { width: 20px; height: 20px; flex: none; }
+.btn:hover { filter: brightness(1.14); }
+.btn:active { transform: scale(.97); }
+.btn--red { background: var(--grad); color: #fff; font-weight: 700; box-shadow: 0 12px 50px rgba(255, 59, 92, .42), inset 0 1px 0 rgba(255, 255, 255, .25); }
+.btn--ghost { border-color: #303035; background: rgba(20, 20, 22, .7); color: #e4e4e7; }
+.btn--white { background: #fff; color: #0b0b0c; font-weight: 700; border-radius: 999px; min-height: 44px; padding: 0 18px; font-size: .875rem; }
+.btn--lg { min-height: 58px; padding: 0 30px; font-size: 1.125rem; border-radius: 14px; }
+.btn[disabled] { opacity: .45; cursor: not-allowed; filter: none; box-shadow: none; }
+.link { background: none; border: 0; padding: 0; color: var(--red-s); text-decoration: underline; text-underline-offset: .18em; }
+.prog { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 400; background: var(--grad); transform-origin: 0 50%; transform: scaleX(0); }
+.offer { margin: 0; padding: 10px var(--pad); text-align: center; font-size: .875rem; background: linear-gradient(90deg, rgba(255, 59, 92, .08), rgba(255, 59, 92, .22), rgba(255, 59, 92, .08)); border-bottom: 1px solid rgba(255, 59, 92, .3); }
+.offer a { font-weight: 600; white-space: nowrap; }
+
+/* nav */
+.nav { position: sticky; top: 12px; z-index: 300; width: calc(100% - 32px); max-width: 780px; margin: 12px auto 0; padding: 8px 8px 8px 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border: 1px solid #26262a; border-radius: 999px; background: rgba(14, 14, 16, .84); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.mark { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; }
+.mark b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--grad); font-weight: 800; font-size: .9375rem; }
+.nav__end { display: flex; align-items: center; gap: 24px; font-size: .875rem; }
+.nav__end a:not(.btn) { color: #b4b4ba; text-decoration: none; white-space: nowrap; }
+.nav__end a:not(.btn):hover { color: #fff; }
+
+/* hero */
+.hero { position: relative; padding: clamp(56px, 8vw, 96px) 0 clamp(72px, 9vw, 120px); }
+.hero__bg { position: absolute; inset: -90px 0 0; pointer-events: none; overflow: hidden; }
+.hero__grid { position: absolute; inset: 0; background-image: linear-gradient(#17171a 1px, transparent 1px), linear-gradient(90deg, #17171a 1px, transparent 1px); background-size: 72px 72px; -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 30%, #000 20%, transparent 75%); mask-image: radial-gradient(ellipse 70% 55% at 50% 30%, #000 20%, transparent 75%); }
+.hero__glow { position: absolute; left: 50%; top: 58%; width: 1300px; height: 820px; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(255, 59, 92, .34), rgba(255, 59, 92, .08) 55%, transparent); animation: breathe 7s ease-in-out infinite; }
+.beam { position: absolute; border-radius: 4px; animation: beam 10s ease-in-out infinite alternate; }
+.hero__text { position: relative; text-align: center; }
+.pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border: 1px solid #2a2a2e; border-radius: 999px; background: rgba(20, 20, 22, .8); font-size: .8125rem; color: var(--ink2); }
+.pill i { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
+h1 { margin: 28px auto 0; max-width: 11.5ch; font-size: clamp(3rem, 8.2vw, 7rem); font-weight: 900; letter-spacing: -0.05em; line-height: .96; }
+.w { display: inline-block; animation: wd .9s var(--ease) both; }
+.cut { position: relative; color: var(--red); text-shadow: 0 0 60px rgba(255, 59, 92, .55); }
+.cut::after { content: ""; position: absolute; left: -6%; right: -6%; top: 54%; height: .045em; background: var(--bg); transform-origin: left; rotate: -4deg; animation: slice .5s 1.1s var(--ease) both; }
+.hero__lead { margin: 28px auto 0; max-width: 34rem; font-size: clamp(1.0625rem, 1.2vw + .75rem, 1.3125rem); line-height: 1.5; color: #b4b4ba; }
+.hero__acts { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.hero__note { margin-top: 20px; font-size: .875rem; color: var(--muted); }
+.hero__note .js-dl::before { content: " · "; }
+.phone { margin-top: 10px; font-size: .875rem; color: var(--soft); }
+
+/* live demo */
+.demo { position: relative; margin-top: clamp(48px, 6vw, 76px); transform-origin: 50% 0; }
+.win { border: 1px solid var(--line2); border-radius: 20px; background: linear-gradient(180deg, #151517, #0d0d0f); box-shadow: 0 60px 160px rgba(0, 0, 0, .7), 0 0 90px rgba(255, 59, 92, .16), inset 0 1px 0 rgba(255, 255, 255, .06); max-width: 1080px; margin-inline: auto; text-align: left; }
+.win__bar { display: flex; align-items: center; gap: 8px; padding: 14px 18px; border-bottom: 1px solid var(--line); font-size: .8125rem; color: var(--muted); }
+.win__bar i { width: 10px; height: 10px; border-radius: 50%; background: #2e2e33; }
+.win__bar b { margin-left: 10px; color: #e4e4e7; }
+.tag { margin-left: auto; padding: 4px 11px; border-radius: 999px; background: rgba(255, 59, 92, .14); color: var(--red-s); font-weight: 600; white-space: nowrap; }
+.steps { list-style: none; margin: 0; padding: 14px 18px; display: flex; flex-wrap: wrap; gap: 8px 10px; border-bottom: 1px solid var(--line); background: #0c0c0e; }
+.steps li { display: flex; align-items: center; gap: 8px; padding: 7px 14px 7px 7px; border-radius: 999px; border: 1px solid var(--line); font-size: .875rem; font-weight: 600; color: var(--muted); transition: all .25s var(--ease); }
+.steps li b { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--input); font-size: .75rem; }
+.steps li.now { color: #fff; border-color: var(--red); background: rgba(255, 59, 92, .12); box-shadow: 0 0 24px rgba(255, 59, 92, .25); }
+.steps li.now b { background: var(--red); }
+.steps li.ok { color: var(--ink2); }
+.steps li.ok b { background: var(--green); color: #06240f; font-size: 0; }
+.steps li.ok b::after { content: "✓"; font-size: .8125rem; }
+.win__body { padding: 20px; }
+.scan { position: relative; display: flex; gap: 3px; height: 38px; }
+.scan span { flex: 1; border-radius: 4px; background: #232327; }
+.scan .hit { animation: hit 6s linear infinite both; }
+.scan em { position: absolute; top: -6px; bottom: -6px; left: 40%; width: 2px; background: #fff; box-shadow: 0 0 14px #fff, 0 0 34px var(--red); animation: ph 6s linear infinite; }
+.demo__cols { margin-top: 20px; display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 20px; }
+.lbl { font-size: .75rem; color: var(--muted); }
+.faces { display: flex; flex-direction: column; gap: 8px; padding: 8px; margin: -8px; border-radius: 16px; }
+.face { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 10px; text-align: left; border-radius: 12px; border: 1px solid #26262a; background: transparent; font-size: .875rem; font-weight: 600; transition: border-color .15s, background-color .15s, transform .12s; }
+.face:hover { border-color: rgba(255, 59, 92, .5); transform: translateX(3px); }
+.face[aria-pressed="true"] { border-color: rgba(255, 59, 92, .65); background: rgba(255, 59, 92, .1); }
+.av { position: relative; width: 34px; height: 34px; border-radius: 50%; overflow: hidden; flex: none; }
+.av::before, .av::after { content: ""; position: absolute; border-radius: 50%; background: rgba(7, 7, 8, .5); }
+.av::before { left: 30%; top: 20%; width: 40%; height: 40%; }
+.av::after { left: 12%; top: 66%; width: 76%; height: 70%; }
+.shots__head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; margin-bottom: 10px; font-size: .8125rem; color: #b4b4ba; }
+.shots__head b { color: #fff; }
+.grid { position: relative; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; min-height: 190px; align-content: start; }
+.tile { position: relative; padding: 0; aspect-ratio: 16 / 10; border-radius: 8px; overflow: hidden; border: 1px solid rgba(255, 59, 92, .6); background: linear-gradient(135deg, var(--c, #2a2a2e), #101012); transition: opacity .2s, transform .15s, border-color .2s; }
+.tile:hover { transform: scale(1.07); z-index: 1; }
+.tile.off { opacity: .3; border-color: #26262a; }
+.tile.in { animation: pop .45s var(--ease) both; }
+.tile i { position: absolute; border-radius: 50%; aspect-ratio: 1; background: rgba(255, 255, 255, .13); }
+.tile i + i { background: rgba(255, 255, 255, .08); }
+.tile small { position: absolute; left: 6px; bottom: 3px; font-size: .625rem; color: var(--ink2); }
+.tile u { position: absolute; right: 5px; top: 5px; width: 14px; height: 14px; border-radius: 50%; background: var(--red); display: grid; place-items: center; font-size: .5625rem; font-weight: 800; text-decoration: none; }
+.tile.off u { display: none; }
+.ghost { aspect-ratio: 16 / 10; border-radius: 8px; background: #17171a; border: 1px solid #1f1f23; }
+.grid__hint { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 12px; }
+.grid__hint span { padding: 12px 20px; border-radius: 999px; background: rgba(7, 7, 8, .88); border: 1px solid var(--red); font-weight: 600; box-shadow: 0 0 30px rgba(255, 59, 92, .3); }
+.tools { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.fchip { min-height: 44px; padding: 0 15px; border-radius: 999px; border: 1px solid #26262a; background: var(--input); color: #b4b4ba; font-size: .8125rem; font-weight: 600; transition: all .15s; }
+.fchip:hover:not([disabled]) { border-color: rgba(255, 59, 92, .5); color: #fff; }
+.fchip[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: #fff; }
+.fchip[disabled] { opacity: .45; cursor: not-allowed; }
+.tools .btn { margin-left: auto; min-height: 46px; padding: 0 22px; font-size: .875rem; border-radius: 10px; }
+.coach { animation: coach 1.6s ease-in-out infinite; }
+.out { margin-top: 14px; }
+.meter { height: 8px; border-radius: 8px; background: #1c1c20; overflow: hidden; }
+.meter span { display: block; height: 100%; border-radius: 8px; background: linear-gradient(90deg, #c4314b, #ff3b5c); animation: bar 1.8s var(--ease) both; }
+.okbox { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-radius: 12px; border: 1px solid rgba(61, 220, 132, .4); background: rgba(61, 220, 132, .08); color: #7be8ab; font-size: .875rem; font-weight: 600; animation: pop .4s var(--ease) both; }
+.okbox .btn { min-height: 44px; padding: 0 18px; font-size: .875rem; }
+.demo__cap { margin-top: 16px; text-align: center; font-size: .8125rem; color: var(--muted); }
+
+/* film strip */
+.strip { padding: 8px 0 24px; display: flex; flex-direction: column; gap: 14px; overflow: hidden; }
+.strip div { display: flex; gap: 14px; width: max-content; }
+.strip span { display: grid; place-items: center; width: clamp(160px, 17vw, 250px); aspect-ratio: 250 / 132; border-radius: 14px; border: 1px solid var(--line); font-size: clamp(1rem, 1.6vw, 1.5rem); font-weight: 800; letter-spacing: -0.02em; }
+.strip .r { background: linear-gradient(135deg, #ff3b5c, #a3283f); border-color: #ff607a; }
+
+/* sections */
+.sec { padding-block: clamp(72px, 10vw, 128px); }
+.cards3 { margin-top: 56px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.sp { position: relative; border: 1px solid var(--line); border-radius: 20px; background: var(--card); padding: clamp(22px, 2.4vw, 32px); transition: border-color .2s, transform .2s; }
+.sp::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(440px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 59, 92, .17), transparent 62%); }
+.sp:hover::before { opacity: 1; }
+.sp:hover { border-color: rgba(255, 59, 92, .4); transform: translateY(-3px); }
+.sp > * { position: relative; }
+.sp p { margin-top: 8px; color: var(--soft); }
+.viz { height: 190px; border-radius: 14px; background: #0a0a0b; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; font-size: .8125rem; color: #b4b4ba; }
+.viz--dash { border: 1.5px dashed #3a3a40; }
+.viz--pad { align-items: stretch; padding: 28px; gap: 14px; }
+.drop { display: flex; flex-direction: column; align-items: center; gap: 8px; animation: drop 3s ease-out infinite; }
+.ring { animation: ring 3s var(--ease) infinite; }
+.loop { animation: bar 3s var(--ease) infinite; }
+.no { margin-top: 24px; font-size: 3.5rem; line-height: 1; font-weight: 900; letter-spacing: -0.04em; color: #5c5c63; }
+.no--red { color: var(--red); }
+.no + h3 { margin-top: 10px; }
+.minis { display: flex; flex-wrap: wrap; gap: 6px; }
+.minis span, .chips li { padding: 4px 10px; border-radius: 999px; background: var(--input); color: var(--soft); font-size: .75rem; }
+
+.num { position: relative; padding-block: clamp(72px, 9vw, 110px); text-align: center; }
+.num::before { content: ""; position: absolute; left: 50%; top: 50%; width: 1000px; height: 560px; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(255, 59, 92, .22), transparent); pointer-events: none; }
+.num b { position: relative; display: block; font-size: clamp(10rem, 26vw, 21rem); line-height: .86; font-weight: 900; letter-spacing: -0.07em; font-variant-numeric: tabular-nums; background: linear-gradient(180deg, #ff7b92, #ff3b5c 45%, #8f2236); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 70px rgba(255, 59, 92, .4)); }
+.num p { position: relative; margin: 20px auto 0; max-width: 34rem; font-size: clamp(1.125rem, 1.4vw + .75rem, 1.625rem); line-height: 1.35; color: #e4e4e7; }
+
+.vs h2 { text-align: center; max-width: 18ch; margin-inline: auto; }
+.vs h2 span { color: var(--muted); }
+.vs__grid { margin: 52px auto 0; max-width: 1050px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.vs__card { border: 1px solid var(--line); border-radius: 20px; background: #0d0d0f; padding: clamp(22px, 2.4vw, 32px); }
+.vs__card--us { border-color: rgba(255, 59, 92, .5); background: linear-gradient(180deg, rgba(255, 59, 92, .09), #0d0d0f 55%); box-shadow: 0 0 60px rgba(255, 59, 92, .14); }
+.vs__card h3 { font-size: .875rem; font-weight: 600; letter-spacing: 0; color: var(--muted); }
+.vs__card--us h3 { color: var(--red-s); }
+.bylane { position: relative; margin-top: 20px; height: 44px; border-radius: 8px; background: repeating-linear-gradient(90deg, #1a1a1d 0 22px, #141416 22px 25px); }
+.bylane em { position: absolute; top: -5px; bottom: -5px; left: 8%; width: 2px; background: var(--muted); animation: scrub 5s ease-in-out infinite; }
+.vs__card .scan { margin-top: 20px; height: 44px; }
+.vs dl { margin: 24px 0 0; display: grid; gap: 14px; }
+.vs dt { font-size: .75rem; color: var(--muted); }
+.vs dd { margin: 0; font-size: 1.125rem; }
+.vs__card:not(.vs__card--us) dd { color: #8f8f96; text-decoration: line-through; text-decoration-color: #4a4a50; }
+.vs__card--us dd { font-weight: 600; padding-left: 28px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff3b5c' stroke-width='3'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") 0 5px / 18px no-repeat; }
+.vs__card--us dt { color: #b4b4ba; }
+
+.bento { margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.span2 { grid-column: span 2; }
+.lits { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
+.lits span { padding: 12px 20px; border-radius: 999px; border: 1px solid #26262a; background: var(--input); color: var(--soft); font-weight: 600; animation: lit 5s linear infinite both; }
+.saved { margin-top: 24px; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(255, 59, 92, .45); background: rgba(255, 59, 92, .08); font-weight: 600; }
+.saved i { width: 30px; height: 30px; border-radius: 50%; background: var(--red); }
+.saved small { margin-left: auto; color: var(--green); font-weight: 400; }
+.frames { margin-top: 24px; display: flex; gap: 2px; height: 36px; }
+.frames span { flex: 1; border-radius: 2px; background: #2a2a2e; }
+.frames .on { background: var(--red); }
+.seg { margin-top: 20px; display: inline-flex; gap: 4px; padding: 4px; background: var(--input); border: 1px solid var(--line); border-radius: 999px; }
+.seg button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font-weight: 600; font-size: .875rem; white-space: nowrap; transition: background-color .15s, color .15s; }
+.seg button:hover { color: #fff; }
+.seg button[aria-selected="true"] { background: var(--red); color: #fff; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 14px 0 0; list-style: none; }
+.packrow { display: flex; flex-wrap: wrap; gap: 32px; align-items: center; }
+.packrow > div { flex: 1 1 280px; }
+.badge { display: inline-block; margin-bottom: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(255, 59, 92, .14); color: var(--red-s); font-size: .75rem; font-weight: 600; }
+.packgrid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 5px; }
+.packgrid span { aspect-ratio: 16 / 10; border-radius: 4px; }
+.facts { margin: 16px 0 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 20px; font-size: .875rem; }
+.facts dt { font-weight: 600; }
+.facts dd { margin: 0; color: var(--muted); }
+
+.plans { background: var(--bg2); border-block: 1px solid #1c1c1f; }
+.plans__head { text-align: center; }
+.plans__head h2 span { color: var(--red); }
+.plans__head p { margin: 18px auto 0; max-width: 40rem; font-size: 1.125rem; color: var(--soft); }
+.js-launch { color: #fff; }
+.plans__grid { margin-top: 56px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.plan { display: flex; flex-direction: column; gap: 18px; background: var(--card2); padding: 28px; }
+.plan h3 { font-size: 1rem; font-weight: 600; letter-spacing: 0; color: #b4b4ba; }
+.price { font-size: 3rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; color: #fff !important; margin: 0 !important; }
+.price small { font-size: 1rem; font-weight: 400; letter-spacing: 0; color: var(--muted); }
+.price s { font-size: .42em; font-weight: 400; color: var(--muted); margin-inline-end: 8px; }
+.plan ul { margin: 0; padding: 0 0 0 18px; display: grid; gap: 8px; font-size: .9375rem; line-height: 1.5; color: var(--soft); }
+.plan .btn { margin-top: auto; width: 100%; }
+.plan--best { border-color: rgba(255, 59, 92, .6); background: linear-gradient(180deg, rgba(255, 59, 92, .14), var(--card2) 60%); box-shadow: 0 0 60px rgba(255, 59, 92, .2); }
+.plan--best h3 { color: var(--red-s); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.plan--best h3 span { padding: 3px 10px; border-radius: 999px; background: var(--red); color: #fff; font-size: .75rem; }
+.plan--best ul { color: var(--ink2); }
+.after { margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px; }
+.after h3 { font-size: 1rem; font-weight: 600; letter-spacing: 0; margin-bottom: 12px; }
+.after ol { margin: 0 0 12px; padding-inline-start: 24px; display: grid; gap: 4px; color: var(--ink2); }
+.note { font-size: .875rem; color: var(--muted); max-width: 60ch; }
+
+.faq .wrap { max-width: 848px; }
+.faq h2 { margin-bottom: 32px; }
+.faq details { border-top: 1px solid var(--line); }
+.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; padding: 22px 0; font-size: 1.1875rem; font-weight: 600; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--red); font-weight: 400; font-size: 1.75rem; line-height: 1; transition: transform .2s var(--ease); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { padding-bottom: 22px; color: var(--soft); max-width: 64ch; }
+.faq__help { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); }
+.faq__help a { color: var(--red-s); }
+
+.close { position: relative; padding: clamp(80px, 10vw, 120px) 0 0; text-align: center; overflow: hidden; }
+.close::before { content: ""; position: absolute; left: 50%; bottom: -220px; width: 1400px; height: 700px; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(255, 59, 92, .36), transparent); pointer-events: none; }
+.close > * { position: relative; }
+.close h2 { font-size: clamp(2.5rem, 6vw, 5.25rem); font-weight: 900; letter-spacing: -0.045em; }
+.close h2 span { color: var(--red); }
+.close p { margin-top: 20px; font-size: 1.125rem; color: #b4b4ba; }
+.close .btn { margin-top: 34px; }
+.mast { margin-top: clamp(56px, 7vw, 90px); font-size: 19vw; line-height: .8; font-weight: 900; letter-spacing: -0.06em; white-space: nowrap; color: transparent; background: linear-gradient(180deg, rgba(255, 59, 92, .5), rgba(255, 59, 92, 0) 82%); -webkit-background-clip: text; background-clip: text; user-select: none; }
+
+.legal { display: none; padding-block: 96px; border-top: 1px solid var(--line); }
+.legal:target { display: block; }
+.legal .wrap { max-width: 52rem; }
+.legal h2 { font-size: 2.25rem; }
+.legal h3 { font-size: 1.375rem; margin: 40px 0 8px; }
+.legal p { color: var(--ink2); }
+.legal__date { color: var(--muted) !important; font-size: .875rem; margin-top: 8px; }
+
+.foot { border-top: 1px solid #26262a; padding-block: 28px 44px; font-size: .875rem; color: var(--soft); }
+.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 24px; align-items: end; }
+.foot nav { display: flex; flex-wrap: wrap; gap: 10px 20px; }
+.foot a { color: var(--soft); text-decoration: none; white-space: nowrap; }
+.foot a:hover { color: #fff; text-decoration: underline; }
+
+@keyframes wd { from { opacity: 0; transform: translateY(46px); filter: blur(14px); } }
+@keyframes slice { from { transform: scaleX(0); } }
+@keyframes breathe { 50% { opacity: .55; transform: translate(-50%, -50%) scale(1.12); } }
+@keyframes beam { from { transform: translateX(-35%) rotate(-24deg); } to { transform: translateX(35%) rotate(-24deg); } }
+@keyframes ph { from { left: 0; } to { left: 100%; } }
+@keyframes hit { 0%, 2% { background: #232327; box-shadow: none; } 6%, 75% { background: #ff3b5c; box-shadow: 0 0 14px rgba(255, 59, 92, .7); } 100% { background: #232327; } }
+@keyframes pop { from { opacity: 0; transform: translateY(12px) scale(.9); } }
+@keyframes coach { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 59, 92, .0), 0 0 0 1px rgba(255, 59, 92, .7); } 50% { box-shadow: 0 0 0 8px rgba(255, 59, 92, .16), 0 0 0 1px rgba(255, 59, 92, 1); } }
+@keyframes bar { from { width: 0; } }
+@keyframes drop { 0% { transform: translateY(-56px); opacity: 0; } 30%, 80% { transform: none; opacity: 1; } 100% { opacity: 0; } }
+@keyframes ring { from { stroke-dashoffset: 251; } }
+@keyframes scrub { 0% { left: 8%; } 22% { left: 61%; } 40% { left: 33%; } 63% { left: 84%; } 80% { left: 47%; } 100% { left: 8%; } }
+@keyframes lit { 0%, 20% { background: #ff3b5c; color: #fff; border-color: #ff3b5c; } 25%, 100% { background: #151517; color: #a6a6ad; border-color: #26262a; } }
+@keyframes rv { from { opacity: 0; transform: translateY(56px); } }
+@keyframes tilt { from { transform: perspective(1500px) rotateX(24deg) scale(.88); opacity: .5; } }
+@keyframes grow { from { transform: scale(.5); opacity: .1; } }
+@keyframes sl { to { transform: translateX(-16%); } }
+@keyframes sr { from { transform: translateX(-16%); } }
+@keyframes prog { to { transform: scaleX(1); } }
+@supports (animation-timeline: view()) {
+  .rv { animation: rv linear both; animation-timeline: view(); animation-range: entry 0% entry 50%; }
+  .tilt { animation: tilt linear both; animation-timeline: view(); animation-range: entry 10% cover 38%; }
+  .big { animation: grow linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+  .strip div:first-child { animation: sl linear both; animation-timeline: view(); }
+  .strip div:last-child { animation: sr linear both; animation-timeline: view(); }
+  .prog { animation: prog linear both; animation-timeline: scroll(root); }
+}
+@media (max-width: 75rem) { .plans__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 60rem) {
+  .cards3, .bento, .vs__grid, .after { grid-template-columns: minmax(0, 1fr); }
+  .span2 { grid-column: auto; }
+  .demo__cols { grid-template-columns: minmax(0, 1fr); }
+  .faces { flex-direction: row; flex-wrap: wrap; }
+  .faces .lbl { flex-basis: 100%; }
+  .face { flex: 1 1 130px; }
+}
+@media (max-width: 40rem) {
+  :root { --pad: 16px; }
+  .nav__end a:not(.btn) { display: none; }
+  .plans__grid { grid-template-columns: minmax(0, 1fr); }
+  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .win__bar span:not(.tag) { display: none; }
+  .tools .btn { margin-left: 0; width: 100%; }
+  .hero__acts .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
+<div class="prog" aria-hidden="true"></div>
+<p class="offer js-launch" hidden>Launch offer: 50% off every Pro plan until 25 December. <a href="#plans">See plans</a></p>
 
-<style>
-.nav { position: relative; z-index: var(--z-sticky-nav); }
-.nav .container { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); min-height: 72px; }
-.mark { display: inline-flex; align-items: center; gap: var(--space-sm); font-family: var(--font-display); font-weight: var(--w-display); font-stretch: var(--stretch-display); font-size: 1.125rem; text-decoration: none; letter-spacing: -0.01em; }
-.mark b { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--radius-btn); background: linear-gradient(135deg, var(--color-accent), var(--color-accent-dark)); color: var(--color-accent-ink); font-size: var(--text-md); }
-.nav__end { display: flex; align-items: center; gap: var(--space-lg); }
-.nav__end a:not(.btn) { color: var(--color-ink-2); text-decoration: none; font-size: var(--text-sm); white-space: nowrap; }
-.nav__end a:not(.btn):hover { color: var(--color-ink); text-decoration: underline; }
-.nav .btn { min-height: 44px; font-size: var(--text-sm); padding: 0 var(--space-md); }
-@media (max-width: 40rem) { .nav__plans { display: none; } }
-</style>
 <header class="nav">
-  <div class="container">
-    <a class="mark" href="#top" aria-label="R Editing, home"><b aria-hidden="true">R</b>R Editing</a>
-    <nav class="nav__end" aria-label="Main">
-      <a class="nav__plans" href="#plans">Plans</a>
-      <a class="btn btn--ghost" href="https://github.com/rclips-updates/rclips-releases/releases/latest/download/Rclips-Setup.exe">Download</a>
-    </nav>
-  </div>
+  <a class="mark" href="#top" aria-label="R Editing, home"><b aria-hidden="true">R</b>R Editing</a>
+  <nav class="nav__end" aria-label="Main">
+    <a href="#demo">Live demo</a>
+    <a href="#how">How it works</a>
+    <a href="#plans">Plans</a>
+    <a href="#faq">FAQ</a>
+    <a class="btn btn--white" href="https://github.com/rclips-updates/rclips-releases/releases/latest/download/Rclips-Setup.exe">Download</a>
+  </nav>
 </header>
 
-<style>
-.hero { min-height: calc(100svh - 72px); display: grid; align-items: center; padding-block: var(--space-lg); }
-.hero .container { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: center; }
-.hero__text { display: grid; gap: var(--space-lg); }
-.hero__note { font-size: var(--text-sm); color: var(--color-muted); }
-.hero__note .js-dl::before { content: " "; }
-.hero__acts { display: flex; flex-wrap: wrap; gap: var(--space-sm); padding-top: var(--space-xs); }
-.hero__shot img { aspect-ratio: 5 / 4; object-fit: cover; object-position: right top; }
-@media (max-width: 60rem) { .hero { min-height: 0; } .hero .container { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); } .hero__shot img { aspect-ratio: 16 / 10; } }
-</style>
 <main id="top">
 <section class="hero" aria-labelledby="hero-h">
-  <div class="container">
+  <div class="hero__bg" aria-hidden="true">
+    <div class="hero__grid"></div>
+    <div class="hero__glow"></div>
+    <div class="beam" style="left:5%;top:16%;width:80%;height:3px;background:linear-gradient(90deg,transparent,#ff3b5c,transparent);filter:blur(1px);opacity:.8"></div>
+    <div class="beam" style="left:20%;top:36%;width:65%;height:2px;background:linear-gradient(90deg,transparent,#ff8ea0,transparent);opacity:.5;animation-duration:13s"></div>
+    <div class="beam" style="left:-5%;top:62%;width:90%;height:5px;background:linear-gradient(90deg,transparent,#c4314b,transparent);filter:blur(3px);opacity:.7;animation-duration:17s"></div>
+  </div>
+  <div class="wrap">
     <div class="hero__text">
-      <h1 id="hero-h">Every clip of your character, cut.</h1>
-      <p class="lead">Drop in an episode and Rclips groups every face, in original quality.</p>
-      <div class="hero__acts">
-        <a class="btn btn--red" href="https://github.com/rclips-updates/rclips-releases/releases/latest/download/Rclips-Setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download for Windows</a>
-        <a class="btn btn--ghost" href="#plans">See plans</a>
+      <p class="pill w"><i></i>New in 2.6.0: Screen Pack</p>
+      <h1 id="hero-h"><span class="w" style="animation-delay:.05s">Every</span> <span class="w" style="animation-delay:.13s">clip</span> <span class="w" style="animation-delay:.21s">of</span> <span class="w" style="animation-delay:.29s">your</span> <span class="w" style="animation-delay:.37s">character,</span> <span class="w cut" style="animation-delay:.6s">cut.</span></h1>
+      <p class="hero__lead w" style="animation-delay:.75s">Drop in an episode. Rclips finds every face and every shot, in original quality.</p>
+      <div class="hero__acts w" style="animation-delay:.9s">
+        <a class="btn btn--red btn--lg" href="https://github.com/rclips-updates/rclips-releases/releases/latest/download/Rclips-Setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download for Windows</a>
+        <a class="btn btn--ghost btn--lg" href="#demo">Try the live demo</a>
       </div>
-      <p class="hero__note">Free for Windows 10 and 11.<span class="js-dl" hidden></span></p>
+      <p class="hero__note w" style="animation-delay:1s">Free for Windows 10 and 11<span class="js-dl" hidden></span></p>
+      <p class="phone js-phone" hidden>Not on your PC right now? <button type="button" class="link js-share">Send this page to yourself</button> and download it there.</p>
     </div>
-    <figure class="shot hero__shot">
-      <img src="05-pick-your-character.webp" width="1920" height="964" alt="Rclips with Person 1 picked: 133 shots and 7 minutes 25 seconds of screen time, ready to export" fetchpriority="high">
-    </figure>
-  </div>
-</section>
 
-<style>
-.watch { padding-block: var(--section-gap-s) 0; }
-.watch .container { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-3xl); align-items: center; }
-.watch__text { display: grid; gap: var(--space-lg); }
-.watch video { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; border-radius: var(--radius-card); outline: 1px solid var(--shot-edge); outline-offset: -1px; background: var(--color-paper-3); }
-@media (max-width: 60rem) { .watch .container { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); } }
-</style>
-<section class="watch" aria-labelledby="watch-h">
-  <div class="container">
-    <div class="watch__text">
-      <h2 id="watch-h">From one episode to every shot.</h2>
-      <p class="lead">Under a minute of Rclips 2.6.0 at work, from the drop to the export.</p>
-    </div>
-    <video src="rclips-promo.mp4" poster="rclips-promo-poster.jpg" preload="none" playsinline controls controlslist="nodownload" width="1080" height="1080" aria-label="Rclips promo video"></video>
-  </div>
-</section>
-
-<style>
-.tour { padding-block: var(--section-gap-s) var(--section-gap); }
-.tour__head { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--gap-columns); align-items: end; margin-bottom: var(--space-2xl); }
-.tour__pair { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-columns); margin-top: var(--space-2xl); align-items: start; }
-.tour__pair img { aspect-ratio: 16 / 10; object-fit: cover; object-position: center top; }
-@media (max-width: 60rem) { .tour__head, .tour__pair { grid-template-columns: minmax(0, 1fr); } }
-</style>
-<section class="tour" aria-labelledby="tour-h">
-  <div class="container">
-    <div class="tour__head">
-      <h2 id="tour-h">Pick a face. Every shot is already there.</h2>
-      <p class="lead">Keep or skip each one, or filter to close-ups, walking, head turns and quiet moments.</p>
-    </div>
-    <figure class="shot">
-      <img src="06-review-every-shot.webp" width="1920" height="964" alt="A grid of one person's shots, each with its timecode and a keep tick" loading="lazy" decoding="async">
-      <figcaption>One person, 130 shots from a single episode, ready to keep or skip.</figcaption>
-    </figure>
-    <div class="tour__pair">
-      <figure class="shot">
-        <img src="03-auto-cut.webp" width="1920" height="964" alt="Auto Cut at 24 percent, recognising faces" loading="lazy" decoding="async">
-        <figcaption>Auto Cut shows each stage as it works. Pause or cancel any time.</figcaption>
-      </figure>
-      <figure class="shot">
-        <img src="12-cut-one-part.webp" width="1920" height="964" alt="Cut one part: a timeline with a start and end marked" loading="lazy" decoding="async">
-        <figcaption>Need one moment? Mark it frame by frame and save just that part.</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<style>
-.vs { padding-block: var(--section-gap-s); background: var(--color-paper-2); border-block: 1px solid var(--color-rule); }
-.vs .container { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--gap-columns); align-items: start; }
-.vs__wrap { overflow-x: auto; }
-.vs table { width: 100%; border-collapse: collapse; font-size: var(--text-md); }
-.vs th, .vs td { text-align: start; padding: var(--space-md) var(--space-md) var(--space-md) 0; border-bottom: 1px solid var(--color-rule); vertical-align: top; }
-.vs thead th { font-size: var(--text-sm); font-weight: 600; color: var(--color-muted); white-space: nowrap; }
-.vs thead th.us { color: var(--color-accent); }
-.vs tbody th { font-weight: 600; white-space: nowrap; }
-.vs td.them { color: var(--color-muted); }
-.vs td.us { color: var(--color-ink); }
-@media (max-width: 60rem) { .vs .container { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); } }
-@media (max-width: 40rem) { .vs thead { display: none; } .vs tr { display: grid; padding-block: var(--space-sm); border-bottom: 1px solid var(--color-rule); } .vs th, .vs td { border: 0; padding: var(--space-2xs) 0; } .vs td::before { content: attr(data-l); display: block; font-size: var(--text-sm); color: var(--color-dim); } .vs td.us::before { color: var(--color-accent); } }
-</style>
-<section class="vs" aria-labelledby="vs-h">
-  <div class="container">
-    <div>
-      <h2 id="vs-h">The same clips, without the scrubbing.</h2>
-    </div>
-    <div class="vs__wrap">
-      <table>
-        <thead><tr><th scope="col"><span class="visually-hidden">Step</span></th><th scope="col">By hand in your editor</th><th scope="col" class="us">With Rclips</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Finding shots</th><td class="them" data-l="By hand">Scrub the whole episode</td><td class="us" data-l="With Rclips">Auto Cut finds every shot and face</td></tr>
-          <tr><th scope="row">One person</th><td class="them" data-l="By hand">Mark in and out, shot by shot</td><td class="us" data-l="With Rclips">Click their card</td></tr>
-          <tr><th scope="row">Next episode</th><td class="them" data-l="By hand">Start again from zero</td><td class="us" data-l="With Rclips">Named faces are remembered</td></tr>
-          <tr><th scope="row">Export</th><td class="them" data-l="By hand">Render clip after clip</td><td class="us" data-l="With Rclips">Every shot in one click, bit for bit</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<style>
-.exp { padding-block: var(--section-gap); }
-.exp .container { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: center; }
-.exp__text { display: grid; gap: var(--space-lg); }
-.seg { display: inline-flex; gap: var(--space-2xs); padding: var(--space-2xs); background: var(--color-input); border: 1px solid var(--color-rule); border-radius: var(--radius-pill); justify-self: start; }
-.seg button { min-height: 44px; padding: 0 var(--space-md); border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--color-muted); font-weight: 600; font-size: var(--text-sm); cursor: pointer; white-space: nowrap; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
-.seg button:hover { color: var(--color-ink); }
-.seg button[aria-selected="true"] { background: var(--color-paper-3); color: var(--color-ink); }
-.seg button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.seg button:active { transform: scale(.98); }
-.exp [role="tabpanel"] { display: grid; gap: var(--space-md); }
-.chips { display: flex; flex-wrap: wrap; gap: var(--space-xs); padding: 0; margin: 0; list-style: none; }
-.chips li { padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-pill); background: var(--color-input); color: var(--color-muted); font-size: var(--text-sm); }
-.exp .shot img { aspect-ratio: 4 / 3; object-fit: cover; object-position: center 20%; }
-@media (max-width: 60rem) { .exp .container { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); } }
-</style>
-<section class="exp" aria-labelledby="exp-h">
-  <div class="container">
-    <div class="exp__text">
-      <h2 id="exp-h">Export bit for bit, or frame exact.</h2>
-      <div class="seg" role="tablist" aria-label="Export quality">
-        <button type="button" role="tab" id="t-orig" aria-controls="p-orig" aria-selected="true">Original quality</button>
-        <button type="button" role="tab" id="t-enc" aria-controls="p-enc" aria-selected="false" tabindex="-1">Re-encode</button>
+    <div class="demo tilt" id="demo" aria-label="Live demo of Rclips">
+      <div class="win">
+        <div class="win__bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><b>Rclips</b><span>· episode_04.mkv</span><span class="tag">Live demo</span></div>
+        <ol class="steps" id="d-steps" aria-label="How to use the demo">
+          <li><b>1</b>Pick a face</li>
+          <li><b>2</b>Skip what you don’t need</li>
+          <li><b>3</b>Export</li>
+        </ol>
+        <div class="win__body">
+          <div class="scan js-scan" aria-hidden="true"></div>
+          <div class="demo__cols">
+            <div class="faces" id="d-faces">
+              <span class="lbl">Faces found in this episode</span>
+              <button type="button" class="face" data-p="0" aria-pressed="false"><span class="av" style="background:#ff3b5c" aria-hidden="true"></span>Person 1</button>
+              <button type="button" class="face" data-p="1" aria-pressed="false"><span class="av" style="background:#8a8a90" aria-hidden="true"></span>Person 2</button>
+              <button type="button" class="face" data-p="2" aria-pressed="false"><span class="av" style="background:#c4314b" aria-hidden="true"></span>Person 3</button>
+              <button type="button" class="face" data-p="3" aria-pressed="false"><span class="av" style="background:#5c5c63" aria-hidden="true"></span>Person 4</button>
+            </div>
+            <div>
+              <div class="shots__head"><b id="d-head">Every shot of the face you pick shows up here</b><span id="d-tip"></span></div>
+              <div class="grid" id="d-grid"></div>
+              <div class="tools">
+                <span id="d-chips" style="display:contents">
+                  <button type="button" class="fchip" data-f="all" aria-pressed="true">All</button>
+                  <button type="button" class="fchip" data-f="close" aria-pressed="false">Close-ups</button>
+                  <button type="button" class="fchip" data-f="walk" aria-pressed="false">Walking</button>
+                  <button type="button" class="fchip" data-f="turn" aria-pressed="false">Head turns</button>
+                  <button type="button" class="fchip" data-f="quiet" aria-pressed="false">Quiet moments</button>
+                </span>
+                <button type="button" class="btn btn--red" id="d-exp" disabled>Export</button>
+              </div>
+              <div class="out" id="d-out" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div role="tabpanel" id="p-orig" aria-labelledby="t-orig">
-        <p class="lead">No re-encoding. The picture is copied exactly as it is, ready for After Effects and Premiere.</p>
-        <ul class="chips"><li>MKV</li><li>MP4</li><li>MOV</li><li>Clips or one file</li></ul>
+      <p class="demo__cap">A live demo with sample shots. The real app does this with your own episodes.</p>
+    </div>
+  </div>
+</section>
+
+<div class="strip js-strip" aria-hidden="true"><div></div><div></div></div>
+
+<section class="sec" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="rv">
+      <p class="kicker">How it works</p>
+      <h2 id="how-h" style="max-width:14ch">From one episode to every shot.</h2>
+    </div>
+    <div class="cards3">
+      <article class="sp rv">
+        <div class="viz viz--dash" aria-hidden="true"><div class="drop"><svg width="54" height="64" viewBox="0 0 54 64"><path d="M4 4h32l14 14v42H4z" fill="#1c1c20" stroke="#ff3b5c" stroke-width="2"/><path d="M36 4v14h14" fill="none" stroke="#ff3b5c" stroke-width="2"/><path d="M20 32l14 8-14 8z" fill="#ff3b5c"/></svg>episode_04.mkv</div></div>
+        <div class="no" aria-hidden="true">01</div>
+        <h3>Drop in an episode</h3>
+        <p>MKV, MP4 or MOV. Whole seasons at once on Pro.</p>
+      </article>
+      <article class="sp rv">
+        <div class="viz" aria-hidden="true"><svg width="108" height="108" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#222225" stroke-width="8"/><circle class="ring" cx="50" cy="50" r="40" fill="none" stroke="#ff3b5c" stroke-width="8" stroke-linecap="round" stroke-dasharray="251" stroke-dashoffset="0" transform="rotate(-90 50 50)"/></svg>Recognizing faces</div>
+        <div class="no" aria-hidden="true">02</div>
+        <h3>Auto Cut does the scrubbing</h3>
+        <p>Auto Cut shows each stage as it works. Pause or cancel any time.</p>
+      </article>
+      <article class="sp rv">
+        <div class="viz viz--pad" aria-hidden="true"><div style="display:flex;justify-content:space-between"><span>Exporting 130 shots</span><span style="color:#3ddc84">Original quality</span></div><div class="meter"><span class="loop"></span></div><div class="minis"><span>After Effects</span><span>Premiere</span></div></div>
+        <div class="no no--red" aria-hidden="true">03</div>
+        <h3>Export bit for bit</h3>
+        <p>No re-encoding. The picture is copied exactly as it is.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="num" aria-label="130 shots of one person from a single episode">
+  <div class="big"><b class="js-count" data-to="130">130</b></div>
+  <p class="rv">shots of one person, from a single episode. Ready to keep or skip.</p>
+</section>
+
+<section class="sec vs" aria-labelledby="vs-h">
+  <div class="wrap">
+    <h2 id="vs-h" class="rv">The same clips, <span>without the scrubbing.</span></h2>
+    <div class="vs__grid">
+      <div class="vs__card rv">
+        <h3>By hand in your editor</h3>
+        <div class="bylane" aria-hidden="true"><em></em></div>
+        <dl><dt>Finding shots</dt><dd>Scrub the whole episode</dd><dt>One person</dt><dd>Mark in and out, shot by shot</dd><dt>Next episode</dt><dd>Start again from zero</dd><dt>Export</dt><dd>Render clip after clip</dd></dl>
       </div>
-      <div role="tabpanel" id="p-enc" aria-labelledby="t-enc" hidden>
-        <p class="lead">Every clip starts and ends exactly on its shot, using your GPU when it can.</p>
-        <ul class="chips"><li>H.264</li><li>H.265</li><li>ProRes</li></ul>
+      <div class="vs__card vs__card--us rv">
+        <h3>With Rclips</h3>
+        <div class="scan js-scan" aria-hidden="true"></div>
+        <dl><dt>Finding shots</dt><dd>Auto Cut finds every shot and face</dd><dt>One person</dt><dd>Click their card</dd><dt>Next episode</dt><dd>Named faces are remembered</dd><dt>Export</dt><dd>Every shot in one click, bit for bit</dd></dl>
       </div>
     </div>
-    <figure class="shot">
-      <img id="exp-img" src="08-export-original-quality.webp" width="1920" height="964" alt="The export window set to original quality" loading="lazy" decoding="async">
-    </figure>
   </div>
 </section>
 
-<style>
-.pack { padding-block: var(--section-gap-s) var(--section-gap); }
-.pack .container { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--space-3xl); align-items: center; }
-.pack .shot img { aspect-ratio: 9 / 5; object-fit: cover; }
-.pack__text { display: grid; gap: var(--space-lg); }
-.pack dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-xs) var(--space-lg); margin: 0; font-size: var(--text-sm); }
-.pack dt { font-weight: 600; color: var(--color-ink); }
-.pack dd { margin: 0; color: var(--color-muted); }
-@media (max-width: 60rem) { .pack .container { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); } .pack .shot { order: 2; } }
-</style>
-<section class="pack" aria-labelledby="pack-h">
-  <div class="container">
-    <figure class="shot">
-      <img src="screen-pack.webp" width="1080" height="600" alt="Screen Pack in grid view: 95 shots from one file, numbered with their lengths" loading="lazy" decoding="async">
-      <figcaption>Screen Pack, grid view: 95 shots from one finished file.</figcaption>
-    </figure>
-    <div class="pack__text">
-      <h2 id="pack-h">Old clips, back to shots.</h2>
-      <p class="lead">Screen Pack splits clip files you already made into their shots. Delete what you don’t need, then export.</p>
-      <dl><dt>Views</dt><dd>Grid or timeline</dd><dt>Export</dt><dd>Each shot as its own file, or one file</dd><dt>Plan</dt><dd>Pro, new in 2.6.0</dd></dl>
+<section class="sec" style="padding-top:0" aria-labelledby="feat-h">
+  <div class="wrap">
+    <h2 id="feat-h" class="rv">Built for editors.</h2>
+    <div class="bento">
+      <article class="sp rv span2">
+        <h3>Pick a face. Every shot is already there.</h3>
+        <p>Keep or skip each one, or filter to close-ups, walking, head turns and quiet moments.</p>
+        <div class="lits" aria-hidden="true"><span>Close-ups</span><span style="animation-delay:1.25s">Walking</span><span style="animation-delay:2.5s">Head turns</span><span style="animation-delay:3.75s">Quiet moments</span></div>
+      </article>
+      <article class="sp rv">
+        <h3>Faces are remembered</h3>
+        <p>Name a face once. Next episode, it is already sorted.</p>
+        <div class="saved" aria-hidden="true"><i></i>Main character<small>Saved</small></div>
+      </article>
+      <article class="sp rv">
+        <h3>Cut one part</h3>
+        <p>Need one moment? Mark it frame by frame and save just that part. Unlimited on Free.</p>
+        <div class="frames js-frames" aria-hidden="true"></div>
+      </article>
+      <article class="sp rv span2">
+        <h3>Export bit for bit, or frame exact.</h3>
+        <div class="seg" role="tablist" aria-label="Export quality">
+          <button type="button" role="tab" id="t-orig" aria-controls="p-orig" aria-selected="true">Original quality</button>
+          <button type="button" role="tab" id="t-enc" aria-controls="p-enc" aria-selected="false" tabindex="-1">Re-encode</button>
+        </div>
+        <div role="tabpanel" id="p-orig" aria-labelledby="t-orig">
+          <p style="margin-top:16px">No re-encoding. The picture is copied exactly as it is, ready for After Effects and Premiere.</p>
+          <ul class="chips"><li>MKV</li><li>MP4</li><li>MOV</li><li>Clips or one file</li></ul>
+        </div>
+        <div role="tabpanel" id="p-enc" aria-labelledby="t-enc" hidden>
+          <p style="margin-top:16px">Every clip starts and ends exactly on its shot, using your GPU when it can.</p>
+          <ul class="chips"><li>H.264</li><li>H.265</li><li>ProRes</li></ul>
+        </div>
+      </article>
+      <article class="sp rv" style="grid-column:1 / -1">
+        <div class="packrow">
+          <div>
+            <span class="badge">Pro · new in 2.6.0</span>
+            <h3>Screen Pack: old clips, back to shots.</h3>
+            <p>Screen Pack splits clip files you already made into their shots. Delete what you don’t need, then export.</p>
+            <dl class="facts"><dt>Views</dt><dd>Grid or timeline</dd><dt>Export</dt><dd>Each shot as its own file, or one file</dd></dl>
+          </div>
+          <div class="packgrid js-pack" aria-hidden="true"></div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
-<style>
-.plans { padding-block: var(--section-gap-s); background: var(--color-paper-2); border-block: 1px solid var(--color-rule); }
-.plans__head { display: grid; gap: var(--space-md); margin-bottom: var(--space-2xl); }
-.plans__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap-columns); }
-.plan { display: grid; grid-template-rows: auto auto 1fr auto; gap: var(--space-md); padding: var(--space-lg); background: var(--color-paper-3); border: 1px solid var(--color-rule); border-radius: var(--radius-card); transition: transform var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
-.plan:hover { border-color: var(--accent-40); transform: translateY(-2px); }
-.plan h3 { font-size: var(--text-md); font-weight: 600; letter-spacing: 0; color: var(--color-ink-2); }
-.price { font-family: var(--font-display); font-stretch: var(--stretch-display); font-size: 2.5rem; font-weight: var(--w-display); letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.price small { font-size: var(--text-sm); font-weight: 400; letter-spacing: 0; color: var(--color-muted); }
-.plan ul { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-xs); align-content: start; font-size: var(--text-sm); color: var(--color-ink-2); }
-.plan .btn { width: 100%; }
-.after { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-columns); margin-top: var(--space-2xl); padding-top: var(--space-xl); border-top: 1px solid var(--color-rule); }
-.after h3 { font-size: var(--text-md); font-weight: 600; letter-spacing: 0; margin-bottom: var(--space-sm); }
-.after ol { margin: 0 0 var(--space-sm); padding-inline-start: var(--space-lg); display: grid; gap: var(--space-2xs); color: var(--color-ink-2); }
-.price s { font-variant-numeric: tabular-nums; font-size: .45em; font-weight: 400; color: var(--color-muted); margin-inline-end: var(--space-xs); }
-@media (max-width: 60rem) { .after { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 75rem) { .plans__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 40rem) { .plans__grid { grid-template-columns: minmax(0, 1fr); } }
-</style>
-<section class="plans" id="plans" aria-labelledby="plans-h">
-  <div class="container">
-    <div class="plans__head">
-      <h2 id="plans-h">Free forever. Pro for whole seasons.</h2>
-      <p class="lead">Every plan exports the same original quality. Pro just removes the limits.<span class="js-launch" hidden> Launch offer: 50% off every Pro plan until 25 December, applied at checkout. On monthly and yearly it is your first payment.</span></p>
+<section class="sec plans" id="plans" aria-labelledby="plans-h">
+  <div class="wrap">
+    <div class="plans__head rv">
+      <h2 id="plans-h">Free forever. <span>Pro</span> for whole seasons.</h2>
+      <p>Every plan exports the same original quality. Pro just removes the limits.<span class="js-launch" hidden> Launch offer: 50% off every Pro plan until 25 December, applied at checkout. On monthly and yearly it is your first payment.</span></p>
     </div>
     <div class="plans__grid">
-      <article class="plan">
+      <article class="plan sp rv">
         <h3>Free</h3>
         <p class="price">$0 <small>forever</small></p>
         <ul><li>1 new episode a day</li><li>1 file type change a day</li><li>+1 of each a day for every account you follow, up to 4</li><li>Cut one part: unlimited</li></ul>
         <a class="btn btn--ghost" href="https://github.com/rclips-updates/rclips-releases/releases/latest/download/Rclips-Setup.exe">Download</a>
       </article>
-      <article class="plan">
+      <article class="plan sp rv">
         <h3>Pro monthly</h3>
         <p class="price" data-price="3.99">$3.99 <small>a month</small></p>
         <ul><li>Unlimited episodes and file type changes</li><li>Whole seasons at once</li><li>Best clips and Screen Pack</li><li>Cancel anytime</li></ul>
         <a class="btn btn--ghost" data-checkout="monthly" href="https://buy.polar.sh/polar_cl_RimA29bLvjTudW0Ozbz25HsnQs6jF912bJnTB4IYV3t" target="_blank" rel="noopener">Get monthly</a>
       </article>
-      <article class="plan">
+      <article class="plan sp rv">
         <h3>Pro yearly</h3>
         <p class="price" data-price="19.99">$19.99 <small>a year</small></p>
         <ul><li>Everything in monthly</li><li>About $1.67 a month</li></ul>
         <a class="btn btn--ghost" data-checkout="yearly" href="https://buy.polar.sh/polar_cl_QpwBuRBg6fYB2gZ27eOIofZhVtjJDyQyIzKT43vY57C" target="_blank" rel="noopener">Get yearly</a>
       </article>
-      <article class="plan">
-        <h3>Pro lifetime</h3>
+      <article class="plan plan--best sp rv">
+        <h3>Pro lifetime <span>Pay once</span></h3>
         <p class="price" data-price="49.99">$49.99 <small>once</small></p>
         <ul><li>Everything in Pro, no subscription</li><li>Works offline after activation</li><li>All future updates</li></ul>
-        <a class="btn btn--ghost" data-checkout="lifetime" href="https://buy.polar.sh/polar_cl_loiJTVUo667ikIcryRjF6iyNoYMpf2EfdIbZP4etOg0" target="_blank" rel="noopener">Get lifetime</a>
+        <a class="btn btn--red" data-checkout="lifetime" href="https://buy.polar.sh/polar_cl_loiJTVUo667ikIcryRjF6iyNoYMpf2EfdIbZP4etOg0" target="_blank" rel="noopener">Get lifetime</a>
       </article>
     </div>
     <div class="after">
@@ -355,70 +558,33 @@ a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px
   </div>
 </section>
 
-<style>
-.faq { padding-block: var(--section-gap) 0; }
-.faq .container { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--gap-columns); align-items: start; }
-.faq__list { border-top: 1px solid var(--color-rule); }
-.faq details { border-bottom: 1px solid var(--color-rule); }
-.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: var(--space-md); padding: var(--space-md) 0; font-weight: 600; min-height: 44px; }
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; color: var(--color-muted); font-weight: 400; font-size: var(--text-lead); line-height: 1; transition: transform var(--dur-short) var(--ease-out); }
-.faq details[open] summary::after { transform: rotate(45deg); }
-.faq summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.faq details p { padding-bottom: var(--space-md); color: var(--color-ink-2); max-width: 64ch; }
-.faq__help { margin-top: var(--space-lg); color: var(--color-muted); }
-@media (max-width: 60rem) { .faq .container { grid-template-columns: minmax(0, 1fr); } }
-</style>
-<section class="faq" id="faq" aria-labelledby="faq-h">
-  <div class="container">
-    <div>
-      <h2 id="faq-h">Questions</h2>
-      <p class="faq__help">Still stuck? Email <a class="js-contact" href="mailto:support@rediting.com">support@rediting.com</a>.</p>
-    </div>
-    <div class="faq__list">
-      <details><summary>Is the quality really the same as the original?</summary><p>Yes. By default Rclips cuts without re-encoding, so every frame is the original picture. Re-encoding is only used if you choose it.</p></details>
-      <details><summary>What files does it work with?</summary><p>Episodes in MKV, MP4 or MOV, like Blu-ray Remux and WEB-DL files. Clips can be saved as MKV, MP4 or MOV.</p></details>
-      <details><summary>Does it work with After Effects and Premiere?</summary><p>Yes. Save as MP4 or MOV, or use Change file type to turn an MKV into an MP4 that After Effects opens.</p></details>
-      <details><summary>Are my videos uploaded anywhere?</summary><p>No. Everything runs on your computer. Rclips only goes online to check for updates and to activate Pro. Monthly and yearly plans also check in once a day and keep working up to 14 days offline. Lifetime never needs to check in.</p></details>
-      <details><summary>How does Pro work?</summary><p>After you buy, Polar sends you an email. Tap “Access purchase” in it to see your license key, then paste the key into Rclips and Pro turns on for that computer.</p></details>
-      <details><summary>Can I move Pro to a new computer?</summary><p>Yes. Deactivate the old computer yourself from the Polar customer portal, then paste your key on the new one.</p></details>
-      <details><summary>Windows says the app is not safe. Is it?</summary><p>It is a normal warning for new apps from small developers. Click More info, then Run anyway.</p></details>
-      <details><summary>How many free tries do I get?</summary><p>1 new episode and 1 file type change a day. Follow us on Instagram, TikTok or Telegram from inside the app and each account adds 1 more of each, up to 4 a day. Cutting a single part is always unlimited.</p></details>
-      <details><summary>Does Rclips work on Mac?</summary><p>Not right now. Rclips is Windows only.</p></details>
-    </div>
+<section class="sec faq" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <h2 id="faq-h" class="rv">Questions</h2>
+    <details><summary>Is the quality really the same as the original?</summary><p>Yes. By default Rclips cuts without re-encoding, so every frame is the original picture. Re-encoding is only used if you choose it.</p></details>
+    <details><summary>What files does it work with?</summary><p>Episodes in MKV, MP4 or MOV, like Blu-ray Remux and WEB-DL files. Clips can be saved as MKV, MP4 or MOV.</p></details>
+    <details><summary>Does it work with After Effects and Premiere?</summary><p>Yes. Save as MP4 or MOV, or use Change file type to turn an MKV into an MP4 that After Effects opens.</p></details>
+    <details><summary>Are my videos uploaded anywhere?</summary><p>No. Everything runs on your computer. Rclips only goes online to check for updates and to activate Pro. Monthly and yearly plans also check in once a day and keep working up to 14 days offline. Lifetime never needs to check in.</p></details>
+    <details><summary>How does Pro work?</summary><p>After you buy, Polar sends you an email. Tap “Access purchase” in it to see your license key, then paste the key into Rclips and Pro turns on for that computer.</p></details>
+    <details><summary>Can I move Pro to a new computer?</summary><p>Yes. Deactivate the old computer yourself from the Polar customer portal, then paste your key on the new one.</p></details>
+    <details><summary>Windows says the app is not safe. Is it?</summary><p>It is a normal warning for new apps from small developers. Click More info, then Run anyway.</p></details>
+    <details><summary>How many free tries do I get?</summary><p>1 new episode and 1 file type change a day. Follow us on Instagram, TikTok or Telegram from inside the app and each account adds 1 more of each, up to 4 a day. Cutting a single part is always unlimited.</p></details>
+    <details><summary>Does Rclips work on Mac?</summary><p>Not right now. Rclips is Windows only.</p></details>
+    <p class="faq__help">Still stuck? Email <a class="js-contact" href="mailto:support@rediting.com">support@rediting.com</a>.</p>
   </div>
 </section>
 
-<style>
-.close { padding-block: var(--section-gap) var(--section-gap-s); }
-.close .container { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: center; }
-.close__text { display: grid; gap: var(--space-lg); justify-items: start; }
-.close .shot img { aspect-ratio: 16 / 10; object-fit: cover; object-position: center 30%; }
-@media (max-width: 60rem) { .close .container { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); } }
-</style>
 <section class="close" aria-labelledby="close-h">
-  <div class="container">
-    <div class="close__text">
-      <h2 id="close-h">Drop in tonight’s episode.</h2>
-      <p class="lead">Windows 10 and 11. About 340 MB, signed updates inside the app.</p>
-      <a class="btn btn--red" href="https://github.com/rclips-updates/rclips-releases/releases/latest/download/Rclips-Setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download free for Windows</a>
-    </div>
-    <figure class="shot">
-      <img src="01-drop-an-episode.webp" width="1920" height="964" alt="The Rclips start screen: drop an episode or a season folder" loading="lazy" decoding="async">
-    </figure>
+  <div class="wrap">
+    <h2 id="close-h" class="rv">Drop in tonight’s <span>episode.</span></h2>
+    <p>Windows 10 and 11. About 340 MB, signed updates inside the app.</p>
+    <a class="btn btn--red btn--lg" href="https://github.com/rclips-updates/rclips-releases/releases/latest/download/Rclips-Setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download free for Windows</a>
   </div>
+  <p class="mast rv" aria-hidden="true">R Editing</p>
 </section>
 
-<style>
-.legal { display: none; padding-block: var(--section-gap-s); border-top: 1px solid var(--color-rule); }
-.legal:target { display: block; }
-.legal .container { max-width: 52rem; }
-.legal h3 { font-size: var(--text-title); margin: var(--space-xl) 0 var(--space-xs); }
-.legal p { color: var(--color-ink-2); }
-.legal__date { color: var(--color-muted); font-size: var(--text-sm); margin-top: var(--space-xs); }
-</style>
 <section class="legal" id="terms" aria-labelledby="terms-h">
-  <div class="container">
+  <div class="wrap">
     <h2 id="terms-h">Terms of use</h2>
     <p class="legal__date">Last updated: December 2026</p>
     <h3>The app</h3>
@@ -435,7 +601,7 @@ a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px
   </div>
 </section>
 <section class="legal" id="privacy" aria-labelledby="privacy-h">
-  <div class="container">
+  <div class="wrap">
     <h2 id="privacy-h">Privacy</h2>
     <p class="legal__date">Last updated: December 2026</p>
     <h3>Your videos stay on your computer</h3>
@@ -453,47 +619,128 @@ a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px
 </section>
 </main>
 
-<style>
-.foot { padding-block: var(--space-3xl) var(--space-4xl); border-top: 1px solid var(--color-rule); }
-.foot .foot__mast { color: var(--color-ink); font-family: var(--font-display); font-weight: var(--w-display); font-stretch: var(--stretch-display); font-size: calc(var(--text-mast) * var(--scale-display)); letter-spacing: var(--track-display); line-height: 1; margin: 0 0 var(--space-2xl); }
-.foot__row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-lg); align-items: end; }
-.foot nav { display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-lg); }
-.foot a { color: var(--color-ink-2); text-decoration: none; white-space: nowrap; }
-.foot a:hover { color: var(--color-ink); text-decoration: underline; }
-.foot p { color: var(--color-dim); font-size: var(--text-sm); }
-</style>
 <footer class="foot">
-  <div class="container">
-    <p class="foot__mast" aria-hidden="true">R Editing</p>
-    <div class="foot__row">
-      <nav aria-label="Footer">
-        <a href="#plans">Plans</a>
-        <a href="#faq">FAQ</a>
-        <a href="#terms">Terms</a>
-        <a href="#privacy">Privacy</a>
-        <a href="https://www.instagram.com/itsredediting" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://www.tiktok.com/@itsredediting" target="_blank" rel="noopener">TikTok</a>
-        <a href="https://t.me/reditingapp" target="_blank" rel="noopener">Telegram</a>
-      </nav>
-      <p>Help: <a class="js-contact" href="mailto:support@rediting.com">support@rediting.com</a><br>&copy; 2026 R Editing</p>
-    </div>
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a href="#plans">Plans</a>
+      <a href="#faq">FAQ</a>
+      <a href="#terms">Terms</a>
+      <a href="#privacy">Privacy</a>
+      <a href="https://www.instagram.com/itsredediting" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.tiktok.com/@itsredediting" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://t.me/reditingapp" target="_blank" rel="noopener">Telegram</a>
+    </nav>
+    <p>Help: <a class="js-contact" href="mailto:support@rediting.com">support@rediting.com</a> · &copy; 2026 R Editing</p>
   </div>
 </footer>
 
-
 <script>
 {
-  const tabs = [...document.querySelectorAll('.seg [role="tab"]')];
-  const img = document.getElementById('exp-img');
-  const shots = { 't-orig': ['08-export-original-quality.webp', 'The export window set to original quality'], 't-enc': ['09-re-encode.webp', 'The export window set to re-encode with H.264'] };
-  const pick = (t) => {
-    tabs.forEach((b) => { const on = b === t; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; document.getElementById(b.getAttribute('aria-controls')).hidden = !on; });
-    img.src = shots[t.id][0]; img.alt = shots[t.id][1];
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const DL = 'https://github.com/rclips-updates/rclips-releases/releases/latest/download/Rclips-Setup.exe';
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // Decorative strips, drawn once
+  const hits = [2, 3, 7, 8, 9, 14, 18, 19, 23, 27, 28, 29, 33, 38, 39, 43, 46];
+  $$('.js-scan').forEach((el) => {
+    let h = '';
+    for (let i = 0; i < 48; i++) h += hits.includes(i) ? '<span class="hit" style="animation-delay:' + (i / 8).toFixed(2) + 's"></span>' : '<span></span>';
+    el.innerHTML = h + (el.closest('.win') ? '<em></em>' : '');
+  });
+  const tones = [['#4a1c28', '#2a2a2e', '#311a20', '#3a1a22', '#26262a'], ['#2e2e33', '#3a3a40', '#26262a', '#333338', '#2a2a2e'], ['#3a1a22', '#4a1c28', '#2a1418', '#311a20', '#40202a'], ['#222225', '#2e2e33', '#1c1c20', '#2a2a2e', '#333338']];
+  const rows = [{ 1: 'Original quality', 3: 'MKV', 5: 'MP4', 7: 'MOV', 9: 'No re-encoding' }, { 2: 'After Effects', 4: 'Premiere', 6: 'Auto Cut', 8: 'Screen Pack', 10: 'Windows' }];
+  $$('.js-strip > div').forEach((el, r) => {
+    let h = '';
+    for (let i = 0; i < 12; i++) h += rows[r][i] ? '<span class="r">' + rows[r][i] + '</span>' : '<span style="background:linear-gradient(135deg,' + tones[i % 4][i % 5] + ',#0d0d0f)"></span>';
+    el.innerHTML = h;
+  });
+  const fr = $('.js-frames'); if (fr) { let h = ''; for (let i = 0; i < 20; i++) h += '<span' + (i >= 7 && i <= 12 ? ' class="on"' : '') + '></span>'; fr.innerHTML = h; }
+  const pk = $('.js-pack'); if (pk) { let h = ''; for (let i = 0; i < 32; i++) h += '<span style="background:' + tones[i % 4][(i * 3) % 5] + '"></span>'; pk.innerHTML = h; }
+
+  // Live demo: pick a face, skip shots, export
+  const grid = $('#d-grid'), head = $('#d-head'), tip = $('#d-tip'), out = $('#d-out'), expBtn = $('#d-exp'), faces = $('#d-faces'), steps = $$('#d-steps li');
+  const names = ['Person 1', 'Person 2', 'Person 3', 'Person 4'];
+  const kinds = ['close', 'walk', 'turn', 'quiet'];
+  const shape = { close: ['28%', '14%', '44%', '7%', '78%', '86%'], walk: ['44%', '22%', '13%', '39%', '50%', '22%'], turn: ['52%', '18%', '30%', '36%', '70%', '58%'], quiet: ['20%', '26%', '22%', '9%', '66%', '44%'] };
+  const times = ['0:04', '0:02', '0:07', '0:03', '0:05', '0:02', '0:06', '0:03'];
+  const st = { p: -1, f: 'all', off: {}, touched: false, exp: 0 };
+  let timer = 0;
+  const visible = () => { const a = []; for (let j = 0; j < 24; j++) { const k = kinds[(j * 7 + st.p * 3 + (j >> 2)) % 4]; if (st.f === 'all' || k === st.f) a.push({ j, k, id: st.p + '-' + j }); } return a; };
+  const draw = (anim) => {
+    const picked = st.p >= 0;
+    $$('.face', faces).forEach((b) => b.setAttribute('aria-pressed', +b.dataset.p === st.p));
+    $$('.fchip').forEach((b) => { b.setAttribute('aria-pressed', b.dataset.f === st.f); b.disabled = !picked; });
+    let sel = 0;
+    if (!picked) {
+      grid.innerHTML = '<div class="ghost"></div>'.repeat(24) + '<div class="grid__hint"><span>Start here: pick a face</span></div>';
+      head.textContent = 'Every shot of the face you pick shows up here'; tip.textContent = '';
+    } else {
+      const v = visible();
+      grid.innerHTML = v.map((t, n) => {
+        const s = shape[t.k], on = !st.off[t.id]; if (on) sel++;
+        return '<button type="button" class="tile' + (on ? '' : ' off') + (anim ? ' in' : '') + '" data-id="' + t.id + '" aria-pressed="' + on + '" aria-label="Shot ' + (t.j + 1) + ', ' + (on ? 'kept' : 'skipped') + '" style="--c:' + tones[st.p][t.j % 5] + (anim ? ';animation-delay:' + (n * 25) + 'ms' : '') + '"><i style="left:' + s[0] + ';top:' + s[1] + ';width:' + s[2] + '"></i><i style="left:' + s[3] + ';top:' + s[4] + ';width:' + s[5] + '"></i><small>' + times[(t.j + st.p) % 8] + '</small><u aria-hidden="true">✓</u></button>';
+      }).join('');
+      head.textContent = names[st.p] + ' · ' + sel + ' of ' + v.length + ' shots kept';
+      tip.textContent = 'Tap a shot to skip it';
+    }
+    expBtn.disabled = !picked || sel === 0 || st.exp === 1;
+    expBtn.textContent = st.exp === 1 ? 'Exporting…' : picked ? 'Export ' + sel + ' shots' : 'Export';
+    const now = st.exp === 2 ? 3 : !picked ? 0 : st.touched ? 2 : 1;
+    steps.forEach((li, i) => { li.className = i < now ? 'ok' : i === now ? 'now' : ''; });
+    faces.classList.toggle('coach', !picked);
+    expBtn.classList.toggle('coach', picked && st.exp === 0 && sel > 0);
+    if (st.exp === 0) out.innerHTML = '';
+    return sel;
   };
+  const reset = () => { clearTimeout(timer); st.exp = 0; };
+  faces.addEventListener('click', (e) => { const b = e.target.closest('.face'); if (!b) return; reset(); st.p = +b.dataset.p; st.off = {}; st.f = 'all'; st.touched = false; draw(true); });
+  $('#d-chips').addEventListener('click', (e) => { const b = e.target.closest('.fchip'); if (!b || b.disabled) return; reset(); st.f = b.dataset.f; st.touched = true; draw(true); });
+  grid.addEventListener('click', (e) => { const b = e.target.closest('.tile'); if (!b) return; reset(); st.off[b.dataset.id] = !st.off[b.dataset.id]; st.touched = true; draw(false); });
+  expBtn.addEventListener('click', () => {
+    if (st.exp === 1) return;
+    st.exp = 1; st.touched = true; const n = draw(false);
+    out.innerHTML = '<div class="meter"><span></span></div>';
+    timer = setTimeout(() => {
+      st.exp = 2; draw(false);
+      out.innerHTML = '<div class="okbox"><span>' + n + ' clips exported, bit for bit. That is the whole app.</span><a class="btn btn--red" href="' + DL + '">Do it with your episode</a></div>';
+    }, calm.matches ? 300 : 1800);
+  });
+  draw(false);
+
+  // Export quality tabs
+  const tabs = $$('.seg [role="tab"]');
+  const pick = (t) => tabs.forEach((b) => { const on = b === t; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; document.getElementById(b.getAttribute('aria-controls')).hidden = !on; });
   tabs.forEach((b, i) => {
     b.addEventListener('click', () => pick(b));
     b.addEventListener('keydown', (e) => { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; pick(n); n.focus(); });
   });
+
+  // Red light that follows the pointer on cards
+  document.addEventListener('pointermove', (e) => { const c = e.target.closest && e.target.closest('.sp'); if (!c) return; const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); }, { passive: true });
+
+  // 130 counts up the first time it is seen
+  const cnt = $('.js-count');
+  if (cnt && 'IntersectionObserver' in window && !calm.matches) {
+    const to = +cnt.dataset.to;
+    const io = new IntersectionObserver((en) => {
+      if (!en[0].isIntersecting) return; io.disconnect();
+      const t0 = performance.now(), dur = 1400;
+      const tick = (t) => { const k = Math.min(1, (t - t0) / dur); cnt.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); };
+      cnt.textContent = '0'; requestAnimationFrame(tick);
+    }, { threshold: .4 });
+    io.observe(cnt);
+  }
+
+  // Visitors who are not on Windows can send the page to themselves
+  if (!/Windows/i.test(navigator.userAgent)) {
+    $$('.js-phone').forEach((el) => { el.hidden = false; });
+    $$('.js-share').forEach((b) => b.addEventListener('click', () => {
+      const url = 'https://rediting.com/';
+      if (navigator.share) navigator.share({ title: 'Rclips', text: 'Rclips: every clip of your character, cut.', url }).catch(() => {});
+      else if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => { b.textContent = 'Link copied'; }).catch(() => {});
+    }));
+  }
+
   // Launch offer: 50% off until 25 Dec, midnight Riyadh time (same moment Polar ends LAUNCH50)
   const LAUNCH = { code: 'LAUNCH50', off: 0.5, end: new Date('2026-12-25T23:59:59+03:00') };
   if (Date.now() < LAUNCH.end.getTime()) {
@@ -507,7 +754,7 @@ a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px
     document.querySelectorAll('[data-checkout]').forEach((a) => { a.href += (a.href.includes('?') ? '&' : '?') + 'discount_code=' + LAUNCH.code; });
   }
   // Download count = saved counts (downloads.json) + live release counts
-  const showDl = (n) => document.querySelectorAll('.js-dl').forEach((el) => { el.textContent = n.toLocaleString('en-US') + ' downloads so far.'; el.hidden = false; });
+  const showDl = (n) => document.querySelectorAll('.js-dl').forEach((el) => { el.textContent = n.toLocaleString('en-US') + ' downloads so far'; el.hidden = false; });
   let cached = null; try { cached = JSON.parse(sessionStorage.getItem('rc-dl2') || 'null'); } catch (e) {}
   if (cached && Date.now() - cached.t < 3600000) showDl(cached.n); else {
     const saved = fetch('/downloads.json?x=' + Date.now(), { cache: 'no-store' }).then((r) => r.ok ? r.json() : {}).catch(() => ({}));

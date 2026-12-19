@@ -22,7 +22,7 @@
 <meta name="twitter:title" content="Rclips: every clip of your character, cut automatically">
 <meta name="twitter:description" content="Apps and scripts for video editors. Rclips: every clip of your character, cut automatically, in 100% original quality.">
 <meta name="twitter:image" content="https://rediting.com/og-image.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Rclips","description":"Rclips finds every face in an episode and exports each character's shots in 100% original quality.","url":"https://rediting.com/","downloadUrl":"https://github.com/rclips-updates/rclips-releases/releases/latest/download/Rclips-Setup.exe","image":"https://rediting.com/og-image.jpg","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"2.6.0","publisher":{"@type":"Organization","name":"R Editing","url":"https://rediting.com/","logo":"https://rediting.com/icon-512.png"},"offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Pro Monthly","price":"3.99","priceCurrency":"USD"},{"@type":"Offer","name":"Pro Yearly","price":"19.99","priceCurrency":"USD"},{"@type":"Offer","name":"Pro Lifetime","price":"49.99","priceCurrency":"USD"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Rclips","description":"Rclips finds every face in an episode and exports each character's shots in 100% original quality.","url":"https://rediting.com/","downloadUrl":"https://github.com/rclips-updates/rclips-releases/releases/latest/download/Rclips-Setup.exe","image":"https://rediting.com/og-image.jpg","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"2.8.4","publisher":{"@type":"Organization","name":"R Editing","url":"https://rediting.com/","logo":"https://rediting.com/icon-512.png"},"offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Pro Monthly","price":"3.99","priceCurrency":"USD"},{"@type":"Offer","name":"Pro Yearly","price":"19.99","priceCurrency":"USD"},{"@type":"Offer","name":"Pro Lifetime","price":"49.99","priceCurrency":"USD"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -79,6 +79,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .beam { position: absolute; border-radius: 4px; animation: beam 10s ease-in-out infinite alternate; }
 .hero__text { position: relative; text-align: center; }
 .pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border: 1px solid #2a2a2e; border-radius: 999px; background: rgba(20, 20, 22, .8); font-size: .8125rem; color: var(--ink2); }
+.ver { position: relative; z-index: 30; display: inline-block; }
+button.pill { min-height: 36px; cursor: pointer; transition: border-color .15s, color .15s; }
+button.pill:hover { border-color: rgba(255, 59, 92, .5); color: #fff; }
+button.pill svg { transition: transform .2s var(--ease); }
+button.pill[aria-expanded="true"] svg { transform: rotate(180deg); }
+.ver__notes { position: absolute; z-index: 20; left: 50%; top: calc(100% + 10px); transform: translateX(-50%); width: min(420px, calc(100vw - 32px)); padding: 18px 20px; text-align: left; border: 1px solid #2c2c31; border-radius: 16px; background: rgba(17, 17, 19, .97); backdrop-filter: blur(12px); box-shadow: 0 30px 80px rgba(0, 0, 0, .6); animation: pop .3s var(--ease) both; }
+.ver__h { font-size: .875rem; font-weight: 700; margin-bottom: 10px; }
+.ver__notes ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; font-size: .875rem; line-height: 1.5; color: var(--soft); }
 .pill i { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
 h1 { margin: 28px auto 0; max-width: 11.5ch; font-size: clamp(3rem, 8.2vw, 7rem); font-weight: 900; letter-spacing: -0.05em; line-height: .96; }
 .w { display: inline-block; animation: wd .9s var(--ease) both; }
@@ -352,7 +360,10 @@ h1 { margin: 28px auto 0; max-width: 11.5ch; font-size: clamp(3rem, 8.2vw, 7rem)
   </div>
   <div class="wrap">
     <div class="hero__text">
-      <p class="pill w"><i></i>New in 2.6.0: Screen Pack</p>
+      <div class="ver w">
+        <button type="button" class="pill js-ver-btn" aria-expanded="false" aria-controls="ver-notes"><i></i><span class="js-ver">Rclips 2.8.4 is out</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="ver__notes" id="ver-notes" hidden><p class="ver__h js-ver-h">What’s new in 2.8.4</p><ul class="js-ver-list"><li>Open a person’s shots as a Screen Pack, play them one after another and sort them into folders.</li></ul></div>
+      </div>
       <h1 id="hero-h"><span class="w" style="animation-delay:.05s">Every</span> <span class="w" style="animation-delay:.13s">clip</span> <span class="w" style="animation-delay:.21s">of</span> <span class="w" style="animation-delay:.29s">your</span> <span class="w" style="animation-delay:.37s">character,</span> <span class="w cut" style="animation-delay:.6s">cut.</span></h1>
       <p class="hero__lead w" style="animation-delay:.75s">Drop in an episode. Rclips finds every face and every shot, in original quality.</p>
       <div class="hero__acts w" style="animation-delay:.9s">
@@ -495,7 +506,7 @@ h1 { margin: 28px auto 0; max-width: 11.5ch; font-size: clamp(3rem, 8.2vw, 7rem)
       <article class="sp rv" style="grid-column:1 / -1">
         <div class="packrow">
           <div>
-            <span class="badge">Pro · new in 2.6.0</span>
+            <span class="badge">Pro</span>
             <h3>Screen Pack: old clips, back to shots.</h3>
             <p>Screen Pack splits clip files you already made into their shots. Delete what you don’t need, then export.</p>
             <dl class="facts"><dt>Views</dt><dd>Grid or timeline</dd><dt>Export</dt><dd>Each shot as its own file, or one file</dd></dl>
@@ -739,6 +750,34 @@ h1 { margin: 28px auto 0; max-width: 11.5ch; font-size: clamp(3rem, 8.2vw, 7rem)
       if (navigator.share) navigator.share({ title: 'Rclips', text: 'Rclips: every clip of your character, cut.', url }).catch(() => {});
       else if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => { b.textContent = 'Link copied'; }).catch(() => {});
     }));
+  }
+
+  // Latest version, read from the newest release (cached for an hour)
+  const verBtn = $('.js-ver-btn'), verBox = $('#ver-notes');
+  verBtn.addEventListener('click', () => { const open = verBox.hidden; verBox.hidden = !open; verBtn.setAttribute('aria-expanded', open); });
+  document.addEventListener('click', (e) => { if (!verBox.hidden && !e.target.closest('.ver')) { verBox.hidden = true; verBtn.setAttribute('aria-expanded', 'false'); } });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !verBox.hidden) { verBox.hidden = true; verBtn.setAttribute('aria-expanded', 'false'); verBtn.focus(); } });
+  const showVer = (v) => {
+    if (!v || !v.tag) return;
+    const n = String(v.tag).replace(/^v/i, '');
+    if (!/^\d+(\.\d+)*$/.test(n)) return;
+    $('.js-ver').textContent = 'Rclips ' + n + ' is out';
+    $('.js-ver-h').textContent = 'What’s new in ' + n;
+    const items = (v.notes || []).slice(0, 5);
+    if (items.length) { const ul = $('.js-ver-list'); ul.textContent = ''; items.forEach((t) => { const li = document.createElement('li'); li.textContent = t; ul.append(li); }); }
+    const ld = $('script[type="application/ld+json"]'); try { const j = JSON.parse(ld.textContent); j.softwareVersion = n; ld.textContent = JSON.stringify(j); } catch (e) {}
+  };
+  let vc = null; try { vc = JSON.parse(sessionStorage.getItem('rc-ver') || 'null'); } catch (e) {}
+  if (vc && Date.now() - vc.t < 3600000) showVer(vc); else {
+    fetch('https://api.github.com/repos/rclips-updates/rclips-releases/releases/latest').then((r) => r.ok ? r.json() : null).then((rel) => {
+      if (!rel || !rel.tag_name) return;
+      const notes = String(rel.body || '').split(/\r?\n/).map((l) => l.trim()).filter((l) => /^[-*•]\s+/.test(l))
+        .map((l) => l.replace(/^[-*•]\s+/, '').replace(/[*_`#]/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/https?:\/\/\S+/g, '').trim())
+        .filter((l) => l.length > 3 && !/github/i.test(l));
+      const v = { tag: rel.tag_name, notes, t: Date.now() };
+      try { sessionStorage.setItem('rc-ver', JSON.stringify(v)); } catch (e) {}
+      showVer(v);
+    }).catch(() => {});
   }
 
   // Launch offer: 50% off until 25 Dec, midnight Riyadh time (same moment Polar ends LAUNCH50)

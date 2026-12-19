@@ -253,9 +253,9 @@ h1 { margin: 28px auto 0; max-width: 11.5ch; font-size: clamp(3rem, 8.2vw, 7rem)
 .plans__grid { margin-top: 56px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .plan { display: flex; flex-direction: column; gap: 18px; background: var(--card2); padding: 28px; }
 .plan h3 { font-size: 1rem; font-weight: 600; letter-spacing: 0; color: #b4b4ba; }
-.price { font-size: 3rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; color: #fff !important; margin: 0 !important; }
+.price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 8px; font-size: clamp(2.25rem, 3.2vw, 3rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; color: #fff !important; margin: 0 !important; }
 .price small { font-size: 1rem; font-weight: 400; letter-spacing: 0; color: var(--muted); }
-.price s { font-size: .42em; font-weight: 400; color: var(--muted); margin-inline-end: 8px; }
+.price s { font-size: .42em; font-weight: 400; color: var(--muted); }
 .plan ul { margin: 0; padding: 0 0 0 18px; display: grid; gap: 8px; font-size: .9375rem; line-height: 1.5; color: var(--soft); }
 .plan .btn { margin-top: auto; width: 100%; }
 .plan--best { border-color: rgba(255, 59, 92, .6); background: linear-gradient(180deg, rgba(255, 59, 92, .14), var(--card2) 60%); box-shadow: 0 0 60px rgba(255, 59, 92, .2); }

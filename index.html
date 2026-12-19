@@ -230,6 +230,21 @@ h1 { margin: 28px auto 0; max-width: 11.5ch; font-size: clamp(3rem, 8.2vw, 7rem)
 .facts dt { font-weight: 600; }
 .facts dd { margin: 0; color: var(--muted); }
 
+.news__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 40px; }
+.news__head .soft { max-width: 26rem; }
+.news__list { margin-top: 40px; display: grid; gap: 16px; }
+.rel { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; padding: clamp(22px, 2.4vw, 30px); border: 1px solid var(--line); border-radius: 20px; background: var(--card); animation: pop .4s var(--ease) both; }
+.rel--now { border-color: rgba(255, 59, 92, .5); background: linear-gradient(135deg, rgba(255, 59, 92, .09), var(--card) 50%); box-shadow: 0 0 50px rgba(255, 59, 92, .12); }
+.rel__side { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.rel__side b { font-size: 2.25rem; line-height: 1; font-weight: 900; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.rel--now .rel__side b { color: var(--red); }
+.rel__side time { font-size: .8125rem; color: var(--muted); }
+.rel__tag { padding: 3px 10px; border-radius: 999px; background: var(--red); font-size: .75rem; font-weight: 700; }
+.rel ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; color: var(--ink2); }
+.rel:not(.rel--now) ul { color: var(--soft); }
+.news__more { justify-self: start; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line2); background: transparent; color: var(--ink2); font-weight: 600; }
+.news__more:hover { border-color: rgba(255, 59, 92, .5); color: #fff; }
+@media (max-width: 40rem) { .rel { grid-template-columns: minmax(0, 1fr); gap: 14px; } .rel__side { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 10px; } .rel__side b { font-size: 1.75rem; } }
 .plans { background: var(--bg2); border-block: 1px solid #1c1c1f; }
 .plans__head { text-align: center; }
 .plans__head h2 span { color: var(--red); }
@@ -343,6 +358,7 @@ h1 { margin: 28px auto 0; max-width: 11.5ch; font-size: clamp(3rem, 8.2vw, 7rem)
   <nav class="nav__end" aria-label="Main">
     <a href="#demo">Live demo</a>
     <a href="#how">How it works</a>
+    <a href="#new">What’s new</a>
     <a href="#plans">Plans</a>
     <a href="#faq">FAQ</a>
     <a class="btn btn--white" href="https://github.com/rclips-updates/rclips-releases/releases/latest/download/Rclips-Setup.exe">Download</a>
@@ -513,6 +529,21 @@ h1 { margin: 28px auto 0; max-width: 11.5ch; font-size: clamp(3rem, 8.2vw, 7rem)
           </div>
           <div class="packgrid js-pack" aria-hidden="true"></div>
         </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec news" id="new" aria-labelledby="new-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="news__head rv">
+      <div><p class="kicker">Always getting better</p><h2 id="new-h">What’s new.</h2></div>
+      <p class="soft">Rclips updates itself from inside the app. Here is what came in lately.</p>
+    </div>
+    <div class="news__list js-news">
+      <article class="rel rel--now">
+        <div class="rel__side"><b>2.8.4</b><span class="rel__tag">Latest</span><time datetime="2026-12-18">18 Dec 2026</time></div>
+        <ul><li>Open a person’s shots as a Screen Pack: play them one after another and sort them into your folders with 1-9.</li><li>Review folders: click a folder to put in the last shot you clicked. Folders are saved with the episode.</li><li>Cut parts: save the part’s subtitles as an .srt file next to it, or keep them inside an MKV.</li><li>Cut parts in original quality is faster: about half the time for Blu-ray MKV.</li></ul>
       </article>
     </div>
   </div>
@@ -767,19 +798,6 @@ h1 { margin: 28px auto 0; max-width: 11.5ch; font-size: clamp(3rem, 8.2vw, 7rem)
     if (items.length) { const ul = $('.js-ver-list'); ul.textContent = ''; items.forEach((t) => { const li = document.createElement('li'); li.textContent = t; ul.append(li); }); }
     const ld = $('script[type="application/ld+json"]'); try { const j = JSON.parse(ld.textContent); j.softwareVersion = n; ld.textContent = JSON.stringify(j); } catch (e) {}
   };
-  let vc = null; try { vc = JSON.parse(sessionStorage.getItem('rc-ver') || 'null'); } catch (e) {}
-  if (vc && Date.now() - vc.t < 3600000) showVer(vc); else {
-    fetch('https://api.github.com/repos/rclips-updates/rclips-releases/releases/latest').then((r) => r.ok ? r.json() : null).then((rel) => {
-      if (!rel || !rel.tag_name) return;
-      const notes = String(rel.body || '').split(/\r?\n/).map((l) => l.trim()).filter((l) => /^[-*•]\s+/.test(l))
-        .map((l) => l.replace(/^[-*•]\s+/, '').replace(/[*_`#]/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/https?:\/\/\S+/g, '').trim())
-        .filter((l) => l.length > 3 && !/github/i.test(l));
-      const v = { tag: rel.tag_name, notes, t: Date.now() };
-      try { sessionStorage.setItem('rc-ver', JSON.stringify(v)); } catch (e) {}
-      showVer(v);
-    }).catch(() => {});
-  }
-
   // Launch offer: 50% off until 25 Dec, midnight Riyadh time (same moment Polar ends LAUNCH50)
   const LAUNCH = { code: 'LAUNCH50', off: 0.5, end: new Date('2026-12-25T23:59:59+03:00') };
   if (Date.now() < LAUNCH.end.getTime()) {
@@ -792,17 +810,53 @@ h1 { margin: 28px auto 0; max-width: 11.5ch; font-size: clamp(3rem, 8.2vw, 7rem)
     });
     document.querySelectorAll('[data-checkout]').forEach((a) => { a.href += (a.href.includes('?') ? '&' : '?') + 'discount_code=' + LAUNCH.code; });
   }
-  // Download count = saved counts (downloads.json) + live release counts
+  // Everything from the release list, one request, cached for an hour:
+  // the download count, the version pill and the What's new section.
+  const cleanNotes = (body) => String(body || '').split(/\r?\n/).map((l) => l.trim()).filter((l) => /^[-*•]\s+/.test(l) && !/https?:\/\//i.test(l))
+    .map((l) => l.replace(/^[-*•]\s+/, '').replace(/[*_`#]/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/https?:\/\/\S+/g, '').trim())
+    .filter((l) => l.length > 3 && !/github/i.test(l));
+  const fmtDate = (iso) => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
   const showDl = (n) => document.querySelectorAll('.js-dl').forEach((el) => { el.textContent = n.toLocaleString('en-US') + ' downloads so far'; el.hidden = false; });
-  let cached = null; try { cached = JSON.parse(sessionStorage.getItem('rc-dl2') || 'null'); } catch (e) {}
-  if (cached && Date.now() - cached.t < 3600000) showDl(cached.n); else {
+  const news = $('.js-news');
+  const showNews = (rels) => {
+    if (!news || !rels.length) return;
+    news.textContent = '';
+    rels.forEach((r, i) => {
+      const art = document.createElement('article'); art.className = 'rel' + (i === 0 ? ' rel--now' : ''); if (i > 2) art.hidden = true;
+      const side = document.createElement('div'); side.className = 'rel__side';
+      const b = document.createElement('b'); b.textContent = r.v; side.append(b);
+      if (i === 0) { const t = document.createElement('span'); t.className = 'rel__tag'; t.textContent = 'Latest'; side.append(t); }
+      if (r.d) { const tm = document.createElement('time'); tm.dateTime = r.d.slice(0, 10); tm.textContent = fmtDate(r.d); side.append(tm); }
+      const ul = document.createElement('ul');
+      r.notes.slice(0, 6).forEach((n) => { const li = document.createElement('li'); li.textContent = n; ul.append(li); });
+      art.append(side, ul); news.append(art);
+    });
+    if (rels.length > 3) {
+      const more = document.createElement('button'); more.type = 'button'; more.className = 'news__more'; more.textContent = 'Show older updates';
+      more.addEventListener('click', () => { $$('.rel[hidden]', news).forEach((a) => { a.hidden = false; }); more.remove(); });
+      news.append(more);
+    }
+  };
+  const useRels = (data) => {
+    if (data.n > 0) showDl(data.n);
+    if (data.rels && data.rels.length) { showVer({ tag: data.rels[0].v, notes: data.rels[0].notes }); showNews(data.rels); }
+  };
+  let cached = null; try { cached = JSON.parse(sessionStorage.getItem('rc-rel') || 'null'); } catch (e) {}
+  if (cached && Date.now() - cached.t < 3600000) useRels(cached); else {
     const saved = fetch('/downloads.json?x=' + Date.now(), { cache: 'no-store' }).then((r) => r.ok ? r.json() : {}).catch(() => ({}));
     const live = fetch('https://api.github.com/repos/rclips-updates/rclips-releases/releases?per_page=100').then((r) => r.ok ? r.json() : []).catch(() => []);
     Promise.all([saved, live]).then(([s, l]) => {
+      l = Array.isArray(l) ? l : [];
       const all = {}; Object.keys(s || {}).forEach((k) => { all[k] = +s[k] || 0; });
-      (Array.isArray(l) ? l : []).forEach((rel) => { let c = 0; (rel.assets || []).forEach((a) => { if (/\.exe$/i.test(a.name)) c += a.download_count || 0; }); all[rel.tag_name] = Math.max(all[rel.tag_name] || 0, c); });
+      l.forEach((rel) => { let c = 0; (rel.assets || []).forEach((a) => { if (/\.exe$/i.test(a.name)) c += a.download_count || 0; }); all[rel.tag_name] = Math.max(all[rel.tag_name] || 0, c); });
       const n = Object.values(all).reduce((x, y) => x + y, 0);
-      if (n > 0) { try { sessionStorage.setItem('rc-dl2', JSON.stringify({ n, t: Date.now() })); } catch (e) {} showDl(n); }
+      const rels = l.filter((r) => !r.draft && !r.prerelease && /^v?\d+(\.\d+)+$/.test(r.tag_name || ''))
+        .sort((a, b) => new Date(b.published_at) - new Date(a.published_at))
+        .map((r) => ({ v: r.tag_name.replace(/^v/i, ''), d: r.published_at, notes: cleanNotes(r.body) }))
+        .filter((r) => r.notes.length).slice(0, 8);
+      const data = { n, rels, t: Date.now() };
+      if (n > 0 || rels.length) { try { sessionStorage.setItem('rc-rel', JSON.stringify(data)); } catch (e) {} }
+      useRels(data);
     });
   }
   // Terms and privacy open on #terms / #privacy

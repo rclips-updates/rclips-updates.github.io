@@ -221,6 +221,24 @@ h1 { margin: 28px auto 0; max-width: 11.5ch; font-size: clamp(3rem, 8.2vw, 7rem)
 .seg button:hover { color: #fff; }
 .seg button[aria-selected="true"] { background: var(--red); color: #fff; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 14px 0 0; list-style: none; }
+.tiny { font-size: .8125rem; color: var(--muted) !important; }
+.sp .badge { margin-bottom: 10px; }
+kbd { display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 6px; border-radius: 6px; border: 1px solid #3a3a40; border-bottom-width: 2px; background: #18181b; font: 700 .8125rem/1 "Schibsted Grotesk", system-ui, sans-serif; color: #fff; }
+.fold { margin-top: 24px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.fold__shot { position: relative; width: 150px; aspect-ratio: 16 / 10; border-radius: 10px; border: 1px solid rgba(255, 59, 92, .6); background: linear-gradient(135deg, #4a1c28, #101012); animation: fly 4s var(--ease) infinite; }
+.fold__shot span { position: absolute; left: 36%; top: 18%; width: 28%; aspect-ratio: 1; border-radius: 50%; background: rgba(255, 255, 255, .13); }
+.fold__shot kbd { position: absolute; right: -10px; top: -10px; border-color: var(--red); background: var(--red); }
+.fold__list { flex: 1 1 220px; display: grid; gap: 8px; }
+.fold__list div { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 10px; border: 1px solid #26262a; background: #121214; font-weight: 600; }
+.fold__list small { margin-left: auto; color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+.fold__list .on { border-color: rgba(255, 59, 92, .55); background: rgba(255, 59, 92, .08); animation: flash 4s ease infinite; }
+.hdr { margin: 22px 0 10px; display: flex; align-items: center; gap: 10px; font-size: .75rem; font-weight: 700; }
+.hdr i { flex: 1; height: 26px; border-radius: 8px; background: linear-gradient(90deg, #ffd36b, #ff6b9a 30%, #6b8bff 60%, #3a3a40 60.5%, #8a8a90 80%, #c8c8ce); background-size: 200% 100%; animation: tone 4s ease-in-out infinite alternate; }
+.wave { margin-top: 22px; display: flex; align-items: center; gap: 3px; height: 48px; }
+.wave span { flex: 1; border-radius: 3px; background: #2a2a2e; animation: eq 1.6s ease-in-out infinite alternate; }
+.wave .v { background: var(--red); }
+.gift { margin-top: 22px; display: inline-flex; align-items: baseline; gap: 8px; padding: 12px 18px; border-radius: 14px; border: 1px dashed rgba(255, 59, 92, .6); background: rgba(255, 59, 92, .07); font-weight: 700; color: var(--ink2); }
+.gift span { font-size: 1.75rem; font-weight: 900; letter-spacing: -0.03em; color: var(--red); }
 .packrow { display: flex; flex-wrap: wrap; gap: 32px; align-items: center; }
 .packrow > div { flex: 1 1 280px; }
 .badge { display: inline-block; margin-bottom: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(255, 59, 92, .14); color: var(--red-s); font-size: .75rem; font-weight: 600; }
@@ -240,7 +258,7 @@ h1 { margin: 28px auto 0; max-width: 11.5ch; font-size: clamp(3rem, 8.2vw, 7rem)
 .rel--now .rel__side b { color: var(--red); }
 .rel__side time { font-size: .8125rem; color: var(--muted); }
 .rel__tag { padding: 3px 10px; border-radius: 999px; background: var(--red); font-size: .75rem; font-weight: 700; }
-.rel ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; color: var(--ink2); }
+.rel ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; align-content: start; color: var(--ink2); }
 .rel:not(.rel--now) ul { color: var(--soft); }
 .news__more { justify-self: start; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line2); background: transparent; color: var(--ink2); font-weight: 600; }
 .news__more:hover { border-color: rgba(255, 59, 92, .5); color: #fff; }
@@ -320,6 +338,10 @@ h1 { margin: 28px auto 0; max-width: 11.5ch; font-size: clamp(3rem, 8.2vw, 7rem)
 @keyframes sl { to { transform: translateX(-16%); } }
 @keyframes sr { from { transform: translateX(-16%); } }
 @keyframes prog { to { transform: scaleX(1); } }
+@keyframes fly { 0%, 20% { transform: none; } 35% { transform: translateX(14px) scale(.96); } 50%, 100% { transform: none; } }
+@keyframes flash { 0%, 35% { box-shadow: none; } 45% { box-shadow: 0 0 24px rgba(255, 59, 92, .35); } 70%, 100% { box-shadow: none; } }
+@keyframes tone { to { background-position: 100% 0; } }
+@keyframes eq { from { transform: scaleY(.35); } to { transform: scaleY(1); } }
 @supports (animation-timeline: view()) {
   .rv { animation: rv linear both; animation-timeline: view(); animation-range: entry 0% entry 50%; }
   .tilt { animation: tilt linear both; animation-timeline: view(); animation-range: entry 10% cover 38%; }
@@ -496,14 +518,47 @@ h1 { margin: 28px auto 0; max-width: 11.5ch; font-size: clamp(3rem, 8.2vw, 7rem)
       </article>
       <article class="sp rv">
         <h3>Faces are remembered</h3>
-        <p>Name a face once. Next episode, it is already sorted.</p>
+        <p>Name a face once. Next episode, it is already sorted. Masks or helmets? Add shots to a person by hand.</p>
         <div class="saved" aria-hidden="true"><i></i>Main character<small>Saved</small></div>
       </article>
+
+      <article class="sp rv span2">
+        <span class="badge">Exporting folders is Pro</span>
+        <h3>Sort shots into folders with 1-9.</h3>
+        <p>Make folders like Happy, Sad or Walking, press a number to send a shot there, and every folder is exported on its own.</p>
+        <div class="fold" aria-hidden="true">
+          <div class="fold__shot"><span></span><kbd>2</kbd></div>
+          <div class="fold__list">
+            <div><kbd>1</kbd>Happy<small>12</small></div>
+            <div class="on"><kbd>2</kbd>Sad<small>8</small></div>
+            <div><kbd>3</kbd>Walking<small>21</small></div>
+          </div>
+        </div>
+      </article>
       <article class="sp rv">
-        <h3>Cut one part</h3>
-        <p>Need one moment? Mark it frame by frame and save just that part. Unlimited on Free.</p>
+        <h3>Cut parts, frame exact</h3>
+        <p>Cut several parts from one video in one go. A real player with I and O to mark, SmartCut for exact frames, and the part’s subtitles as .srt.</p>
         <div class="frames js-frames" aria-hidden="true"></div>
       </article>
+
+      <article class="sp rv">
+        <h3>HDR to SDR</h3>
+        <p>Turn HDR10 episodes and clips into SDR copies with the right colours for After Effects. Uses your NVIDIA card when you have one.</p>
+        <div class="hdr" aria-hidden="true"><span>HDR</span><i></i><span>SDR</span></div>
+        <p class="tiny">Free: one a day. Pro: unlimited.</p>
+      </article>
+      <article class="sp rv">
+        <span class="badge">Pro</span>
+        <h3>No music. Louder dialogue.</h3>
+        <p>Remove the music and keep the voices and effects, or lift the dialogue. Works with 5.1, 7.1 and stereo episodes.</p>
+        <div class="wave js-wave" aria-hidden="true"></div>
+      </article>
+      <article class="sp rv">
+        <h3>Opens in After Effects</h3>
+        <p>“Fix for After Effects” makes MP4 and MOV files safe to edit, even a whole folder at once. AV1 and VP9 come out as ProRes by themselves.</p>
+        <ul class="chips" aria-label="Works with"><li>After Effects</li><li>Premiere Pro</li><li>CapCut</li></ul>
+      </article>
+
       <article class="sp rv span2">
         <h3>Export bit for bit, or frame exact.</h3>
         <div class="seg" role="tablist" aria-label="Export quality">
@@ -511,21 +566,27 @@ h1 { margin: 28px auto 0; max-width: 11.5ch; font-size: clamp(3rem, 8.2vw, 7rem)
           <button type="button" role="tab" id="t-enc" aria-controls="p-enc" aria-selected="false" tabindex="-1">Re-encode</button>
         </div>
         <div role="tabpanel" id="p-orig" aria-labelledby="t-orig">
-          <p style="margin-top:16px">No re-encoding. The picture is copied exactly as it is, ready for After Effects and Premiere.</p>
-          <ul class="chips"><li>MKV</li><li>MP4</li><li>MOV</li><li>Clips or one file</li></ul>
+          <p style="margin-top:16px">No re-encoding. The picture is copied exactly as it is. Auto Cut starts and ends every clip exactly on its shot.</p>
+          <ul class="chips"><li>MKV</li><li>MP4</li><li>MOV</li><li>Clips or one file</li><li>A folder for each person</li></ul>
         </div>
         <div role="tabpanel" id="p-enc" aria-labelledby="t-enc" hidden>
           <p style="margin-top:16px">Every clip starts and ends exactly on its shot, using your GPU when it can.</p>
           <ul class="chips"><li>H.264</li><li>H.265</li><li>ProRes</li></ul>
         </div>
       </article>
+      <article class="sp rv">
+        <h3>Invite a friend</h3>
+        <p>When a friend installs Rclips from your link, you get a full day of Pro.</p>
+        <div class="gift" aria-hidden="true"><span>+1 day</span>Pro</div>
+      </article>
+
       <article class="sp rv" style="grid-column:1 / -1">
         <div class="packrow">
           <div>
-            <span class="badge">Pro</span>
+            <span class="badge">Free to sort · export on Pro</span>
             <h3>Screen Pack: old clips, back to shots.</h3>
-            <p>Screen Pack splits clip files you already made into their shots. Delete what you don’t need, then export.</p>
-            <dl class="facts"><dt>Views</dt><dd>Grid or timeline</dd><dt>Export</dt><dd>Each shot as its own file, or one file</dd></dl>
+            <p>Add clips you already made and Rclips splits them into their shots. Sort them into folders, press M to join a shot with the next one, and delete what you don’t need. One free export to try.</p>
+            <dl class="facts"><dt>Views</dt><dd>Grid or timeline</dd><dt>Keys</dt><dd>1-9 folders, M join, Shift+M split, Ctrl+Z undo</dd><dt>Export</dt><dd>One folder for each folder you made</dd></dl>
           </div>
           <div class="packgrid js-pack" aria-hidden="true"></div>
         </div>
@@ -559,13 +620,13 @@ h1 { margin: 28px auto 0; max-width: 11.5ch; font-size: clamp(3rem, 8.2vw, 7rem)
       <article class="plan sp rv">
         <h3>Free</h3>
         <p class="price">$0 <small>forever</small></p>
-        <ul><li>1 new episode a day</li><li>1 file type change a day</li><li>+1 of each a day for every account you follow, up to 4</li><li>Cut one part: unlimited</li></ul>
+        <ul><li>1 new episode a day</li><li>1 file type change a day</li><li>+1 of each a day for every account you follow, up to 4</li><li>Cut one part: unlimited</li><li>HDR to SDR: 1 a day</li><li>Screen Pack: sort for free, 1 export to try</li></ul>
         <a class="btn btn--ghost" href="https://github.com/rclips-updates/rclips-releases/releases/latest/download/Rclips-Setup.exe">Download</a>
       </article>
       <article class="plan sp rv">
         <h3>Pro monthly</h3>
         <p class="price" data-price="3.99">$3.99 <small>a month</small></p>
-        <ul><li>Unlimited episodes and file type changes</li><li>Whole seasons at once</li><li>Best clips and Screen Pack</li><li>Cancel anytime</li></ul>
+        <ul><li>Unlimited episodes and file type changes</li><li>Whole seasons at once</li><li>Screen Pack and folder exports</li><li>Unlimited HDR to SDR</li><li>No music and Louder dialogue</li><li>Cancel anytime</li></ul>
         <a class="btn btn--ghost" data-checkout="monthly" href="https://buy.polar.sh/polar_cl_RimA29bLvjTudW0Ozbz25HsnQs6jF912bJnTB4IYV3t" target="_blank" rel="noopener">Get monthly</a>
       </article>
       <article class="plan sp rv">
@@ -604,8 +665,9 @@ h1 { margin: 28px auto 0; max-width: 11.5ch; font-size: clamp(3rem, 8.2vw, 7rem)
   <div class="wrap">
     <h2 id="faq-h" class="rv">Questions</h2>
     <details><summary>Is the quality really the same as the original?</summary><p>Yes. By default Rclips cuts without re-encoding, so every frame is the original picture. Re-encoding is only used if you choose it.</p></details>
-    <details><summary>What files does it work with?</summary><p>Episodes in MKV, MP4 or MOV, like Blu-ray Remux and WEB-DL files. Clips can be saved as MKV, MP4 or MOV.</p></details>
-    <details><summary>Does it work with After Effects and Premiere?</summary><p>Yes. Save as MP4 or MOV, or use Change file type to turn an MKV into an MP4 that After Effects opens.</p></details>
+    <details><summary>What files does it work with?</summary><p>Episodes in MKV, MP4 or MOV, like Blu-ray Remux and WEB-DL files. Clips can be saved as MKV, MP4 or MOV. AV1 and VP9 videos are saved as ProRes so they open in After Effects.</p></details>
+    <details><summary>Does it work with HDR episodes?</summary><p>Yes. HDR to SDR turns HDR10 episodes and clips into SDR copies with the right colours for After Effects, and you can try one minute first. It uses your NVIDIA card when you have one. Free: one a day. Pro: unlimited.</p></details>
+    <details><summary>Does it work with After Effects and Premiere?</summary><p>Yes. Save as MP4 or MOV, or use Change file type to turn an MKV into an MP4 that After Effects opens. If a file still gives After Effects trouble, “Fix for After Effects” makes it safe, one file or a whole folder.</p></details>
     <details><summary>Are my videos uploaded anywhere?</summary><p>No. Everything runs on your computer. Rclips only goes online to check for updates and to activate Pro. Monthly and yearly plans also check in once a day and keep working up to 14 days offline. Lifetime never needs to check in.</p></details>
     <details><summary>How does Pro work?</summary><p>After you buy, Polar sends you an email. Tap “Access purchase” in it to see your license key, then paste the key into Rclips and Pro turns on for that computer.</p></details>
     <details><summary>Can I move Pro to a new computer?</summary><p>Yes. Deactivate the old computer yourself from the Polar customer portal, then paste your key on the new one.</p></details>
@@ -697,6 +759,7 @@ h1 { margin: 28px auto 0; max-width: 11.5ch; font-size: clamp(3rem, 8.2vw, 7rem)
     el.innerHTML = h;
   });
   const fr = $('.js-frames'); if (fr) { let h = ''; for (let i = 0; i < 20; i++) h += '<span' + (i >= 7 && i <= 12 ? ' class="on"' : '') + '></span>'; fr.innerHTML = h; }
+  const wv = $('.js-wave'); if (wv) { let h = ''; for (let i = 0; i < 28; i++) h += '<span' + (i % 3 ? ' class="v"' : '') + ' style="animation-delay:' + ((i * 137) % 900) + 'ms;height:' + (30 + (i * 53) % 70) + '%"></span>'; wv.innerHTML = h; }
   const pk = $('.js-pack'); if (pk) { let h = ''; for (let i = 0; i < 32; i++) h += '<span style="background:' + tones[i % 4][(i * 3) % 5] + '"></span>'; pk.innerHTML = h; }
 
   // Live demo: pick a face, skip shots, export
@@ -816,6 +879,8 @@ h1 { margin: 28px auto 0; max-width: 11.5ch; font-size: clamp(3rem, 8.2vw, 7rem)
     .map((l) => l.replace(/^[-*•]\s+/, '').replace(/[*_`#]/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/https?:\/\/\S+/g, '').trim())
     .filter((l) => l.length > 3 && !/github/i.test(l));
   const fmtDate = (iso) => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
+  // Release notes of versions whose GitHub releases were removed. Newer ones come from the release list.
+  const HISTORY = [{"v": "2.8.4", "d": "2026-12-18T12:00:00Z", "notes": ["Review: new \"Open as Screen Pack\". See a person's shots in a big player with a strip below, play them one after another, and sort them into your folders with 1-9. Then export from the main window as always.", "Review folders: a click on a folder puts in the last shot you clicked (Shift+click: all selected shots). Folders can be deleted, and they are saved with the episode.", "Cut parts: subtitles. Save the part's subtitles as an .srt file next to it, or keep them inside an MKV.", "Cut parts in original quality is faster: about half the time for Blu-ray MKV, and about a quarter less for MP4 and MOV. The files are the same as before."]}, {"v": "2.8.2", "d": "2026-12-17T12:00:00Z", "notes": ["Cut parts is faster.", "Fixed: a part cut as MKV could show the whole episode's length in CapCut and Premiere Pro.", "Review folders: click a folder to put the selected shots in it, and add your own folders with \"+\".", "The main Export now keeps your Review folders: every folder is exported on its own. (Pro)", "Add shots to a person by hand in Review, for faces Auto Cut can't see (masks, helmets).", "AV1 and VP9 videos are exported as ProRes automatically, so they open in After Effects."]}, {"v": "2.8.1", "d": "2026-12-14T12:00:00Z", "notes": ["Auto Cut: every clip now starts and ends exactly on its shot. No more stray frames from the next scene. On by default for H.264 episodes, and you can turn it off for the fastest export.", "Episode sound now works with stereo episodes: \"No music\" removes the music and keeps the voices and effects. It takes a few minutes, and a small 31 MB file is downloaded the first time. (Pro)", "Cut parts: the window now fits small screens.", "Cancel now stops a long export within a second.", "Fixed: saving as MKV could fail on some parts."]}, {"v": "2.7.8", "d": "2026-12-11T12:00:00Z", "notes": ["Cut parts: a cleaner window with a real player. Space plays with sound, pause lands on the exact frame, arrow keys step, I and O mark the part. Preview quality: Auto, Full, Half, Quarter.", "Cut parts: SmartCut. Frame-exact cuts, and the rest of the part stays the untouched original.", "Cut parts: choose the audio track when a file has more than one.", "Episode sound for 5.1 / 7.1: \"No music\" or \"Louder dialogue\" for exports and cut parts. (Pro)", "Screen Pack is now in every language.", "Sort a person's shots into folders while you review them: hover a shot, press 1-9, then export each folder. (Pro)", "Convert: new \"Fix for After Effects\" for MP4/MOV episodes and clips.", "Settings: fix a whole folder of clips for After Effects.", "A warning if a file could not be made safe for After Effects.", "Short clips from Blu-ray episodes are now always safe for After Effects."]}, {"v": "2.7.6", "d": "2026-12-08T12:00:00Z", "notes": ["HDR to SDR: turn HDR10 episodes and clips into SDR copies with the right colours for After Effects. Try one minute first. Uses your NVIDIA card when you have one. Free: one a day. Pro: unlimited.", "Cut parts and Auto Cut can save HDR clips as SDR copies, or convert the whole episode and cut the shots from it.", "Louder dialogue for 5.1 / 7.1 sound when converting to SDR (off by default).", "Quick buttons in the top bar: follow, report a problem, invite a friend, light/dark.", "Screen Pack: when \"Go to the next shot by itself\" is off, a shot repeats until you sort it.", "Export each person to their own folder."]}, {"v": "2.7.4", "d": "2026-12-06T12:00:00Z", "notes": ["A calmer, clearer look across the whole app.", "New Help window (the \"?\" button): how it works, shortcuts, and what's new.", "A quick 3-step guide the first time you open Rclips.", "Invite a friend: when they install Rclips from your link, you get a full day of Pro.", "Report a problem from inside the app.", "The taskbar icon flashes when a long job finishes.", "Fixed the Telegram button not opening if you had already followed."]}, {"v": "2.7.3", "d": "2026-12-06T12:00:00Z", "notes": ["Screen Pack: saving every shot as its own file is up to 2.5x faster. The files are exactly the same.", "Fixed some text staying in the old language after switching language."]}, {"v": "2.7.2", "d": "2026-12-05T12:00:00Z", "notes": ["Screen Pack Grid: every shot is on one scrolling page, no more pages.", "Screen Pack Grid: sort without the player. Select shots (Ctrl or Shift + click), then press 1-9 to send them to a folder, Delete to remove, M to join, Ctrl+Z to undo.", "Screen Pack Grid: a play button on each shot.", "Screen Pack timeline: make the shots bigger or smaller with the - / + buttons or Ctrl + mouse wheel.", "Fixed an error message that could show the first time the app opened after an update."]}, {"v": "2.7.1", "d": "2026-12-05T12:00:00Z", "notes": ["One-file-per-episode exports now play right in After Effects: no more 2-frame freeze where clips are joined, and the sound no longer drifts ahead of the picture in long files.", "Fixed frames coming out in the wrong order in files made from H.265 sources.", "Screen Pack: a scroll bar under the shots, like a timeline.", "Screen Pack: deleted shots leave the strip, and Ctrl+Z brings them back. Grid view shows all shots together."]}, {"v": "2.7.0", "d": "2026-12-04T12:00:00Z", "notes": ["Screen Pack is now open to everyone: add your clips and sort the shots for free. Exporting is Pro, with one free export to try.", "Screen Pack folders: make folders (Happy, Sad, Walking...) and send shots to them with keys 1-9 or drag and drop. Export gives you one folder for each.", "Screen Pack: press M to join a shot with the next one, Shift+M to split it.", "Screen Pack (Beta): sort walking and silent shots automatically.", "New: Cut parts. Cut several parts from one video in one go.", "A back arrow on the episode screen, and Screen Pack shows the name of the file you are working on."]}];
   const showDl = (n) => document.querySelectorAll('.js-dl').forEach((el) => { el.textContent = n.toLocaleString('en-US') + ' downloads so far'; el.hidden = false; });
   const news = $('.js-news');
   const showNews = (rels) => {
@@ -828,7 +893,7 @@ h1 { margin: 28px auto 0; max-width: 11.5ch; font-size: clamp(3rem, 8.2vw, 7rem)
       if (i === 0) { const t = document.createElement('span'); t.className = 'rel__tag'; t.textContent = 'Latest'; side.append(t); }
       if (r.d) { const tm = document.createElement('time'); tm.dateTime = r.d.slice(0, 10); tm.textContent = fmtDate(r.d); side.append(tm); }
       const ul = document.createElement('ul');
-      r.notes.slice(0, 6).forEach((n) => { const li = document.createElement('li'); li.textContent = n; ul.append(li); });
+      r.notes.slice(0, 12).forEach((n) => { const li = document.createElement('li'); li.textContent = n; ul.append(li); });
       art.append(side, ul); news.append(art);
     });
     if (rels.length > 3) {
@@ -837,10 +902,15 @@ h1 { margin: 28px auto 0; max-width: 11.5ch; font-size: clamp(3rem, 8.2vw, 7rem)
       news.append(more);
     }
   };
+  const semver = (v) => v.split('.').map((x) => +x || 0);
+  const newer = (a, b) => { const x = semver(a.v), y = semver(b.v); for (let i = 0; i < Math.max(x.length, y.length); i++) { if ((x[i] || 0) !== (y[i] || 0)) return (y[i] || 0) - (x[i] || 0); } return 0; };
+  const merge = (live) => { const m = {}; HISTORY.forEach((r) => { m[r.v] = r; }); (live || []).forEach((r) => { m[r.v] = r; }); return Object.values(m).sort(newer).slice(0, 12); };
   const useRels = (data) => {
     if (data.n > 0) showDl(data.n);
-    if (data.rels && data.rels.length) { showVer({ tag: data.rels[0].v, notes: data.rels[0].notes }); showNews(data.rels); }
+    const all = merge(data.rels);
+    if (all.length) { showVer({ tag: all[0].v, notes: all[0].notes }); showNews(all); }
   };
+  showNews(merge([]));
   let cached = null; try { cached = JSON.parse(sessionStorage.getItem('rc-rel') || 'null'); } catch (e) {}
   if (cached && Date.now() - cached.t < 3600000) useRels(cached); else {
     const saved = fetch('/downloads.json?x=' + Date.now(), { cache: 'no-store' }).then((r) => r.ok ? r.json() : {}).catch(() => ({}));

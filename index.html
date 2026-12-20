@@ -311,6 +311,7 @@ kbd { display: inline-grid; place-items: center; min-width: 26px; height: 26px; 
 .legal h2 { font-size: 2.25rem; }
 .legal h3 { font-size: 1.375rem; margin: 40px 0 8px; }
 .legal p { color: var(--ink2); }
+.legal p + p { margin-top: 12px; }
 .legal__date { color: var(--muted) !important; font-size: .875rem; margin-top: 8px; }
 
 .foot { border-top: 1px solid #26262a; padding-block: 28px 44px; font-size: .875rem; color: var(--soft); }
@@ -436,10 +437,10 @@ kbd { display: inline-grid; place-items: center; min-width: 26px; height: 26px; 
               <div class="tools">
                 <span id="d-chips" style="display:contents">
                   <button type="button" class="fchip" data-f="all" aria-pressed="true">All</button>
-                  <button type="button" class="fchip" data-f="close" aria-pressed="false">Close-ups</button>
+                  <button type="button" class="fchip" data-f="close" aria-pressed="false">Close-up</button>
                   <button type="button" class="fchip" data-f="walk" aria-pressed="false">Walking</button>
-                  <button type="button" class="fchip" data-f="turn" aria-pressed="false">Head turns</button>
-                  <button type="button" class="fchip" data-f="quiet" aria-pressed="false">Quiet moments</button>
+                  <button type="button" class="fchip" data-f="turn" aria-pressed="false">Head/body turn</button>
+                  <button type="button" class="fchip" data-f="quiet" aria-pressed="false">Still &amp; quiet</button>
                 </span>
                 <button type="button" class="btn btn--red" id="d-exp" disabled>Export</button>
               </div>
@@ -513,8 +514,8 @@ kbd { display: inline-grid; place-items: center; min-width: 26px; height: 26px; 
     <div class="bento">
       <article class="sp rv span2">
         <h3>Pick a face. Every shot is already there.</h3>
-        <p>Keep or skip each one, or filter to close-ups, walking, head turns and quiet moments.</p>
-        <div class="lits" aria-hidden="true"><span>Close-ups</span><span style="animation-delay:1.25s">Walking</span><span style="animation-delay:2.5s">Head turns</span><span style="animation-delay:3.75s">Quiet moments</span></div>
+        <p>Keep or skip each one, or filter them: close-ups, alone, walking, still and quiet, head or body turns, and no credits.</p>
+        <div class="lits" aria-hidden="true"><span style="animation-duration:6s;animation-delay:0s">Close-up</span><span style="animation-duration:6s;animation-delay:1s">Alone</span><span style="animation-duration:6s;animation-delay:2s">Walking</span><span style="animation-duration:6s;animation-delay:3s">Still &amp; quiet</span><span style="animation-duration:6s;animation-delay:4s">Head/body turn</span><span style="animation-duration:6s;animation-delay:5s">No credits</span></div>
       </article>
       <article class="sp rv">
         <h3>Faces are remembered</h3>
@@ -523,7 +524,7 @@ kbd { display: inline-grid; place-items: center; min-width: 26px; height: 26px; 
       </article>
 
       <article class="sp rv span2">
-        <span class="badge">Exporting folders is Pro</span>
+        <span class="badge">Pro</span>
         <h3>Sort shots into folders with 1-9.</h3>
         <p>Make folders like Happy, Sad or Walking, press a number to send a shot there, and every folder is exported on its own.</p>
         <div class="fold" aria-hidden="true">
@@ -543,14 +544,14 @@ kbd { display: inline-grid; place-items: center; min-width: 26px; height: 26px; 
 
       <article class="sp rv">
         <h3>HDR to SDR</h3>
-        <p>Turn HDR10 episodes and clips into SDR copies with the right colours for After Effects. Uses your NVIDIA card when you have one.</p>
+        <p>Turn HDR10 episodes and clips into SDR copies with the right colours for After Effects. Faster with an NVIDIA card, and it still works without one.</p>
         <div class="hdr" aria-hidden="true"><span>HDR</span><i></i><span>SDR</span></div>
         <p class="tiny">Free: one a day. Pro: unlimited.</p>
       </article>
       <article class="sp rv">
         <span class="badge">Pro</span>
         <h3>No music. Louder dialogue.</h3>
-        <p>Remove the music and keep the voices and effects, or lift the dialogue. Works with 5.1, 7.1 and stereo episodes.</p>
+        <p>Remove the music and keep the voices and effects, even on stereo episodes. Louder dialogue lifts the voices on 5.1 and 7.1 sound.</p>
         <div class="wave js-wave" aria-hidden="true"></div>
       </article>
       <article class="sp rv">
@@ -570,13 +571,13 @@ kbd { display: inline-grid; place-items: center; min-width: 26px; height: 26px; 
           <ul class="chips"><li>MKV</li><li>MP4</li><li>MOV</li><li>Clips or one file</li><li>A folder for each person</li></ul>
         </div>
         <div role="tabpanel" id="p-enc" aria-labelledby="t-enc" hidden>
-          <p style="margin-top:16px">Every clip starts and ends exactly on its shot, using your GPU when it can.</p>
+          <p style="margin-top:16px">Every clip starts and ends exactly on its shot. H.265 needs a graphics card or a PC that can encode it.</p>
           <ul class="chips"><li>H.264</li><li>H.265</li><li>ProRes</li></ul>
         </div>
       </article>
       <article class="sp rv">
         <h3>Invite a friend</h3>
-        <p>When a friend installs Rclips from your link, you get a full day of Pro.</p>
+        <p>When a friend installs Rclips from your link, you get a full day of Pro. Up to 7 friends a month, and the days add up.</p>
         <div class="gift" aria-hidden="true"><span>+1 day</span>Pro</div>
       </article>
 
@@ -599,7 +600,7 @@ kbd { display: inline-grid; place-items: center; min-width: 26px; height: 26px; 
   <div class="wrap">
     <div class="news__head rv">
       <div><p class="kicker">Always getting better</p><h2 id="new-h">What’s new.</h2></div>
-      <p class="soft">The newest update reaches you the moment you open Rclips. Here is what it brought.</p>
+      <p class="soft">Rclips tells you about each new update when you open it, and installs it in one click. Here is the latest.</p>
     </div>
     <div class="news__list js-news">
       <article class="rel rel--now">
@@ -638,7 +639,7 @@ kbd { display: inline-grid; place-items: center; min-width: 26px; height: 26px; 
       <article class="plan plan--best sp rv">
         <h3>Pro lifetime <span>Pay once</span></h3>
         <p class="price" data-price="49.99">$49.99 <small>once</small></p>
-        <ul><li>Everything in Pro, no subscription</li><li>Works offline after activation</li><li>All future updates</li></ul>
+        <ul><li>Everything in Pro, no subscription</li><li>Works up to 60 days offline</li><li>All future updates</li></ul>
         <a class="btn btn--red" data-checkout="lifetime" href="https://buy.polar.sh/polar_cl_loiJTVUo667ikIcryRjF6iyNoYMpf2EfdIbZP4etOg0" target="_blank" rel="noopener">Get lifetime</a>
       </article>
     </div>
@@ -666,13 +667,15 @@ kbd { display: inline-grid; place-items: center; min-width: 26px; height: 26px; 
     <h2 id="faq-h" class="rv">Questions</h2>
     <details><summary>Is the quality really the same as the original?</summary><p>Yes. By default Rclips cuts without re-encoding, so every frame is the original picture. Re-encoding is only used if you choose it.</p></details>
     <details><summary>What files does it work with?</summary><p>Episodes in MKV, MP4 or MOV, like Blu-ray Remux and WEB-DL files. Clips can be saved as MKV, MP4 or MOV. AV1 and VP9 videos are saved as ProRes so they open in After Effects.</p></details>
-    <details><summary>Does it work with HDR episodes?</summary><p>Yes. HDR to SDR turns HDR10 episodes and clips into SDR copies with the right colours for After Effects, and you can try one minute first. It uses your NVIDIA card when you have one. Free: one a day. Pro: unlimited.</p></details>
+    <details><summary>Does it work with HDR episodes?</summary><p>Yes. HDR to SDR turns HDR10 episodes and clips into SDR copies with the right colours for After Effects, and you can try one minute first. It is faster with an NVIDIA card and still works without one. Free: one a day. Pro: unlimited.</p></details>
     <details><summary>Does it work with After Effects and Premiere?</summary><p>Yes. Save as MP4 or MOV, or use Change file type to turn an MKV into an MP4 that After Effects opens. If a file still gives After Effects trouble, “Fix for After Effects” makes it safe, one file or a whole folder.</p></details>
-    <details><summary>Are my videos uploaded anywhere?</summary><p>No. Everything runs on your computer. Rclips only goes online to check for updates and to activate Pro. Monthly and yearly plans also check in once a day and keep working up to 14 days offline. Lifetime never needs to check in.</p></details>
+    <details><summary>Are my videos uploaded anywhere?</summary><p>No. Everything runs on your computer. Rclips goes online to check for updates and to check your Pro license. Monthly and yearly keep working up to 14 days offline, and Lifetime up to 60 days. Going online again renews it.</p></details>
     <details><summary>How does Pro work?</summary><p>After you buy, Polar sends you an email. Tap “Access purchase” in it to see your license key, then paste the key into Rclips and Pro turns on for that computer.</p></details>
     <details><summary>Can I move Pro to a new computer?</summary><p>Yes. Deactivate the old computer yourself from the Polar customer portal, then paste your key on the new one.</p></details>
     <details><summary>Windows says the app is not safe. Is it?</summary><p>It is a normal warning for new apps from small developers. Click More info, then Run anyway.</p></details>
     <details><summary>How many free tries do I get?</summary><p>1 new episode and 1 file type change a day. Follow us on Instagram, TikTok or Telegram from inside the app and each account adds 1 more of each, up to 4 a day. Cutting a single part is always unlimited.</p></details>
+    <details><summary>Do I need a graphics card?</summary><p>No. Rclips works without one. HDR to SDR is faster with an NVIDIA card, and saving as H.265 needs a graphics card or a PC that can encode it.</p></details>
+    <details><summary>What languages is Rclips in?</summary><p>15 languages: English, Arabic, Chinese, Hindi, Spanish, French, Portuguese, Russian, Indonesian, Urdu, German, Japanese, Italian, Turkish and Korean.</p></details>
     <details><summary>Does Rclips work on Mac?</summary><p>Not right now. Rclips is Windows only.</p></details>
     <p class="faq__help">Still stuck? Email <a class="js-contact" href="mailto:support@rediting.com">support@rediting.com</a>.</p>
   </div>
@@ -681,7 +684,7 @@ kbd { display: inline-grid; place-items: center; min-width: 26px; height: 26px; 
 <section class="close" aria-labelledby="close-h">
   <div class="wrap">
     <h2 id="close-h" class="rv">Drop in tonight’s <span>episode.</span></h2>
-    <p>Windows 10 and 11. About 340 MB. Every update installs itself when you open the app.</p>
+    <p>Windows 10 and 11. About 340 MB. In 15 languages, Arabic included.</p>
     <a class="btn btn--red btn--lg" href="https://github.com/rclips-updates/rclips-releases/releases/latest/download/Rclips-Setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download free for Windows</a>
   </div>
   <p class="mast rv" aria-hidden="true">R Editing</p>
@@ -711,7 +714,12 @@ kbd { display: inline-grid; place-items: center; min-width: 26px; height: 26px; 
     <h3>Your videos stay on your computer</h3>
     <p>Rclips analyzes and cuts your episodes on your own computer. Videos, faces and clips are never uploaded.</p>
     <h3>What goes online</h3>
-    <p>Rclips checks GitHub for updates. When you activate Pro, your license key and a random ID for your computer are sent to check the license. Nothing else is sent.</p>
+    <p>Rclips has no usage tracking. It goes online only for these:</p>
+    <p><b>Updates.</b> Each time it opens, Rclips checks GitHub for a new version, sending only the app name and version number. Updates are signed and checked before they install.</p>
+    <p><b>Pro.</b> Your license key, an activation ID and a one-way fingerprint of your computer are sent to Polar and to our server to check your license, about once a day. The fingerprint cannot be turned back into your computer’s ID.</p>
+    <p><b>Telegram and invites.</b> If you link Telegram or invite a friend, a random code is sent to our server. For invites, our server keeps which Telegram account joined from your link and how many Pro days you earned.</p>
+    <p><b>Models.</b> The first time you use some features, Rclips downloads AI models from GitHub or Hugging Face. Nothing is sent to them.</p>
+    <p><b>Problem reports.</b> “Report a problem” opens our Telegram support chat in your browser. “Save Problem Report” saves a text file on your desktop with the app version, Windows version, computer ID, Pro status, settings and recent log lines. Nothing is sent unless you send that file yourself.</p>
     <h3>Website visits</h3>
     <p>This website counts visits with Cloudflare Web Analytics, which uses no cookies and does not follow you across other sites.</p>
     <h3>Payments</h3>

@@ -22,7 +22,7 @@
 <meta name="twitter:title" content="Rclips: every clip of your character, cut automatically">
 <meta name="twitter:description" content="Apps and scripts for video editors. Rclips: every clip of your character, cut automatically, in 100% original quality.">
 <meta name="twitter:image" content="https://rediting.com/og-image.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Rclips","description":"Rclips finds every face in an episode and exports each character's shots in 100% original quality.","url":"https://rediting.com/","downloadUrl":"https://github.com/rclips-updates/rclips-releases/releases/latest/download/Rclips-Setup.exe","image":"https://rediting.com/og-image.jpg","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"2.8.4","publisher":{"@type":"Organization","name":"R Editing","url":"https://rediting.com/","logo":"https://rediting.com/icon-512.png"},"offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Pro Monthly","price":"3.99","priceCurrency":"USD"},{"@type":"Offer","name":"Pro Yearly","price":"29.99","priceCurrency":"USD"},{"@type":"Offer","name":"Pro Lifetime","price":"69.99","priceCurrency":"USD"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Rclips","description":"Rclips finds every face in an episode and exports each character's shots in 100% original quality.","url":"https://rediting.com/","downloadUrl":"https://github.com/rclips-updates/rclips-releases/releases/latest/download/Rclips-Setup.exe","image":"https://rediting.com/og-image.jpg","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"2.9.0","publisher":{"@type":"Organization","name":"R Editing","url":"https://rediting.com/","logo":"https://rediting.com/icon-512.png"},"offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Pro Monthly","price":"3.99","priceCurrency":"USD"},{"@type":"Offer","name":"Pro Yearly","price":"29.99","priceCurrency":"USD"},{"@type":"Offer","name":"Pro Lifetime","price":"69.99","priceCurrency":"USD"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -400,8 +400,8 @@ kbd { display: inline-grid; place-items: center; min-width: 26px; height: 26px; 
   <div class="wrap">
     <div class="hero__text">
       <div class="ver w">
-        <button type="button" class="pill js-ver-btn" aria-expanded="false" aria-controls="ver-notes"><i></i><span class="js-ver">Rclips 2.8.4 is out</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-        <div class="ver__notes" id="ver-notes" hidden><p class="ver__h js-ver-h">What’s new in 2.8.4</p><ul class="js-ver-list"><li>Open a person’s shots as a Screen Pack, play them one after another and sort them into folders.</li></ul></div>
+        <button type="button" class="pill js-ver-btn" aria-expanded="false" aria-controls="ver-notes"><i></i><span class="js-ver">Rclips 2.9.0 is out</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="ver__notes" id="ver-notes" hidden><p class="ver__h js-ver-h">What’s new in 2.9.0</p><ul class="js-ver-list"><li>Fixed: a failed or cancelled Auto Cut or file-type change no longer uses up your free one for the day.</li><li>Fixed: the Pro window could open behind another window, or scrolled down past its message.</li><li>Fixed: the daily episode message showed the wrong number.</li><li>Fixed: Esc in the Pro window also closed the window under it.</li><li>Safer license activation.</li></ul></div>
       </div>
       <h1 id="hero-h"><span class="w" style="animation-delay:.05s">Every</span> <span class="w" style="animation-delay:.13s">clip</span> <span class="w" style="animation-delay:.21s">of</span> <span class="w" style="animation-delay:.29s">your</span> <span class="w" style="animation-delay:.37s">character,</span> <span class="w cut" style="animation-delay:.6s">cut.</span></h1>
       <p class="hero__lead w" style="animation-delay:.75s">Drop in an episode. Rclips finds every face and every shot, in original quality.</p>
@@ -604,8 +604,8 @@ kbd { display: inline-grid; place-items: center; min-width: 26px; height: 26px; 
     </div>
     <div class="news__list js-news">
       <article class="rel rel--now">
-        <div class="rel__side"><b>2.8.4</b><span class="rel__tag">Latest</span><time datetime="2026-12-18">18 Dec 2026</time></div>
-        <ul><li>Open a person’s shots as a Screen Pack: play them one after another and sort them into your folders with 1-9.</li><li>Review folders: click a folder to put in the last shot you clicked. Folders are saved with the episode.</li><li>Cut parts: save the part’s subtitles as an .srt file next to it, or keep them inside an MKV.</li><li>Cut parts in original quality is faster: about half the time for Blu-ray MKV.</li></ul>
+        <div class="rel__side"><b>2.9.0</b><span class="rel__tag">Latest</span><time datetime="2026-12-27">27 Dec 2026</time></div>
+        <ul><li>Fixed: a failed or cancelled Auto Cut or file-type change no longer uses up your free one for the day.</li><li>Fixed: the Pro window could open behind another window, or scrolled down past its message.</li><li>Fixed: the daily episode message showed the wrong number.</li><li>Fixed: Esc in the Pro window also closed the window under it.</li><li>Safer license activation.</li></ul>
       </article>
     </div>
   </div>
@@ -889,7 +889,7 @@ kbd { display: inline-grid; place-items: center; min-width: 26px; height: 26px; 
   const fmtDate = (iso) => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
   // Release notes of versions whose GitHub releases were removed. Newer ones come from the release list.
   // Fallback if the release list cannot be read. The newest release from the list replaces it.
-  const HISTORY = [{"v": "2.8.4", "d": "2026-12-18T12:00:00Z", "notes": ["Review: new \"Open as Screen Pack\". See a person's shots in a big player with a strip below, play them one after another, and sort them into your folders with 1-9. Then export from the main window as always.", "Review folders: a click on a folder puts in the last shot you clicked (Shift+click: all selected shots). Folders can be deleted, and they are saved with the episode.", "Cut parts: subtitles. Save the part's subtitles as an .srt file next to it, or keep them inside an MKV.", "Cut parts in original quality is faster: about half the time for Blu-ray MKV, and about a quarter less for MP4 and MOV. The files are the same as before."]}];
+  const HISTORY = [{"v": "2.9.0", "d": "2026-12-27T13:57:24Z", "notes": ["Fixed: a failed or cancelled Auto Cut or file-type change no longer uses up your free one for the day.", "Fixed: the Pro window could open behind another window, or scrolled down past its message.", "Fixed: the daily episode message showed the wrong number.", "Fixed: Esc in the Pro window also closed the window under it.", "Safer license activation."]}];
   const showDl = (n) => document.querySelectorAll('.js-dl').forEach((el) => { el.textContent = n.toLocaleString('en-US') + ' downloads so far'; el.hidden = false; });
   const news = $('.js-news');
   const showNews = (rels) => {
@@ -920,8 +920,8 @@ kbd { display: inline-grid; place-items: center; min-width: 26px; height: 26px; 
     if (all.length) { showVer({ tag: all[0].v, notes: all[0].notes }); showNews(all); }
   };
   showNews(merge([]));
-  let cached = null; try { cached = JSON.parse(sessionStorage.getItem('rc-rel') || 'null'); } catch (e) {}
-  if (cached && Date.now() - cached.t < 3600000) useRels(cached); else {
+  let cached = null; try { cached = JSON.parse(sessionStorage.getItem('rc-rel2') || 'null'); } catch (e) {}
+  if (cached && Date.now() - cached.t < 600000) useRels(cached); else {
     const saved = fetch('/downloads.json?x=' + Date.now(), { cache: 'no-store' }).then((r) => r.ok ? r.json() : {}).catch(() => ({}));
     const live = fetch('https://api.github.com/repos/rclips-updates/rclips-releases/releases?per_page=100').then((r) => r.ok ? r.json() : []).catch(() => []);
     Promise.all([saved, live]).then(([s, l]) => {
@@ -933,8 +933,14 @@ kbd { display: inline-grid; place-items: center; min-width: 26px; height: 26px; 
         .sort((a, b) => new Date(b.published_at) - new Date(a.published_at))
         .map((r) => ({ v: r.tag_name.replace(/^v/i, ''), d: r.published_at, notes: cleanNotes(r.body) }))
         .filter((r) => r.notes.length).slice(0, 8);
+      // Release list unreachable: the hourly downloads.json still knows the newest version number
+      if (!rels.length) {
+        const top = Object.keys(s || {}).filter((k) => /^v?\d+(\.\d+)+$/.test(k)).map((k) => ({ v: k.replace(/^v/i, ''), d: '', notes: ['Open Rclips to update in one click.'] })).sort(newer)[0];
+        useRels({ n, rels: top && newer(top, HISTORY[0]) < 0 ? [top] : [] });
+        return; // a failed read is never cached, so the next visit tries again
+      }
       const data = { n, rels, t: Date.now() };
-      if (n > 0 || rels.length) { try { sessionStorage.setItem('rc-rel', JSON.stringify(data)); } catch (e) {} }
+      try { sessionStorage.setItem('rc-rel2', JSON.stringify(data)); } catch (e) {}
       useRels(data);
     });
   }

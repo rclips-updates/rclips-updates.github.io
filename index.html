@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://eu-assets.i.posthog.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://eu.i.posthog.com https://eu-assets.i.posthog.com https://cloudflareinsights.com https://static.cloudflareinsights.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>R Editing: apps and scripts for video editors</title>
 <meta name="description" content="Apps and scripts for video editors, made by an editor. Rclips cuts every clip of your character automatically.">
@@ -33,9 +35,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 h1, h2, p { margin: 0; }
 h1, h2, .door b { letter-spacing: -.045em; line-height: .98; }
 :focus-visible { outline: 2px solid #ff8ea0; outline-offset: 3px; border-radius: 10px; }
-.cv { position: fixed; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.cv { position: fixed; left: 0; top: 0; display: block; pointer-events: none; }
+.probe { position: absolute; visibility: hidden; width: 0; pointer-events: none; }
 
-.nav { position: fixed; top: 12px; left: 50%; z-index: 50; transform: translateX(-50%); width: calc(100% - 32px); max-width: 560px; padding: 6px 6px 6px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid var(--line); border-radius: 999px; background: rgba(14, 14, 16, .86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.nav { position: fixed; top: 12px; left: 50%; z-index: 50; transform: translateX(-50%); width: calc(100% - 32px); max-width: 560px; padding: 6px 6px 6px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid var(--line); border-radius: 999px; background: rgba(14, 14, 16, .95); }
 .mark { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 700; text-decoration: none; white-space: nowrap; }
 .mark b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--grad); font-weight: 800; font-size: .9375rem; }
 .tabs { position: relative; display: grid; grid-template-columns: 1fr 1fr; border-radius: 999px; background: #1a1a1d; }
@@ -86,7 +89,7 @@ h1, h2, .door b { letter-spacing: -.045em; line-height: .98; }
 .next:hover { text-decoration: underline; text-underline-offset: .2em; }
 
 .win { position: relative; border-radius: 22px; }
-.chrome { position: relative; border: 1px solid var(--line2); border-radius: 22px; box-shadow: 0 0 90px rgba(255, 59, 92, .13); }
+.chrome { position: relative; background: rgba(12, 12, 14, .95); border: 1px solid var(--line2); border-radius: 22px; box-shadow: 0 0 90px rgba(255, 59, 92, .13); }
 .bar { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px; border-bottom: 1px solid var(--line); font-size: .875rem; color: var(--soft); }
 .bar i { width: 10px; height: 10px; border-radius: 50%; background: #34343a; }
 .bar b { margin-left: 8px; color: #fff; }
@@ -98,7 +101,14 @@ h1, h2, .door b { letter-spacing: -.045em; line-height: .98; }
 .cast button[aria-pressed="true"] { border-color: var(--red); box-shadow: 0 0 26px rgba(255, 59, 92, .4); }
 .cast canvas { display: block; width: 100%; height: 100%; }
 .slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-content: center; }
-.slots i { aspect-ratio: 16 / 9; border-radius: 9px; border: 1px dashed rgba(255, 59, 92, .3); }
+.clip { position: absolute; inset: -1px; transition: transform .25s var(--ease); }
+.clip canvas { display: block; width: 100%; height: 100%; }
+.clip b { position: absolute; left: 6%; right: 6%; bottom: 10%; height: 2px; background: rgba(255, 255, 255, .25); overflow: hidden; }
+.clip b::after { content: ""; position: absolute; inset: 0; background: #fff; transform-origin: 0 50%; animation: play var(--d) linear var(--o) infinite; }
+@keyframes play { from { transform: scaleX(0); } }
+@media (hover: hover) { .slots i:hover { z-index: 1; } .slots i:hover .clip { transform: scale(1.07); } }
+.slots i { position: relative; aspect-ratio: 16 / 9; border-radius: 9px; border: 1px dashed rgba(255, 59, 92, .3); }
+.toy canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .toy { position: relative; height: clamp(330px, 56svh, 560px); touch-action: pan-y; cursor: crosshair; }
 .sets { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 18px; border-top: 1px solid var(--line); }
 .sets button { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line2); background: #151517; font-weight: 600; font-size: .9375rem; color: var(--ink2); }
@@ -116,6 +126,7 @@ h1, h2, .door b { letter-spacing: -.045em; line-height: .98; }
 }
 @media (max-width: 44rem) {
   .home h1 { top: 88px; }
+  .door b { text-shadow: none !important; }
   .door--a { width: 100%; height: var(--s); bottom: auto; }
   .door--s { left: 0; top: var(--s); }
   .door { padding-bottom: 22px; }
@@ -132,7 +143,7 @@ h1, h2, .door b { letter-spacing: -.045em; line-height: .98; }
 </style>
 </head>
 <body data-view="home">
-<canvas class="cv" aria-hidden="true"></canvas>
+<canvas class="cv" aria-hidden="true"></canvas><i class="probe" style="height:100lvh"></i><i class="probe" style="height:100svh"></i>
 <header class="nav">
   <a class="mark" href="#home" aria-label="R Editing, home" translate="no"><b aria-hidden="true">R</b>R Editing</a>
   <nav class="tabs" aria-label="Main" translate="no"><a href="#apps">Apps</a><a href="#scripts">Scripts</a></nav>
@@ -176,7 +187,7 @@ h1, h2, .door b { letter-spacing: -.045em; line-height: .98; }
   </div>
   <div class="win js-lab"><div class="chrome" style="--n:1">
     <div class="bar"><i></i><i></i><i></i><b>Graph editor</b><em>Coming soon</em></div>
-    <div class="toy" role="img" aria-label="An animation curve with two handles. The buttons below change its shape."></div>
+    <div class="toy" role="img" aria-label="An animation curve with two handles. The buttons below change its shape."><canvas></canvas></div>
     <div class="sets" role="group" aria-label="Curve shape"><button type="button" data-c=".33,.33,.67,.67">Linear</button><button type="button" data-c=".6,0,.2,1" aria-pressed="true">Smooth</button><button type="button" data-c=".95,0,.05,1">Snap</button><button type="button" data-c=".5,-.3,.35,1.38">Overshoot</button></div>
   </div></div>
 </section>
@@ -188,12 +199,13 @@ h1, h2, .door b { letter-spacing: -.045em; line-height: .98; }
 <script>
 {
 const $=(s)=>document.querySelector(s),$$=(s)=>[...document.querySelectorAll(s)];
-const cv=$('.cv'),c=cv.getContext('2d'),home=$('.home'),head=$('.home h1'),words=$$('.w'),cut=$('.cut'),word=$('.door--s b'),win=$('.js-win'),lab=$('.js-lab'),toy=$('.toy'),slots=$$('.slots i'),picks=$$('.cast button'),sets=$$('.sets button');
+const cv=$('.cv'),screen2d=cv.getContext('2d',{alpha:false}),toyCv=$('.toy canvas'),toy2d=toyCv.getContext('2d'),probes=$$('.probe'),home=$('.home'),head=$('.home h1'),words=$$('.w'),cut=$('.cut'),word=$('.door--s b'),win=$('.js-win'),lab=$('.js-lab'),toy=$('.toy'),slots=$$('.slots i'),picks=$$('.cast button'),sets=$$('.sets button');
 // Who is in each shot: three characters with ten shots each, and six shots of nobody
 const WHO=[-1,0,1,2,0,1,2,2,1,0,-1,2,1,0,1,2,0,-1,1,0,2,1,0,2,-1,0,1,2,-1,2,0,1,2,0,1,-1],N=WHO.length,RED='#ff3b5c',fw=240,fh=135;
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,ease=(t)=>t*t*(3-2*t),rnd=(n)=>{const x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x);};
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,VIEWS=['apps','scripts'];
-let W=0,H=0,D=1,view='home',s=1,sGoal=.5,sel=1,lit=[0,1,0],tiles=[],fly=[],ptr=null,dotY=0,last=0,swapAt=0,over=null,raf=0,curve=[.6,0,.2,1],want=[.6,0,.2,1],grab=-1,first=true,ga=1,par={x:0,y:0},drag=null,intro=0,was=0,vel=0,flash=0;
+let c=screen2d; // whatever is being drawn on right now
+let W=0,H=0,D=1,low=1,HH=0,view='home',s=1,sGoal=.5,sel=1,lit=[0,1,0],tiles=[],ptr=null,dotY=0,last=0,swapAt=0,over=null,raf=0,curve=[.6,0,.2,1],want=[.6,0,.2,1],grab=-1,first=true,ga=1,frozen=false,toyOn=false,box=null,shift={x:0,y:0},slow=0,par={x:0,y:0},drag=null,intro=0,was=0,vel=0,flash=0;
 
 // One character as flat shapes, lit from the left. 0: long swept hair, 1: flat top and high collar, 2: ponytail
 function person(g,x,y,s,who,hi,lo){
@@ -231,18 +243,36 @@ const art=WHO.map((w,i)=>({a:frame(i,false),b:w<0?null:frame(i,true)}));
 picks.forEach((b,i)=>{const k=document.createElement('canvas');k.width=k.height=160;const g=k.getContext('2d');g.fillStyle='#1d1d22';g.fillRect(0,0,160,160);person(g,80,70,35,i,'#ff8ea0','#d42a4b');b.append(k);b.onclick=()=>pick(i);});
 
 const small=()=>W<704;
-function size(){W=innerWidth;H=innerHeight;if(W<50||H<50)return;D=Math.min(1.5,devicePixelRatio||1);cv.width=W*D;cv.height=H*D;}
-function glow(x,y,r,a){if(a<=0)return;const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(255,59,92,${a})`);g.addColorStop(1,'rgba(255,59,92,0)');c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2);}
+const sheet=(w,h)=>{const k=document.createElement('canvas');k.width=Math.max(1,Math.round(w));k.height=Math.max(1,Math.round(h));return k;};
+const on2=(k,f,d=1)=>{const was=c;c=k.getContext('2d');c.setTransform(d,0,0,d,0,0);f();c=was;return k;}; // draw on another canvas for a moment
+// Soft lights and shades are drawn once and stretched: a new gradient on every frame is what made phones stutter
+const LIGHT=on2(sheet(128,128),()=>{const g=c.createRadialGradient(64,64,0,64,64,64);for(let i=0;i<=8;i++)g.addColorStop(i/8,`rgba(255,59,92,${1-i/8})`);c.fillStyle=g;c.fillRect(0,0,128,128);});
+const HUSH=on2(sheet(128,128),()=>{const g=c.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(10,10,12,.93)');g.addColorStop(.55,'rgba(10,10,12,.86)');g.addColorStop(1,'rgba(10,10,12,0)');c.fillStyle=g;c.fillRect(0,0,128,128);});
+const veil=(rgb,stops)=>on2(sheet(2,256),()=>{const g=c.createLinearGradient(0,0,0,256);stops.forEach(([y,a])=>g.addColorStop(y,`rgba(${rgb},${a})`));c.fillStyle=g;c.fillRect(0,0,2,256);});
+const VA=veil('7,7,8',[[0,.96],[.36,.12],[.62,.1],[1,.94]]),VAp=veil('7,7,8',[[0,.96],[.5,.12],[.6,.1],[1,.94]]),VS=veil('10,10,12',[[0,.96],[.3,.1],[.6,.15],[1,.93]]),VSp=veil('10,10,12',[[0,.3],[.3,.1],[.6,.15],[1,.93]]);
+function glow(x,y,r,a){if(a<=0)return;const was=c.globalAlpha;c.globalAlpha=was*Math.min(1,a);c.drawImage(LIGHT,x-r,y-r,r*2,r*2);c.globalAlpha=was;}
+
+let wallCv=null,wallAt=0,photos=null,strip=null,GRID=null,cover=null;
+function size(){
+  W=innerWidth;H=Math.round(probes[0].getBoundingClientRect().height)||innerHeight;HH=Math.round(probes[1].getBoundingClientRect().height)||innerHeight;HH=Math.max(HH,600);if(W<50||H<50)return;
+  D=low*Math.min(1.5,devicePixelRatio||1);cv.width=W*D;cv.height=H*D;cv.style.width=W+'px';cv.style.height=H+'px';frozen=false;photos=null;strip=null;cover=null;
+  const gp=small()?34:56;GRID=on2(sheet((W+gp)*D,H*D),()=>{c.strokeStyle='rgba(255,255,255,.03)';c.lineWidth=1;c.beginPath();for(let x=0;x<=W+gp;x+=gp){c.moveTo(x,0);c.lineTo(x,H);}for(let y=0;y<H;y+=gp){c.moveTo(0,y);c.lineTo(W+gp,y);}c.stroke();},D);
+  if(small()){ // phones: the wall is photographed once in grey and once per character, then only faded and moved
+    const w=W*1.14,shoot=(o)=>on2(sheet(w*D,H*D),()=>wall(w/2,H/2,w/2,1,0,o),D);photos=[0,1,2].map(shoot);const all=shoot(-2);photos.push(all);
+  }else wallCv=sheet(W*D,H*D);
+  wallAt=0;measure();
+}
+function measure(){if(view!=='home')return;const a=head.getBoundingClientRect(),y=scrollY;box={top:a.top+y,bottom:a.bottom+y,word:word.getBoundingClientRect().top+y,w:words.map((w)=>{const b=w.getBoundingClientRect();return b.left+b.width*.4;})};}
 
 // APPS: the visitor stands inside a round wall of shots
-function wall(cx,cy,half,a,sec){
-  const F=Math.max(small()?W*.8:W*.36,250),A=.34,lim=Math.min(1.06,Math.atan(half/F)+A),th=F*A*9/16,pitch=th*1.09,rows=Math.ceil(H/pitch/2)+1,n=small()?6:12;tiles=[];cy-=par.y*22;
+function wall(cx,cy,half,a,sec,only){
+  const F=Math.max(small()?W*.8:W*.36,250),A=.34,lim=Math.min(1.06,Math.atan(half/F)+A),th=F*A*9/16,pitch=th*1.09,rows=Math.ceil(H/pitch/2)+1,n=small()?8:10;tiles=[];cy-=par.y*22;
   for(let r=-rows;r<=rows;r++){
     const off=(calm?0:(r%2?1:-1)*sec*.018)+r*.41-par.x*(.05+(r%2?.035:0));
     for(let j=Math.floor((-lim-off)/A);j<=Math.ceil((lim-off)/A);j++){
       const t0=j*A+off,t1=t0+A*.955,mid=(t0+t1)/2;if(t1<-lim||t0>lim)continue;
-      const i=Math.floor(rnd(r*53+j*7.3+400)*N),w=WHO[i],on=w<0?0:lit[w],zc=1/Math.cos(cl(mid,-1.2,1.2)),y=cy+r*pitch*zc,h=th*zc;if(y+h/2<0||y-h/2>H)continue;
-      const x0=cx+F*Math.tan(cl(t0,-1.3,1.3)),x1=cx+F*Math.tan(cl(t1,-1.3,1.3)),near=ptr&&view==='home'?cl(1-Math.hypot((x0+x1)/2-ptr.x,y-ptr.y)/(H*.42)):0,shade=cl(mix(.5,1,cl(Math.abs(mid)/.7))+near*.7,0,1.45);
+      const i=Math.floor(rnd(r*53+j*7.3+400)*N),w=WHO[i],on=w<0||only===-2?0:only>=0?1:lit[w],zc=1/Math.cos(cl(mid,-1.2,1.2)),y=cy+r*pitch*zc,h=th*zc;if(y+h/2<0||y-h/2>H||(only>=0&&w!==only))continue;
+      const x0=cx+F*Math.tan(cl(t0,-1.3,1.3)),x1=cx+F*Math.tan(cl(t1,-1.3,1.3)),near=ptr&&view==='home'&&only===undefined?cl(1-Math.hypot((x0+x1)/2+shift.x-ptr.x,y-ptr.y)/(H*.42)):0,shade=cl(mix(.5,1,cl(Math.abs(mid)/.7))+near*.7,0,1.45);
       tiles.push({i,w,x0,x1,y,h});
       for(let k=0;k<n;k++){
         const a0=mix(t0,t1,k/n),a1=mix(t0,t1,(k+1)/n),z0=1/Math.cos(a0),z1=1/Math.cos(a1),z=(z0+z1)/2,X=cx+F*Math.tan(a0),X2=cx+F*Math.tan(a1),hh=th*z,yy=cy+r*pitch*z-hh/2,k2=r*pitch*(z1-z0)/(X2-X);
@@ -263,6 +293,7 @@ function wall(cx,cy,half,a,sec){
 const bez=(a,b,t)=>3*(1-t)*(1-t)*t*a+3*(1-t)*t*t*b+t*t*t;
 function valueAt(x){let a=0,b=1;for(let i=0;i<18;i++){const m=(a+b)/2;if(bez(curve[0],curve[2],m)<x)a=m;else b=m;}return bez(curve[1],curve[3],(a+b)/2);}
 function graphBox(R,full){return {x:R.x+R.w*.04,y:R.y+R.h*(full?.36:.34),w:R.w*.92,h:R.h*(full?.34:.6)};}
+const near=(p)=>{const b=toy.getBoundingClientRect();return Math.hypot(ptr.x-b.left-p[0],ptr.y-b.top-p[1])<26;};
 function graph(R,a,sec,full,live){
   if(a<=0||R.w<40)return;const beat=sec%4.4,back=beat>=2.2,T=calm?.55:back?1-cl((beat-2.3)/2):cl((beat-.1)/2),G=graphBox(R,full),V=valueAt(T),gy=(v)=>G.y+G.h*(1-v),r=Math.min(R.h*.075,30);
   c.globalAlpha=a;
@@ -278,108 +309,134 @@ function graph(R,a,sec,full,live){
   path();c.lineTo(G.x+G.w,gy(0));c.closePath();g=c.createLinearGradient(0,G.y,0,G.y+G.h);g.addColorStop(0,'rgba(255,59,92,.2)');g.addColorStop(1,'rgba(255,59,92,0)');c.fillStyle=g;c.fill();
   c.lineWidth=9;c.strokeStyle='rgba(255,59,92,.18)';path();c.stroke();c.lineWidth=3.5;c.strokeStyle=RED;path();c.stroke();
   c.strokeStyle='rgba(255,255,255,.6)';c.lineWidth=1.5;c.beginPath();c.moveTo(G.x,gy(0));c.lineTo(...P[0]);c.moveTo(G.x+G.w,gy(1));c.lineTo(...P[1]);c.stroke();
-  P.forEach((p,i)=>{const hot=live&&(grab===i||(ptr&&grab<0&&Math.hypot(ptr.x-p[0],ptr.y-p[1])<26));if(live){c.fillStyle=`rgba(255,255,255,${hot?.24:.1})`;c.beginPath();c.arc(p[0],p[1],hot?19:15,0,7);c.fill();}c.fillStyle='#fff';c.beginPath();c.arc(p[0],p[1],live?7:5,0,7);c.fill();});
+  P.forEach((p,i)=>{const hot=live&&(grab===i||(ptr&&grab<0&&near(p)));if(live){c.fillStyle=`rgba(255,255,255,${hot?.24:.1})`;c.beginPath();c.arc(p[0],p[1],hot?19:15,0,7);c.fill();}c.fillStyle='#fff';c.beginPath();c.arc(p[0],p[1],live?7:5,0,7);c.fill();});
   for(const [x,y] of [[G.x,gy(0)],[G.x+G.w,gy(1)]]){c.save();c.translate(x,y);c.rotate(Math.PI/4);c.fillStyle='#fff';c.fillRect(-6,-6,12,12);c.restore();}
   const px=G.x+G.w*T,py=gy(V);glow(px,py,34,.8);c.fillStyle='#fff';c.beginPath();c.arc(px,py,5.5,0,7);c.fill();
   // layers
   if(full){const L=[[0,.62,[.06,.4]],[.16,.84,[.2,.5,.8]],[.34,1,[.4,.66,.93]]],y0=R.y+R.h*.79,lh=R.h*.045,gap=R.h*.063;
     L.forEach(([u,v,ks],i)=>{const y=y0+i*gap;c.fillStyle='#161619';c.beginPath();c.roundRect(G.x,y,G.w,lh,5);c.fill();c.fillStyle=i===1?'#a02c44':'#303037';c.beginPath();c.roundRect(G.x+G.w*u,y,G.w*(v-u),lh,5);c.fill();
-      ks.forEach((k)=>{const near=cl(1-Math.abs(T-k)*14),z=4.2*(1+near*.7);c.save();c.translate(G.x+G.w*k,y+lh/2);c.rotate(Math.PI/4);c.fillStyle=near>.1?'#ff8ea0':'#fff';c.fillRect(-z,-z,z*2,z*2);c.restore();});});
+      ks.forEach((k)=>{const near=cl(1-Math.abs(T-k)*14),z=4.2*(1+near*.7);c.fillStyle=near>.1?'#ff8ea0':'#fff';gem(G.x+G.w*k,y+lh/2,z*1.4);});});
     c.fillStyle=RED;c.fillRect(px-1,G.y,2,y0+3*gap-G.y);}
   c.globalAlpha=1;
 }
 
+const gem=(x,y,z)=>{c.beginPath();c.moveTo(x,y-z);c.lineTo(x+z,y);c.lineTo(x,y+z);c.lineTo(x-z,y);c.fill();};
+function slide(y0,a,sec){ // the phone version of layers()
+  const lh=22,gap=34,P=840;
+  if(!strip)strip=on2(sheet(P*D,8*lh*D),()=>{for(let n=0;n<8;n++)for(let k=0;k<4;k++){const h=n*31+k*17.3,x=k*210+rnd(h)*40,w=210*(.42+rnd(h+1)*.36),red=rnd(h+2)>.8,y=n*lh;
+    c.fillStyle=red?'#4a1826':'#1b1b20';c.beginPath();c.roundRect(x,y,w,lh,7);c.fill();c.fillStyle=red?'#ff8ea0':'#7b7b85';for(let q=0;q<3;q++)gem(x+w*(.14+q*.3+rnd(h+3+q)*.12),y+lh/2,5);}},D);
+  c.globalAlpha=a;for(let y=y0+gap*.5,n=0;y<H;y+=gap,n++){const off=((calm?0:sec*(15+(n*7%4)*7))+n*131)%P,m=n%8;for(let x=-off;x<W;x+=P){const u=Math.max(0,-x),w=Math.min(P,W-x)-u;if(w>0)c.drawImage(strip,u*D,m*lh*D,w*D,lh*D,x+u,y,w,lh);}}
+  c.globalAlpha=1;
+}
 function layers(x0,y0,a,sec){
-  const ph=small(),lh=ph?22:30,gap=lh+(ph?12:18),seg=ph?210:330;
+  const ph=false,lh=30,gap=48,seg=330;
   for(let y=y0+gap*.5-(par.y*14),n=0;y<H;y+=gap,n++){
     const off=(calm?0:sec*(15+(n*7%4)*7))+n*131+par.x*(10+n%3*8),from=Math.floor((x0+off)/seg)-1;
     for(let k=from;k*seg-off<W;k++){const h=n*31+k*17.3,x=k*seg-off+rnd(h)*seg*.2,w=seg*(.42+rnd(h+1)*.36),red=rnd(h+2)>.8;
       c.globalAlpha=a;c.fillStyle=red?'#4a1826':'#1b1b20';c.beginPath();c.roundRect(x,y,w,lh,7);c.fill();c.fillStyle=red?'rgba(255,90,115,.5)':'rgba(255,255,255,.07)';c.fillRect(x+7,y+1,w-14,1.2);
       for(let q=0;q<3;q++){const kx=x+w*(.14+q*.3+rnd(h+3+q)*.12),hit=ph?0:cl(1-(kx-x0)/46),z=(ph?3.6:4.6)*(1+hit*.8);if(kx<x0-8)continue;if(hit>0)glow(kx,y+lh/2,34*hit+6,.8*hit*a);
-        c.globalAlpha=a;c.save();c.translate(kx,y+lh/2);c.rotate(Math.PI/4);c.fillStyle=hit>0?'#fff':red?'#ff8ea0':'#7b7b85';c.fillRect(-z,-z,z*2,z*2);c.restore();}
+        c.globalAlpha=a;c.fillStyle=hit>0?'#fff':red?'#ff8ea0':'#7b7b85';gem(kx,y+lh/2,z*1.4);}
     }
   }
   c.globalAlpha=1;
 }
 
-function pick(n){sel=n;swapAt=performance.now();picks.forEach((b,i)=>b.setAttribute('aria-pressed',i===n));if(view==='apps')launch();wake();}
+function pick(n){sel=n;frozen=false;swapAt=performance.now();picks.forEach((b,i)=>b.setAttribute('aria-pressed',i===n));if(view==='apps')launch();wake();}
 function launch(){ // the chosen character's shots leave the wall for the app window
-  fly.forEach((f)=>f.go=0);const src=tiles.filter((t)=>t.w===sel&&t.x1>0&&t.x0<W),ids=WHO.flatMap((w,i)=>w===sel?[i]:[]);
-  for(let n=0;n<slots.length;n++){const t=src.length?src[Math.floor(n*src.length/slots.length)]:null;fly.push({n,i:ids[n%ids.length],go:1,k:calm?1:0,wait:calm?0:n*42+(first?250:120),x:t?(t.x0+t.x1)/2:W/2,y:t?t.y:H/2,w:t?Math.min(t.x1-t.x0,300):120});}
+  const src=tilesOf(sel),ids=WHO.flatMap((w,i)=>w===sel?[i]:[]),count=$('.js-n'),run=launch.run=(launch.run||0)+1;let landed=0;
+  const tell=()=>{if(run===launch.run)count.textContent=landed+(landed===1?' clip':' clips');};
+  const rects=slots.map((b)=>b.getBoundingClientRect());
+  slots.forEach((slot,n)=>{
+    [...slot.children].forEach((o)=>calm?o.remove():o.animate([{opacity:1},{opacity:0}],{duration:220,fill:'forwards'}).finished.then(()=>o.remove(),()=>o.remove()));
+    const e=document.createElement('span'),k=sheet(small()?240:384,small()?135:216);e.className='clip';e.style.cssText=`--d:${(5+rnd(n)*4).toFixed(1)}s;--o:-${(rnd(n+1)*6).toFixed(1)}s`;
+    k.getContext('2d').drawImage(art[ids[n%ids.length]].b.k,0,0,k.width,k.height);e.append(k,document.createElement('b'));slot.append(e);
+    const b=rects[n];if(calm||!b.width){landed++;return;}
+    const t=src.length?src[Math.floor(n*src.length/slots.length)]:null,dx=(t?(t.x0+t.x1)/2:W/2)-b.left-b.width/2,dy=(t?t.y:H/2)-b.top-b.height/2,z=t?Math.min(t.x1-t.x0,300)/b.width:1,turn=n%2?8:-8;
+    e.animate([{transform:`translate(${dx}px,${dy}px) scale(${z})`,opacity:0},{opacity:1,offset:.12},{transform:`translate(${dx*.3}px,${dy*.3-H*.06}px) scale(${mix(1,z,.35)}) rotate(${turn}deg)`,offset:.42},{transform:'none',opacity:1}],{duration:820,delay:n*42+120,easing:'cubic-bezier(.3,.6,.25,1)',fill:'backwards'}).finished.then(()=>{landed++;tell();},()=>{});
+  });
+  tell();
 }
+function tilesOf(w){return tiles.filter((t)=>t.w===w).map((t)=>({...t,x0:t.x0+shift.x,x1:t.x1+shift.x,y:t.y+shift.y})).filter((t)=>t.x1>0&&t.x0<W&&t.y>0&&t.y<H);}
 function show(v){
   view=VIEWS.includes(v)?v:'home';sGoal=view==='apps'?1:view==='scripts'?0:.5;
-  if(view==='apps'){if(!tiles.length){size();lit=[0,1,2].map((i)=>+(i===sel));wall(W/2,H*.5,W/2,0,0);}document.body.dataset.view=view;launch();}
-  else{fly.forEach((f)=>{f.go=0;f.wait=0;});document.body.dataset.view=view;}
+  if(view==='apps'){document.body.dataset.view=view;if(!tiles.length&&!small())on2(wallCv,()=>wall(W/2,H*.5,W/2,1,0),D);launch();}
+  else document.body.dataset.view=view;
+  frozen=false;if(view==='home'){box=null;measure();}if(view==='scripts')fitToy();
   $$('.tabs a').forEach((a)=>a.hash==='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   grab=-1;scrollTo(0,0);if(calm||(first&&view!=='home'))s=sGoal;else if(first){s=0;intro=1;}else flash=1;if(!first||view!=='home'||calm){intro=0;words.forEach((w)=>w.classList.add('on'));}drag=null;first=false;over=null;wake();
 }
 
+function fitToy(){const b=toy.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);if(b.width&&(toyCv.width!==Math.round(b.width*d)||toyCv.height!==Math.round(b.height*d))){toyCv.width=Math.round(b.width*d);toyCv.height=Math.round(b.height*d);}}
+const stretch=(k,x,y,w,h,a)=>{c.globalAlpha=a;c.drawImage(k,x,y,w,h);c.globalAlpha=1;};
+
 function draw(now){
-  raf=0;if(!(W>50))return;const dt=Math.min(50,now-last||16),sec=now/1000,ph=small();last=now;
-  const goal=view!=='home'?sGoal:over==='a'?(ph?.56:.62):over==='s'?(ph?.46:.38):ph?.52:.5;
+  raf=0;if(!(W>50))return;const gapMs=now-last,dt=Math.min(50,gapMs||16),sec=now/1000,ph=small();last=now;
+  // still too heavy for this device? draw with fewer pixels
+  if(low===1&&!calm&&!frozen&&gapMs<400){slow=slow*.96+gapMs*.04;if(slow>30&&++draw.n>70){low=.67;size();}}
+  const kH=HH/H,goal=view!=='home'?sGoal:over==='a'?(ph?.56*kH:.62):over==='s'?(ph?.46*kH:.38):ph?.52*kH:.5;
   if(intro){ // the playhead crosses the screen once and writes the headline
-    if(intro===1)intro=now;const t=cl((now-intro-150)/1250);s=ease(t);words.forEach((w,i)=>{const b=w.getBoundingClientRect();if(ph?t>(i+1)/8:W*s>b.left+b.width*.4)w.classList.add('on');});if(t>=1)intro=0;
+    if(intro===1)intro=now;const t=cl((now-intro-150)/1250);s=ease(t)*(ph?kH:1);words.forEach((w,i)=>{if(ph?t>(i+1)/8:box&&W*s>box.w[i])w.classList.add('on');});if(t>=1)intro=0;
   }else if(drag){s+=(drag.s-s)*(calm?1:1-Math.exp(-dt/35));}
   else{s=calm?goal:s+(goal-s)*(1-Math.exp(-dt/(view==='home'?210:170)));if(Math.abs(goal-s)<.0004)s=goal;}
   vel+=((s-was)/dt*16-vel)*.5;was=s;flash*=Math.exp(-dt/220);
-  const px=ptr&&view==='home'&&!calm?ptr.x/W*2-1:0,py=ptr&&view==='home'&&!calm?ptr.y/H*2-1:0;par.x+=(px-par.x)*(1-Math.exp(-dt/260));par.y+=(py-par.y)*(1-Math.exp(-dt/260));
-  const on=view==='home'?0:1;ga+=((on?0:1)-ga)*(calm?1:1-Math.exp(-dt/200));
+  const far=ptr&&view==='home'&&!calm&&!ph,px=far?ptr.x/W*2-1:0,py=far?ptr.y/H*2-1:0;par.x+=(px-par.x)*(1-Math.exp(-dt/260));par.y+=(py-par.y)*(1-Math.exp(-dt/260));
+  ga+=((view==='home'?1:0)-ga)*(calm?1:1-Math.exp(-dt/200));if(view!=='home'&&ga<.006)ga=0;
   if(view==='home'&&!calm&&now-swapAt>4200)pick((sel+1)%3);
-  for(let i=0;i<3;i++)lit[i]+=((i===sel?1:0)-lit[i])*(calm?1:1-Math.exp(-dt/160));
+  for(let i=0;i<3;i++){const t=+(i===sel);lit[i]+=(t-lit[i])*(calm?1:1-Math.exp(-dt/160));if(Math.abs(t-lit[i])<.01)lit[i]=t;}
   for(let i=0;i<4;i++)curve[i]+=(want[i]-curve[i])*(calm?1:1-Math.exp(-dt/(grab<0?110:20)));
+  if(!frozen)scene(now,sec,dt,ph);
+  // inside a room the backdrop stops once it has settled, so scrolling costs nothing
+  if(view!=='home'&&s===goal&&ga===0&&flash<.02&&lit[sel]===1)frozen=true;
+  if(view==='scripts'&&(toyOn||calm)){const w=toyCv.clientWidth,h=toyCv.clientHeight;if(w){on2(toyCv,()=>{c.clearRect(0,0,w,h);graph({x:0,y:0,w,h},1,sec,true,true);},toyCv.width/w);}}
+  if(!calm&&!document.hidden&&(view==='home'||!frozen||(view==='scripts'&&toyOn)))raf=requestAnimationFrame(draw);
+}
+draw.n=0;
+
+function scene(now,sec,dt,ph){
   c.setTransform(D,0,0,D,0,0);c.globalAlpha=1;c.fillStyle='#070708';c.fillRect(0,0,W,H);
   const sp=ph?H*s:W*s;
-  if(view==='home')home.style.setProperty('--s',(ph?H*s/home.clientHeight*100:s*100)+'%');
+  if(view==='home'&&Math.abs(sp-(scene.sp??-9))>.2){home.style.setProperty('--s',sp.toFixed(1)+'px');scene.sp=sp;}
   // Apps side
-  if(s>.002){c.save();c.beginPath();ph?c.rect(0,0,W,sp):c.rect(0,0,sp,H);c.clip();wall(ph?W/2:sp/2,ph?sp*.5:H*.5,ph?W/2:sp/2,mix(.17,1,ga),sec);
-    let g=c.createLinearGradient(0,0,0,ph?sp:H);g.addColorStop(0,'rgba(7,7,8,.96)');g.addColorStop(ph?.5:.36,'rgba(7,7,8,.12)');g.addColorStop(ph?.6:.62,'rgba(7,7,8,.1)');g.addColorStop(1,'rgba(7,7,8,.94)');c.globalAlpha=ga;c.fillStyle=g;c.fillRect(0,0,W,H);c.restore();}
+  if(s>.002){c.save();c.beginPath();ph?c.rect(0,0,W,sp):c.rect(0,0,sp,H);c.clip();const a=mix(.17,1,ga);
+    if(ph){shift={x:-W*.07+(calm?0:Math.sin(sec*.16)*W*.06),y:sp*.5-H/2};const put=(k,o)=>{if(o>.01)stretch(k,shift.x,shift.y,W*1.14,H,a*o);};put(photos[3],1);for(let i=0;i<3;i++)put(photos[i],lit[i]);}
+    else{shift={x:(sp-W)/2,y:0};if(now-wallAt>(view==='home'?24:60)||!wallAt){wallAt=now;on2(wallCv,()=>{c.fillStyle='#070708';c.fillRect(0,0,W,H);wall(W/2,H*.5,W/2,1,sec);},D);}stretch(wallCv,shift.x,0,W,H,a);}
+    if(ga>0)stretch(ph?VAp:VA,0,0,W,ph?sp:H,ga);c.restore();}
   // Scripts side
-  if(s<.998){c.save();c.beginPath();ph?c.rect(0,sp,W,H-sp):c.rect(sp,0,W-sp,H);c.clip();c.fillStyle='#0a0a0c';c.fillRect(0,0,W,H);layers(ph?0:sp,ph?sp:0,mix(.22,1,ga),sec);
-    if(ga>.02){ // quieter where the words and the curve sit
-      const x=ph?W/2:mix(sp,W,.5),y=ph?mix(sp,H,.36):H*.49,q=c.createRadialGradient(0,0,0,0,0,1);q.addColorStop(0,'rgba(10,10,12,.93)');q.addColorStop(.55,'rgba(10,10,12,.86)');q.addColorStop(1,'rgba(10,10,12,0)');c.save();c.globalAlpha=ga;c.translate(x,y);c.scale(ph?W*.75:(W-sp)*.62,ph?(H-sp)*.5:H*.36);c.fillStyle=q;c.beginPath();c.arc(0,0,1,0,7);c.fill();c.restore();
-      const g=c.createLinearGradient(0,ph?sp:0,0,H);g.addColorStop(0,ph?'rgba(10,10,12,.3)':'rgba(10,10,12,.96)');g.addColorStop(.3,'rgba(10,10,12,.1)');g.addColorStop(.6,'rgba(10,10,12,.15)');g.addColorStop(1,'rgba(10,10,12,.93)');c.globalAlpha=ga;c.fillStyle=g;c.fillRect(0,0,W,H);c.globalAlpha=1;}
-    c.strokeStyle='rgba(255,255,255,.03)';c.lineWidth=1;c.beginPath();const gp=ph?34:56,dx=calm?0:sec*7%gp;for(let x=W+gp;x>(ph?0:sp)-gp;x-=gp){c.moveTo(x-dx,0);c.lineTo(x-dx,H);}for(let y=0;y<H;y+=gp){c.moveTo(0,y);c.lineTo(W,y);}c.stroke();
-    if(!ph)glow(mix(sp,W,.5),H*.55,Math.min(W*.42,620),.12);else glow(W/2,mix(sp,H,.4),W*.6,.12);
-    if(ga>.02){const w=ph?W:W-sp,low=word.getBoundingClientRect().top-(ph?14:20),top=ph?sp+22:Math.max(H*.28,head.getBoundingClientRect().bottom+24),R=ph?{x:W*.06,y:top,w:W*.88,h:low-top}:{x:sp+w*.09,y:top,w:w*.82,h:Math.min(low-top,H*.44)};if(R.h>60)graph(R,ga*(view==='scripts'?0:1),sec,false,false);}
+  if(s<.998){const x0=ph?0:sp,y0=ph?sp:0;c.save();c.beginPath();c.rect(x0,y0,W-x0,H-y0);c.clip();c.fillStyle='#0a0a0c';c.fillRect(x0,y0,W-x0,H-y0);ph?slide(sp,mix(.22,1,ga),sec):layers(sp,0,mix(.22,1,ga),sec);
+    if(ph&&ga===1&&Math.abs(vel)<.0005){ // phones, line at rest: every still shade in one picture
+      if(!cover||cover.sp!==Math.round(sp)){cover=on2(sheet(W*D,(H-sp)*D),()=>{c.translate(0,-sp);const y=mix(sp,H,.36),ry=(H-sp)*.5;stretch(HUSH,W/2-W*.75,y-ry,W*1.5,ry*2,1);stretch(VSp,0,sp,W,H-sp,1);c.drawImage(GRID,0,0,W+34,H);glow(W/2,mix(sp,H,.4),W*.6,.12);},D);cover.sp=Math.round(sp);}
+      c.drawImage(cover,0,sp,W,H-sp);
+    }else{
+    if(ga>0){ // quieter where the words and the curve sit
+      const x=ph?W/2:mix(sp,W,.5),y=ph?mix(sp,H,.36):H*.49,rx=ph?W*.75:(W-sp)*.62,ry=ph?(H-sp)*.5:H*.36;stretch(HUSH,x-rx,y-ry,rx*2,ry*2,ga);stretch(ph?VSp:VS,x0,y0,W-x0,H-y0,ga);}
+    c.drawImage(GRID,-(calm||ph?0:sec*7%56),0,W+(ph?34:56),H);
+    if(!ph)glow(mix(sp,W,.5),H*.55,Math.min(W*.42,620),.12);else glow(W/2,mix(sp,H,.4),W*.6,.12);}
+    if(view==='home'&&box&&ga>.02){const w=ph?W:W-sp,low=box.word-(ph?14:20),top=ph?sp+22:Math.max(H*.28,box.bottom+24),R=ph?{x:W*.06,y:top,w:W*.88,h:low-top}:{x:sp+w*.09,y:top,w:w*.82,h:Math.min(low-top,H*.44)};if(R.h>60)graph(R,ga,sec,false,false);}
     c.restore();}
-  // the rooms: panels, then what moves inside them
-  const panel=(el,a)=>{const b=el.getBoundingClientRect();if(!b.width)return null;c.globalAlpha=a;c.fillStyle='rgba(12,12,14,.95)';c.beginPath();c.roundRect(b.left,b.top,b.width,b.height,22);c.fill();c.globalAlpha=1;return b;};
-  const inA=cl(1-ga*1.6);
-  if(view==='apps')panel(win,inA);
-  if(view==='scripts'){panel(lab,inA);const b=toy.getBoundingClientRect();graph({x:b.left,y:b.top,w:b.width,h:b.height},inA,sec,true,true);}
-  let landed=0;
-  fly=fly.filter((f)=>{if(f.wait>0){f.wait-=dt;return true;}f.k=cl(f.k+(f.go?dt/720:-dt/300));if(!f.go&&f.k<=0)return false;
-    const e=1-(1-f.k)**3,b=slots[f.n].getBoundingClientRect(),live=b.width>0;if(live)f.to={x:b.left+b.width/2,y:b.top+b.height/2,w:b.width};if(!f.to)return false;if(f.go&&f.k>.8)landed++;
-    const x=mix(f.x,f.to.x,e),y=mix(f.y,f.to.y,e)-Math.sin(e*Math.PI)*H*.07,w=mix(f.w,f.to.w,e),h=w*9/16,hot=f.k===1&&ptr&&Math.abs(ptr.x-x)<w/2&&Math.abs(ptr.y-y)<h/2,z=hot?1.07:1;
-    c.save();c.translate(x,y);c.rotate(Math.sin(e*Math.PI)*(f.n%2?.12:-.12));c.scale(z,z);c.globalAlpha=f.go?cl(f.k*5):f.k;if(f.k<1||hot){c.shadowColor='rgba(255,59,92,.8)';c.shadowBlur=(hot?26:34*(1-f.k))*D;}
-    c.drawImage(art[f.i].b.k,-w/2,-h/2,w,h);c.shadowBlur=0;
-    if(f.k===1){const t=calm?.5:(sec*(.16+rnd(f.n)*.08)+rnd(f.n+1))%1;c.fillStyle='rgba(255,255,255,.25)';c.fillRect(-w*.44,h*.38,w*.88,2);c.fillStyle='#fff';c.fillRect(-w*.44,h*.38,w*.88*t,2);}
-    c.restore();return true;});
-  if(view==='apps'){const t=landed+(landed===1?' clip':' clips'),n=$('.js-n');if(n.textContent!==t)n.textContent=t;}
   // the playhead between the two sides
   const edge=cl(Math.min(s,1-s)*14);
   if(edge>0){const max=ph?W:H,to=ptr&&view==='home'?cl(ph?ptr.x:ptr.y,ph?40:110,max-(ph?40:80)):max*(ph?.82:.5+.1*Math.sin(sec*.9));dotY+=(to-dotY)*(calm?1:1-Math.exp(-dt/120));c.globalAlpha=edge;
     const tail=cl(Math.abs(vel)*9)*(ph?H:W)*.3;if(tail>4){const d=vel>0?-1:1,g=ph?c.createLinearGradient(0,sp,0,sp+d*tail):c.createLinearGradient(sp,0,sp+d*tail,0);g.addColorStop(0,'rgba(255,59,92,.5)');g.addColorStop(1,'rgba(255,59,92,0)');c.fillStyle=g;ph?c.fillRect(0,Math.min(sp,sp+d*tail),W,tail):c.fillRect(Math.min(sp,sp+d*tail),0,tail,H);} // speed leaves a red trail
-    const at=(v)=>ph?[v,sp]:[sp,v],q=at(dotY);glow(q[0],q[1],ph?150:260,.34);let ink=RED;if(!ph&&view==='home'){const b=head.getBoundingClientRect();ink=c.createLinearGradient(0,0,0,H);[[0,1],[b.top-26,1],[b.top,.16],[b.bottom,.16],[b.bottom+26,1],[H,1]].forEach(([y,o])=>ink.addColorStop(cl(y/H),`rgba(255,59,92,${o})`));} // the line steps back behind the headline
+    const at=(v)=>ph?[v,sp]:[sp,v],q=at(dotY);glow(q[0],q[1],ph?150:260,.34);let ink=RED;if(!ph&&view==='home'){const b=box||{top:0,bottom:0};ink=c.createLinearGradient(0,0,0,H);[[0,1],[b.top-26,1],[b.top,.16],[b.bottom,.16],[b.bottom+26,1],[H,1]].forEach(([y,o])=>ink.addColorStop(cl(y/H),`rgba(255,59,92,${o})`));} // the line steps back behind the headline
     c.fillStyle=ink;ph?c.fillRect(0,sp-1.5,W,3):c.fillRect(sp-1.5,0,3,H);c.globalAlpha=edge*.22;ph?c.fillRect(0,sp-5,W,10):c.fillRect(sp-5,0,10,H);c.globalAlpha=edge;
     glow(q[0],q[1],drag?70:46,.95);
     c.fillStyle='#fff';c.beginPath();c.arc(q[0],q[1],drag?10:7,0,7);c.fill();
     if(!ph){const m=Math.floor(s*42*60+sec%60),tc=[0,Math.floor(m/60),m%60].map((v)=>String(v).padStart(2,'0')).join(':'),y=H-34;c.fillStyle=RED;c.beginPath();c.roundRect(sp-39,y-14,78,27,8);c.fill();c.fillStyle='#fff';c.font='700 13px "Schibsted Grotesk","Segoe UI",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(tc,sp,y);}
     c.globalAlpha=1;}
   if(flash>.02&&!calm){c.globalAlpha=flash*.16;c.fillStyle=RED;c.fillRect(0,0,W,H);c.globalAlpha=1;}
-  if(!calm&&!document.hidden)raf=requestAnimationFrame(draw);
 }
 function wake(){if(!raf)raf=requestAnimationFrame(draw);}
+new IntersectionObserver((e)=>{toyOn=e[e.length-1].isIntersecting;if(toyOn){fitToy();wake();}}).observe(toy);
 
-addEventListener('resize',()=>{size();wake();});
+// a phone's address bar sliding away is not a new size
+addEventListener('resize',()=>{const h=Math.round(probes[0].getBoundingClientRect().height);if(innerWidth===W&&h===H)return;size();fitToy();wake();});
 if(calm)addEventListener('scroll',wake,{passive:true});
 document.addEventListener('visibilitychange',wake);
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 if(matchMedia('(hover: hover)').matches){
   addEventListener('pointermove',(e)=>{ptr={x:e.clientX,y:e.clientY};
     if(view==='home'){const d=e.target.closest?.('.door');if(e.target!==cut)over=d?(d.classList.contains('door--a')?'a':'s'):null;
-      if(over==='a'){const t=tiles.find((t)=>t.w>=0&&ptr.x>t.x0&&ptr.x<t.x1&&Math.abs(ptr.y-t.y)<t.h/2);if(t){if(t.w!==sel)pick(t.w);swapAt=performance.now();}}}
+      if(over==='a'){const x=ptr.x-shift.x,t=tiles.find((t)=>t.w>=0&&x>t.x0&&x<t.x1&&Math.abs(ptr.y-t.y)<t.h/2);if(t){if(t.w!==sel)pick(t.w);swapAt=performance.now();}}}
     if(calm)wake();},{passive:true});
   document.documentElement.addEventListener('pointerleave',()=>{ptr=null;over=null;wake();});
 }
@@ -388,7 +445,7 @@ $$('.door').forEach((d)=>{d.addEventListener('focus',()=>{if(d.matches(':focus-v
 const along=(e)=>cl(small()?e.clientY/H:e.clientX/W,.03,.97);
 cut.addEventListener('pointerdown',(e)=>{drag={s:along(e)};intro=0;words.forEach((w)=>w.classList.add('on'));cut.setPointerCapture(e.pointerId);e.preventDefault();wake();});
 cut.addEventListener('pointermove',(e)=>{if(!drag)return;drag.s=along(e);ptr={x:e.clientX,y:e.clientY};wake();});
-for(const t of ['pointerup','pointercancel'])cut.addEventListener(t,(e)=>{if(!drag)return;const v=drag.s;drag=null;if(e.pointerType!=='mouse')ptr=null;if(t==='pointerup'&&v>.78)location.hash='apps';else if(t==='pointerup'&&v<.22)location.hash='scripts';wake();});
+for(const t of ['pointerup','pointercancel'])cut.addEventListener(t,(e)=>{if(!drag)return;const v=drag.s;drag=null;if(e.pointerType!=='mouse')ptr=null;if(t==='pointerup'&&v>.78*(small()?HH/H:1))location.hash='apps';else if(t==='pointerup'&&v<.22)location.hash='scripts';wake();});
 // the curve: pull a handle, or press a shape
 const place=(e)=>{const b=toy.getBoundingClientRect(),G=graphBox({x:b.left,y:b.top,w:b.width,h:b.height},true);return [cl((e.clientX-G.x)/G.w),cl(1-(e.clientY-G.y)/G.h,-.45,1.45),G];};
 toy.addEventListener('pointerdown',(e)=>{const [x,y,G]=place(e),d=[0,2].map((i)=>Math.hypot((x-curve[i])*G.w,(y-curve[i+1])*G.h));const n=d[0]<d[1]?0:1;if(d[n]>70)return;grab=n;toy.setPointerCapture(e.pointerId);sets.forEach((b)=>b.setAttribute('aria-pressed','false'));e.preventDefault();wake();});
@@ -399,7 +456,7 @@ toy.addEventListener('touchmove',(e)=>{if(grab>=0)e.preventDefault();},{passive:
 sets.forEach((b)=>b.onclick=()=>{want=b.dataset.c.split(',').map(Number);sets.forEach((o)=>o.setAttribute('aria-pressed',o===b));wake();});
 
 size();dotY=(small()?W:H)*.5;swapAt=performance.now();show(location.hash.slice(1));
-document.fonts?.ready.then(wake);
+document.fonts?.ready.then(()=>{measure();wake();});
 const dl=(n)=>{if(!(n>0))return;const e=$('.js-dl');e.querySelector('b').textContent=n.toLocaleString('en-US');e.hidden=false;};
 // January 2027 offer, the same dates as on the Rclips page. It shows and goes by itself
 {const t=Date.now();if(t>=new Date('2027-01-01T00:00:00+03:00')&&t<new Date('2027-01-31T23:59:59+03:00')){$('.door--a span').textContent='30% off Rclips Pro this January';$('.js-offer').hidden=false;}}

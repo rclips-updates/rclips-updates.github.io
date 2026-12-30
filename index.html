@@ -716,20 +716,17 @@ kbd { display: inline-grid; place-items: center; min-width: 26px; height: 26px; 
     <h2 id="privacy-h">Privacy</h2>
     <p class="legal__date">Last updated: December 2026</p>
     <h3>Your videos stay on your computer</h3>
-    <p>Rclips analyzes and cuts your episodes on your own computer. Videos, faces and clips are never uploaded.</p>
-    <h3>What goes online</h3>
-    <p>Rclips has no usage tracking. It goes online only for these:</p>
-    <p><b>Updates.</b> Each time it opens, Rclips checks GitHub for a new version, sending only the app name and version number. Updates are signed and checked before they install.</p>
-    <p><b>Pro.</b> Your license key, an activation ID and a one-way fingerprint of your computer are sent to Polar and to our server to check your license, about once a day. The fingerprint cannot be turned back into your computer’s ID.</p>
-    <p><b>Telegram and invites.</b> If you link Telegram or invite a friend, a random code is sent to our server. For invites, our server keeps which Telegram account joined from your link and how many Pro days you earned.</p>
-    <p><b>Models.</b> The first time you use some features, Rclips downloads AI models from GitHub or Hugging Face. Nothing is sent to them.</p>
-    <p><b>Problem reports.</b> “Report a problem” opens our Telegram support chat in your browser. “Save Problem Report” saves a text file on your desktop with the app version, Windows version, computer ID, Pro status, settings and recent log lines. Nothing is sent unless you send that file yourself.</p>
-    <h3>Website visits</h3>
-    <p>This website counts visits with Cloudflare Web Analytics, which uses no cookies and does not follow you across other sites.</p>
+    <p>Rclips finds faces and cuts clips on your own computer. Nothing is uploaded, and the app does not track how you use it.</p>
+    <h3>When the app goes online</h3>
+    <p><b>Updates and AI models</b> come from GitHub and Hugging Face.</p>
+    <p><b>Pro.</b> Your license key and a scrambled computer ID go to Polar and our server to check your license.</p>
+    <p><b>Telegram and invites,</b> only if you use them. Our server gets a random code, and keeps which Telegram account joined from your invite and the Pro days you earned.</p>
+    <h3>This website</h3>
+    <p>We count visits and button presses with Cloudflare and PostHog, without cookies. We see the site you came from and your browser, device, screen size, language and time zone, but not your name or IP address.</p>
     <h3>Payments</h3>
-    <p>When you buy Pro, Polar (our merchant of record) handles your name, email and payment details under its own privacy policy. We receive your email and order details so we can support you.</p>
+    <p>Polar handles your payment. We get your name, email and order details, never your card number.</p>
     <h3>Contact</h3>
-    <p>Questions about your data? Email <a class="js-contact" href="mailto:support@rediting.com">support@rediting.com</a>.</p>
+    <p>To ask about your data or have it deleted, email <a class="js-contact" href="mailto:support@rediting.com">support@rediting.com</a>.</p>
     <p><a href="#top">Back to Rclips</a></p>
   </div>
 </section>
@@ -1120,10 +1117,18 @@ size();document.fonts?.ready.then(size);
 {
 const io=new IntersectionObserver((en)=>en.forEach((e)=>e.target.classList.toggle('is-off',!e.isIntersecting)),{rootMargin:'120px'});
 document.querySelectorAll('.hero, .demo, .vs__card, .sp, .plans').forEach((e)=>io.observe(e));
-// Five steps a visitor takes. Nothing is sent unless an analytics tool is added to the page
+// Five steps a visitor takes, sent to PostHog without cookies
 const done=new Set(),track=(n)=>{if(done.has(n))return;done.add(n);window.posthog?.capture?.(n);};
 document.addEventListener('click',(e)=>{const a=e.target.closest('a[href$="Rclips-Setup.exe"], [data-checkout], .face, .cast button');if(!a)return;track(a.dataset.checkout?'buy_'+a.dataset.checkout:a.matches('a')?'download':'demo');});
 new IntersectionObserver((en)=>{if(en[0].isIntersecting)track('plans_seen');},{threshold:.2}).observe(document.querySelector('#plans'));
+}
+</script>
+<!-- PostHog, no cookies: loads after the page, on the real site only -->
+<script>
+if(location.hostname==='rediting.com'){
+const ph=window.posthog=[];ph._i=[['phc_vkagK7sVFp8Gv9sA6AHoDuxBwnAUmJKU48u8i4n5LduF',{api_host:'https://eu.i.posthog.com',ui_host:'https://eu.posthog.com',cookieless_mode:'always',person_profiles:'never',autocapture:false,capture_pageview:true,capture_pageleave:true,capture_heatmaps:false,capture_dead_clicks:false,capture_performance:false,capture_exceptions:false,disable_session_recording:true,disable_surveys:true,advanced_disable_flags:true}]];
+ph.people=[];ph.capture=(...a)=>{ph.push(['capture',...a]);};ph.__SV=1;
+addEventListener('load',()=>setTimeout(()=>{const s=document.createElement('script');s.async=true;s.crossOrigin='anonymous';s.src='https://eu-assets.i.posthog.com/static/array.js';document.head.append(s);},800));
 }
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e87f6f90b8d84cebbcb639fb8a70964d"}'></script><!-- End Cloudflare Web Analytics -->

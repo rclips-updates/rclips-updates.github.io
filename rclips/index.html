@@ -982,7 +982,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
     t0||=now;const s=(now-t0)/1000,q=s/2.1,o=cv.getBoundingClientRect();let tx,ty;
     if(q<1){const v=cl(q)*(words.length-1),n=Math.floor(v),a=at[n],b=at[Math.min(n+1,words.length-1)];tx=mix(a.x,b.x,v-n);ty=mix(a.y,b.y,v-n)-Math.sin((v-n)*Math.PI)*46;words.forEach((w,i)=>{if(i<=v+.15)w.classList.add('on');});}
     else{words.forEach((w)=>w.classList.add('on'));const f=ptr&&ptr.y-o.top<H;tx=f?ptr.x-o.left:W/2+Math.sin(s*.55)*W*.38;ty=f?ptr.y-o.top:H*.5+Math.sin(s*.9)*H*.3;}
-    const k=q<1?.35:.14;dot.x+=(tx-dot.x)*k;dot.y+=(ty-dot.y)*k;
+    const k=q<1?.35:ptr&&ptr.touch?.3:.14;dot.x+=(tx-dot.x)*k;dot.y+=(ty-dot.y)*k;
     waves=waves.filter((w)=>{const a=(now-w.t)/1100;w.r=(1-(1-cl(a))**2)*Math.max(W,H)*.6;w.a=1-cl(a);return a<1;});
     c.setTransform(D,0,0,D,0,0);c.clearRect(0,0,W,H);c.drawImage(base,0,0,W,H);
     const gap=W<600?26:34;
@@ -996,8 +996,12 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
     requestAnimationFrame(draw);
   };
   const kick=()=>{if(!run){run=true;requestAnimationFrame(draw);}};
-  addEventListener('pointermove',(e)=>{ptr=e.pointerType==='mouse'?{x:e.clientX,y:e.clientY}:null;},{passive:true});
-  document.addEventListener('pointerleave',()=>{ptr=null;});
+  addEventListener('pointermove',(e)=>{if(e.pointerType==='mouse')ptr={x:e.clientX,y:e.clientY};},{passive:true});
+  document.addEventListener('pointerleave',(e)=>{if(e.pointerType==='mouse')ptr=null;});
+  // phones: the dot follows the finger, a little above it so it stays visible, and scrolling keeps working
+  let rest=0;const touch=(e)=>{const t=e.touches[0];if(!t)return;clearTimeout(rest);ptr={x:t.clientX,y:t.clientY-44,touch:true};kick();};
+  hero.addEventListener('touchstart',touch,{passive:true});hero.addEventListener('touchmove',touch,{passive:true});
+  for(const t of ['touchend','touchcancel'])hero.addEventListener(t,()=>{clearTimeout(rest);rest=setTimeout(()=>{ptr=null;},900);},{passive:true});
   hero.addEventListener('pointerdown',(e)=>{const o=cv.getBoundingClientRect();waves.push({x:e.clientX-o.left,y:e.clientY-o.top,t:performance.now(),r:0,a:1});},{passive:true});
   new IntersectionObserver((en)=>{seen=en[0].isIntersecting;if(seen)kick();}).observe(cv);
   document.addEventListener('visibilitychange',kick);addEventListener('resize',size);size();document.fonts?.ready.then(size);

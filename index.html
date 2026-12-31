@@ -36,6 +36,7 @@ h1, h2, p { margin: 0; }
 h1, h2, .door b { letter-spacing: -.045em; line-height: .98; }
 :focus-visible { outline: 2px solid #ff8ea0; outline-offset: 3px; border-radius: 10px; }
 .cv { position: fixed; left: 0; top: 0; display: block; pointer-events: none; }
+body[data-view="home"] .cv { position: absolute; }
 .probe { position: absolute; visibility: hidden; width: 0; pointer-events: none; }
 
 .nav { position: fixed; top: 12px; left: 50%; z-index: 50; transform: translateX(-50%); width: calc(100% - 32px); max-width: 560px; padding: 6px 6px 6px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid var(--line); border-radius: 999px; background: rgba(14, 14, 16, .95); }
@@ -441,12 +442,16 @@ if(matchMedia('(hover: hover)').matches){
     if(calm)wake();},{passive:true});
   document.documentElement.addEventListener('pointerleave',()=>{ptr=null;over=null;wake();});
 }
+// phones: the dot on the line follows the finger
+let rest=0;const touch=(e)=>{const t=e.touches[0];if(!t||view!=='home')return;clearTimeout(rest);ptr={x:t.clientX,y:t.clientY};wake();};
+home.addEventListener('touchstart',touch,{passive:true});home.addEventListener('touchmove',touch,{passive:true});
+for(const t of ['touchend','touchcancel'])home.addEventListener(t,()=>{clearTimeout(rest);rest=setTimeout(()=>{ptr=null;wake();},900);},{passive:true});
 $$('.door').forEach((d)=>{d.addEventListener('focus',()=>{if(d.matches(':focus-visible'))over=d.classList.contains('door--a')?'a':'s';wake();});d.addEventListener('blur',()=>{over=null;wake();});});
 // drag the playhead
 const along=(e)=>cl(small()?e.clientY/H:e.clientX/W,.03,.97);
 cut.addEventListener('pointerdown',(e)=>{drag={s:along(e)};intro=0;words.forEach((w)=>w.classList.add('on'));cut.setPointerCapture(e.pointerId);e.preventDefault();wake();});
 cut.addEventListener('pointermove',(e)=>{if(!drag)return;drag.s=along(e);ptr={x:e.clientX,y:e.clientY};wake();});
-for(const t of ['pointerup','pointercancel'])cut.addEventListener(t,(e)=>{if(!drag)return;const v=drag.s;drag=null;if(e.pointerType!=='mouse')ptr=null;if(t==='pointerup'&&v>.78*(small()?HH/H:1))location.hash='apps';else if(t==='pointerup'&&v<.22)location.hash='scripts';wake();});
+for(const t of ['pointerup','pointercancel'])cut.addEventListener(t,(e)=>{if(!drag)return;const v=drag.s;drag=null;if(t==='pointerup'&&v>.78*(small()?HH/H:1))location.hash='apps';else if(t==='pointerup'&&v<.22)location.hash='scripts';wake();});
 // the curve: pull a handle, or press a shape
 const place=(e)=>{const b=toy.getBoundingClientRect(),G=graphBox({x:b.left,y:b.top,w:b.width,h:b.height},true);return [cl((e.clientX-G.x)/G.w),cl(1-(e.clientY-G.y)/G.h,-.45,1.45),G];};
 toy.addEventListener('pointerdown',(e)=>{const [x,y,G]=place(e),d=[0,2].map((i)=>Math.hypot((x-curve[i])*G.w,(y-curve[i+1])*G.h));const n=d[0]<d[1]?0:1;if(d[n]>70)return;grab=n;toy.setPointerCapture(e.pointerId);sets.forEach((b)=>b.setAttribute('aria-pressed','false'));e.preventDefault();wake();});

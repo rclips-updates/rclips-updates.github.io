@@ -376,7 +376,7 @@ function draw(now){
   if(low===1&&!calm&&!frozen&&gapMs<400){slow=slow*.96+gapMs*.04;if(slow>30&&++draw.n>70){low=.67;size();}}
   const kH=HH/H,goal=view!=='home'?sGoal:over==='a'?(ph?.56*kH:.62):over==='s'?(ph?.46*kH:.38):ph?.52*kH:.5;
   if(intro){ // the playhead crosses the screen once and writes the headline
-    if(intro===1)intro=now;const t=cl((now-intro-150)/1250);s=ease(t)*(ph?kH:1);words.forEach((w,i)=>{if(ph?t>(i+1)/8:box&&W*s>box.w[i])w.classList.add('on');});if(t>=1)intro=0;
+    if(intro===1)intro=now;const e=now-intro-150,t=cl(e/(ph?950:1250));let end=t>=1;if(ph){const u=cl((e-950)/800);s=kH*(.67*ease(t)-.15*ease(u));end=u>=1;}else s=ease(t);words.forEach((w,i)=>{if(ph?t>(i+1)/8:box&&W*s>box.w[i])w.classList.add('on');});if(end)intro=0;
   }else if(drag){s+=(drag.s-s)*(calm?1:1-Math.exp(-dt/35));}
   else{s=calm?goal:s+(goal-s)*(1-Math.exp(-dt/(view==='home'?210:170)));if(Math.abs(goal-s)<.0004)s=goal;}
   vel+=((s-was)/dt*16-vel)*.5;was=s;flash*=Math.exp(-dt/220);

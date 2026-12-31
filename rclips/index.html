@@ -1014,7 +1014,7 @@ const $=(s)=>document.querySelector(s),cv=$('.stage__cv'),c=cv.getContext('2d'),
 const WHO=[-1,-1,-1,1,0,2,0,1,2,2,1,0,-1,2,1,0,1,2,0,-1,1,0,2,1,0,2,-1,0,1,2],N=WHO.length,RED='#ff3b5c';
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,seg=(p,a,b)=>cl((p-a)/(b-a)),ease=(t)=>t*t*(3-2*t),back=(t)=>1+2.4*(t-1)**3+1.4*(t-1)**2;
 const rnd=(n)=>{const x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x);};
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let W=0,H=0,D=1,fw=0,fh=0,step=0,art=[],span=1,p=0,shown='',ptr=null,dot=null,trail=[],run=false,sel=0,hits=[],swap=-9999;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let W=0,H=0,D=1,fw=0,fh=0,step=0,art=[],span=1,p=0,shown='',ptr=null,dot=null,trail=[],run=false,sel=1,hits=[],swap=-9999;
 
 // One character as flat shapes, lit from the left. 0: long swept hair, 1: flat top and high collar, 2: ponytail
 function person(g,x,y,s,who,hi,lo){
@@ -1028,32 +1028,45 @@ function person(g,x,y,s,who,hi,lo){
   else if(who===2){g.ellipse(x,y-s*.42,s*.76,s*.58,0,0,7);g.fill();g.beginPath();g.moveTo(x+s*.45,y-s*.75);g.bezierCurveTo(x+s*1.7,y-s*1.2,x+s*1.6,y+s*.6,x+s*1.15,y+s*1.25);g.bezierCurveTo(x+s*1.2,y+s*.4,x+s*1,y-s*.1,x+s*.55,y-s*.25);}
   g.fill();
 }
+// real shots: one sheet, a row for each character and one for shots of nobody. The drawn ones stay until it has loaded
+const SHEET=new Image(),FACE=[[[92,55,28],[92,50,28],[122,50,17],[96,58,30],[105,50,28],[160,50,30],[135,38,20],[158,45,22],[122,40,20],[105,48,22]],[[75,42,24],[92,37,30],[148,47,15],[171,75,24],[147,64,26],[89,64,28],[120,43,14],[117,56,27],[99,61,28],[191,52,30]],[[85,45,26],[135,45,30],[150,50,26],[105,50,26],[75,50,20],[88,48,20],[130,42,17],[135,42,22],[100,38,28],[120,47,26]]],NTH=WHO.map((w,i)=>WHO.slice(0,i).filter((o)=>o===w).length);let real=false;
+function photo(g,i,lit){
+  const who=WHO[i],n=NTH[i]%(who<0?8:10),row=who<0?3:who,z=1.02;g.imageSmoothingQuality='high';
+  if(!lit)g.filter='grayscale(1) brightness(.5)';g.drawImage(SHEET,n*360+1,row*202+1,358,200,-fw*(z-1)/2,-fh*(z-1)/2,fw*z,fh*z);g.filter='none';
+  if(!lit&&!('filter' in CanvasRenderingContext2D.prototype)){g.globalCompositeOperation='saturation';g.fillStyle='#000';g.fillRect(0,0,fw,fh);g.globalCompositeOperation='source-over';g.fillStyle='rgba(8,8,10,.42)';g.fillRect(0,0,fw,fh);}
+  if(lit){const e=g.createRadialGradient(fw/2,fh*.46,fh*.34,fw/2,fh*.5,fw*.62);e.addColorStop(0,'rgba(255,40,78,0)');e.addColorStop(1,'rgba(255,40,78,.62)');g.fillStyle=e;g.fillRect(0,0,fw,fh);}
+  const f=who<0?[120,60,20]:FACE[who][n];return [f[0]/240*fw,f[1]/135*fh,f[2]/135*fh];
+}
+function face(g,i,S){const [x,y,s]=FACE[i][[7,1,0][i]],q=360/240,r=s*2.05*q,cx=[7,1,0][i]*360+x*q,cy=i*202+y*q+s*.1;g.drawImage(SHEET,cl(cx-r,[7,1,0][i]*360,[7,1,0][i]*360+360-2*r),cl(cy-r,i*202,i*202+202-2*r),r*2,r*2,0,0,S,S);}
 function frame(i,lit){
   const q=Math.min(D,1.6),k=document.createElement('canvas');k.width=Math.max(1,fw*q);k.height=Math.max(1,fh*q);const g=k.getContext('2d');g.scale(q,q);
   g.beginPath();g.roundRect(0,0,fw,fh,fh*.07);g.clip();
   const who=WHO[i],kind=i%5,lx=fw*(.2+rnd(i)*.6),A=(a)=>lit?`rgba(255,96,122,${a})`:`rgba(205,205,220,${a})`;
-  let b=g.createRadialGradient(lx,fh*.25,0,lx,fh*.25,fw*.85);b.addColorStop(0,lit?'#7a2034':'#3b3b43');b.addColorStop(1,lit?'#1a090e':'#101013');g.fillStyle=b;g.fillRect(0,0,fw,fh);
+  let b,at=real?photo(g,i,lit):null;if(!real){
+  b=g.createRadialGradient(lx,fh*.25,0,lx,fh*.25,fw*.85);b.addColorStop(0,lit?'#7a2034':'#3b3b43');b.addColorStop(1,lit?'#1a090e':'#101013');g.fillStyle=b;g.fillRect(0,0,fw,fh);
   if(kind===0){g.fillStyle=A(.13);for(let n=0;n<7;n++){g.beginPath();const y=fh*(.06+n*.125);g.moveTo(fw*.45,y);g.lineTo(fw*1.02,y-fh*.1);g.lineTo(fw*1.02,y-fh*.045);g.lineTo(fw*.45,y+fh*.055);g.fill();}}
   else if(kind===1){for(let n=0;n<9;n++){const bh=fh*(.3+rnd(i*9+n)*.42),x=n*fw/9;g.fillStyle=lit?'#2c0f17':'#1b1b20';g.fillRect(x,fh-bh,fw/9-1,bh);for(let m=0;m<8;m++)if(rnd(i*31+n*8+m)>.52){g.fillStyle=A(.34);g.fillRect(x+fw*(.018+(m%2)*.04),fh-bh+fh*(.05+(m>>1)*.1),fw*.018,fh*.035);}}}
   else if(kind===2){g.fillStyle=A(.5);g.beginPath();g.arc(lx,fh*.27,fh*.13,0,7);g.fill();g.fillStyle=lit?'#3a121e':'#222228';g.beginPath();g.moveTo(0,fh*.7);g.lineTo(fw*.22,fh*.4);g.lineTo(fw*.42,fh*.64);g.lineTo(fw*.7,fh*.34);g.lineTo(fw,fh*.66);g.lineTo(fw,fh);g.lineTo(0,fh);g.fill();}
   else if(kind===3){g.fillStyle=A(.42);g.fillRect(fw*.62,fh*.12,fw*.17,fh*.66);g.fillStyle=A(.12);g.beginPath();g.moveTo(fw*.62,fh*.78);g.lineTo(fw*.79,fh*.78);g.lineTo(fw*1.02,fh);g.lineTo(fw*.3,fh);g.fill();}
   else{g.strokeStyle=A(.22);g.lineWidth=Math.max(1,fh*.012);for(let n=-6;n<=6;n++){g.beginPath();g.moveTo(fw/2+n*fw*.02,fh*.55);g.lineTo(fw/2+n*fw*.22,fh);g.stroke();}g.fillStyle=A(.2);g.fillRect(0,fh*.54,fw,fh*.014);}
+  }
   const size=[.3,.17,.23][(i*7+who+3)%3],s=fh*size,x=fw*(kind===3?.36:.3+rnd(i+3)*.4),y=fh*(size>.28?.42:size>.2?.38:.46);
-  if(who>=0){
+  if(who>=0&&!real){
     if(i%4===1)person(g,x+(x<fw/2?1:-1)*fw*.3,y+s*.4,s*.85,3,lit?'#3c131f':'#2d2d34',lit?'#1c0a10':'#17171b');
     person(g,x,y,s,who,lit?'#ff7d93':'#a9a9b4',lit?'#d42a4b':'#4d4d57');
   }
   b=g.createLinearGradient(0,fh*.55,0,fh);b.addColorStop(0,'rgba(0,0,0,0)');b.addColorStop(1,'rgba(0,0,0,.5)');g.fillStyle=b;g.fillRect(0,0,fw,fh);
-  g.strokeStyle=A(lit?.4:.12);g.lineWidth=1.5;g.beginPath();g.roundRect(.75,.75,fw-1.5,fh-1.5,fh*.07);g.stroke();
-  return {k,x,y,s};
+  g.strokeStyle=real&&lit?'#ff3b5c':A(lit?.4:.12);g.lineWidth=real&&lit?2.5:1.5;g.beginPath();g.roundRect(.75,.75,fw-1.5,fh-1.5,fh*.07);g.stroke();
+  return at?{k,x:at[0],y:at[1],s:at[2]}:{k,x,y,s};
 }
+SHEET.onload=()=>{real=true;W=0;size();kick();};
 function choose(n){sel=n;hits=WHO.flatMap((w,i)=>w===n?[i]:[]);hits.forEach((i)=>{art[i].b??=frame(i,true);});picks.forEach((b,i)=>b.setAttribute('aria-pressed',i===n));swap=performance.now();shown='';kick();}
 function size(){
   if(stage.clientWidth<50||stage.clientHeight<50)return; // still hidden: wait for the resize
   W=stage.clientWidth;H=stage.clientHeight;D=Math.min(2,devicePixelRatio||1);cv.width=W*D;cv.height=H*D;
   fh=Math.min(H*.215,W*.29);fw=fh*16/9;step=fw+fh*.06;
   art=WHO.map((_,i)=>({a:frame(i,false)}));
-  picks.forEach((b,i)=>{const k=document.createElement('canvas');k.width=k.height=112;const g=k.getContext('2d');g.fillStyle='#232329';g.fillRect(0,0,112,112);person(g,56,50,24,i,'#ff8ea0','#d42a4b');b.replaceChildren(k);});
+  picks.forEach((b,i)=>{const k=document.createElement('canvas');k.width=k.height=112;const g=k.getContext('2d');g.fillStyle='#232329';g.fillRect(0,0,112,112);real?face(g,i,112):person(g,56,50,24,i,'#ff8ea0','#d42a4b');b.replaceChildren(k);});
   span=Math.max(1,scene.offsetHeight-H);
   dot??={x:W/2,y:-40};choose(sel);swap=-9999;
 }
@@ -1127,6 +1140,7 @@ document.addEventListener('visibilitychange',kick);
 let last=innerWidth;addEventListener('resize',()=>{if(!art.length||innerWidth!==last||Math.abs(stage.clientHeight-H)>120){last=innerWidth;size();}});
 if(calm)scene.classList.add('still');
 size();document.fonts?.ready.then(size);
+SHEET.src='/shots.webp';
 }
 // Loops rest while their section is off screen
 {

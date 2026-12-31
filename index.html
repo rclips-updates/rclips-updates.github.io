@@ -364,7 +364,7 @@ function show(v){
   else document.body.dataset.view=view;
   frozen=false;if(view==='home'){box=null;measure();}if(view==='scripts')fitToy();
   $$('.tabs a').forEach((a)=>a.hash==='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  grab=-1;scrollTo(0,0);if(calm||(first&&view!=='home'))s=sGoal;else if(first){s=small()?.33*HH/H:0;intro=1;}else flash=1;if(!first||view!=='home'||calm){intro=0;words.forEach((w)=>w.classList.add('on'));}drag=null;first=false;over=null;wake();
+  grab=-1;scrollTo(0,0);if(calm||(first&&view!=='home'))s=sGoal;else if(first){s=.33*(small()?HH/H:1);intro=1;}else flash=1;if(!first||view!=='home'||calm){intro=0;words.forEach((w)=>w.classList.add('on'));}drag=null;first=false;over=null;wake();
 }
 
 function fitToy(){const b=toy.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);if(b.width&&(toyCv.width!==Math.round(b.width*d)||toyCv.height!==Math.round(b.height*d))){toyCv.width=Math.round(b.width*d);toyCv.height=Math.round(b.height*d);}}
@@ -376,7 +376,7 @@ function draw(now){
   if(low===1&&!calm&&!frozen&&gapMs<400){slow=slow*.96+gapMs*.04;if(slow>30&&++draw.n>70){low=.67;size();}}
   const kH=HH/H,goal=view!=='home'?sGoal:over==='a'?(ph?.56*kH:.62):over==='s'?(ph?.46*kH:.38):ph?.52*kH:.5;
   if(intro){ // the playhead crosses the screen once and writes the headline
-    if(intro===1)intro=now;const e=now-intro-150,t=cl(e/(ph?950:1250));let end=t>=1;if(ph){const u=cl((e-950)/800);s=kH*(.33+.34*ease(t)-.15*ease(u));end=u>=1;}else s=ease(t);words.forEach((w,i)=>{if(ph?t>(i+1)/8:box&&W*s>box.w[i])w.classList.add('on');});if(end)intro=0;
+    if(intro===1)intro=now;const e=now-intro-150,t=cl(e/950),u=cl((e-950)/800),end=u>=1;s=ph?kH*(.33+.34*ease(t)-.15*ease(u)):.33+.29*ease(t)-.12*ease(u);words.forEach((w,i)=>{if(t>(i+1)/8)w.classList.add('on');});if(end)intro=0;
   }else if(drag){s+=(drag.s-s)*(calm?1:1-Math.exp(-dt/35));}
   else{s=calm?goal:s+(goal-s)*(1-Math.exp(-dt/(view==='home'?210:170)));if(Math.abs(goal-s)<.0004)s=goal;}
   vel+=((s-was)/dt*16-vel)*.5;was=s;flash*=Math.exp(-dt/220);

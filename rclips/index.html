@@ -24,7 +24,7 @@
 <meta name="twitter:title" content="Rclips: every clip of your character, cut automatically">
 <meta name="twitter:description" content="Apps and scripts for video editors. Rclips: every clip of your character, cut automatically, in 100% original quality.">
 <meta name="twitter:image" content="https://rediting.com/og-image.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Rclips","description":"Rclips finds every face in an episode and exports each character's shots in 100% original quality.","url":"https://rediting.com/rclips/","downloadUrl":"https://github.com/rclips-updates/rclips-releases/releases/latest/download/Rclips-Setup.exe","image":"https://rediting.com/og-image.jpg","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"2.9.0","publisher":{"@type":"Organization","name":"R Editing","url":"https://rediting.com/","logo":"https://rediting.com/icon-512.png"},"offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Pro Monthly","price":"3.99","priceCurrency":"USD"},{"@type":"Offer","name":"Pro Yearly","price":"29.99","priceCurrency":"USD"},{"@type":"Offer","name":"Pro Lifetime","price":"69.99","priceCurrency":"USD"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Rclips","description":"Rclips finds every face in an episode and exports each character's shots in 100% original quality.","url":"https://rediting.com/rclips/","downloadUrl":"https://github.com/rclips-updates/rclips-releases/releases/latest/download/Rclips-Setup.exe","image":"https://rediting.com/og-image.jpg","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"2.9.1","publisher":{"@type":"Organization","name":"R Editing","url":"https://rediting.com/","logo":"https://rediting.com/icon-512.png"},"offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Pro Monthly","price":"3.99","priceCurrency":"USD"},{"@type":"Offer","name":"Pro Yearly","price":"29.99","priceCurrency":"USD"},{"@type":"Offer","name":"Pro Lifetime","price":"69.99","priceCurrency":"USD"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -342,6 +342,9 @@ kbd { display: inline-grid; place-items: center; min-width: 26px; height: 26px; 
 .foot nav { display: flex; flex-wrap: wrap; gap: 10px 20px; }
 .foot a { color: var(--soft); text-decoration: none; white-space: nowrap; }
 .foot a:hover { color: #fff; text-decoration: underline; }
+@media (max-width: 703px) { .foot nav { gap: 0 20px; } .foot nav a { padding-block: 11px; } }
+@media (max-width: 379px) { .nav { gap: 8px; padding-left: 12px; } .nav .mark { white-space: nowrap; gap: 8px; } .nav__end { gap: 12px; } .nav .btn { padding-inline: 14px; } }
+@media (max-width: 343px) { .nav__end a:not(.btn) { display: none; } }
 
 @keyframes wd { from { opacity: 0; transform: translateY(46px); filter: blur(14px); } }
 @keyframes slice { from { transform: scaleX(0); } }
@@ -422,8 +425,8 @@ kbd { display: inline-grid; place-items: center; min-width: 26px; height: 26px; 
   <div class="wrap">
     <div class="hero__text">
       <div class="ver w">
-        <button type="button" class="pill js-ver-btn" aria-expanded="false" aria-controls="ver-notes"><i></i><span class="js-ver">Rclips 2.9.0 is out</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-        <div class="ver__notes" id="ver-notes" hidden><p class="ver__h js-ver-h">What’s new in 2.9.0</p><ul class="js-ver-list"><li>Fixed: a failed or cancelled Auto Cut or file-type change no longer uses up your free one for the day.</li><li>Fixed: the Pro window could open behind another window, or scrolled down past its message.</li><li>Fixed: the daily episode message showed the wrong number.</li><li>Fixed: Esc in the Pro window also closed the window under it.</li><li>Safer license activation.</li></ul></div>
+        <button type="button" class="pill js-ver-btn" aria-expanded="false" aria-controls="ver-notes"><i></i><span class="js-ver">Rclips 2.9.1 is out</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="ver__notes" id="ver-notes" hidden><p class="ver__h js-ver-h">What’s new in 2.9.1</p><ul class="js-ver-list"><li>Cancel now stops every original-quality cut right away and leaves no half file</li><li>Exact edges: short shots come out about a third smaller and look the same</li><li>Fixed: SmartCut to MKV sometimes re-encoded a whole part, and Exact edges sometimes did not work in one joined file</li><li>Fixed: Screen Pack sometimes lost the start of a shot, or the picture of a short one</li></ul></div>
       </div>
       <h1 id="hero-h" translate="no"><span class="w" style="animation-delay:.05s">Every</span> <span class="w" style="animation-delay:.13s">clip</span> <span class="w" style="animation-delay:.21s">of</span> <span class="w" style="animation-delay:.29s">your</span> <span class="w" style="animation-delay:.37s">character,</span> <span class="w cut" style="animation-delay:.6s">cut.</span></h1>
       <p class="hero__lead w" style="animation-delay:.75s">Drop in an episode. Rclips finds every face and every shot, in original quality.</p>
@@ -665,8 +668,8 @@ kbd { display: inline-grid; place-items: center; min-width: 26px; height: 26px; 
     </div>
     <div class="news__list js-news">
       <article class="rel rel--now">
-        <div class="rel__side"><b>2.9.0</b><span class="rel__tag">Latest</span><time datetime="2026-12-27">27 Dec 2026</time></div>
-        <ul><li>Fixed: a failed or cancelled Auto Cut or file-type change no longer uses up your free one for the day.</li><li>Fixed: the Pro window could open behind another window, or scrolled down past its message.</li><li>Fixed: the daily episode message showed the wrong number.</li><li>Fixed: Esc in the Pro window also closed the window under it.</li><li>Safer license activation.</li></ul>
+        <div class="rel__side"><b>2.9.1</b><span class="rel__tag">Latest</span><time datetime="2026-12-31">31 Dec 2026</time></div>
+        <ul><li>Cancel now stops every original-quality cut right away and leaves no half file</li><li>Exact edges: short shots come out about a third smaller and look the same</li><li>Fixed: SmartCut to MKV sometimes re-encoded a whole part, and Exact edges sometimes did not work in one joined file</li><li>Fixed: Screen Pack sometimes lost the start of a shot, or the picture of a short one</li></ul>
       </article>
     </div>
   </div>
@@ -890,7 +893,7 @@ kbd { display: inline-grid; place-items: center; min-width: 26px; height: 26px; 
   const fmtDate = (iso) => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
   // Release notes of versions whose GitHub releases were removed. Newer ones come from the release list.
   // Fallback if the release list cannot be read. The newest release from the list replaces it.
-  const HISTORY = [{"v": "2.9.0", "d": "2026-12-27T13:57:24Z", "notes": ["Fixed: a failed or cancelled Auto Cut or file-type change no longer uses up your free one for the day.", "Fixed: the Pro window could open behind another window, or scrolled down past its message.", "Fixed: the daily episode message showed the wrong number.", "Fixed: Esc in the Pro window also closed the window under it.", "Safer license activation."]}];
+  const HISTORY = [{"v": "2.9.1", "d": "2026-12-30T22:04:21Z", "notes": ["Cancel now stops every original-quality cut right away and leaves no half file", "Exact edges: short shots come out about a third smaller and look the same", "Fixed: SmartCut to MKV sometimes re-encoded a whole part, and Exact edges sometimes did not work in one joined file", "Fixed: Screen Pack sometimes lost the start of a shot, or the picture of a short one"]}];
   let dlShown = 0;
   const showDl = (n) => document.querySelectorAll('.js-dl').forEach((el) => {
     const b = el.querySelector('b'), from = dlShown, put = (v) => { b.textContent = v.toLocaleString('en-US'); };

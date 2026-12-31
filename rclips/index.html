@@ -989,20 +989,20 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
     for(let y=gap/2;y<H;y+=gap)for(let x=gap/2;x<W;x+=gap){let n=cl(1-Math.hypot(x-dot.x,y-dot.y)/210);for(const w of waves)n=Math.max(n,cl(1-Math.abs(Math.hypot(x-w.x,y-w.y)-w.r)/46)*w.a);if(!n)continue;
       const e=cl((H-y)/160);c.fillStyle=n?`rgba(255,${Math.round(120-60*n)},${Math.round(140-48*n)},${e*(.13+n*.8)})`:`rgba(255,255,255,${e*.1})`;const z=1+n*1.9;c.fillRect(x-z/2,y-z/2,z,z);}
     waves.forEach((w)=>{c.strokeStyle=`rgba(255,59,92,${w.a*.6})`;c.lineWidth=2;c.beginPath();c.arc(w.x,w.y,w.r,0,7);c.stroke();});
-    trail.unshift({x:dot.x,y:dot.y});trail.length=Math.min(trail.length,20);c.lineCap='round';
-    for(let i=1;i<trail.length;i++){c.strokeStyle=`rgba(255,110,135,${.55*(1-i/20)})`;c.lineWidth=6*(1-i/20);c.beginPath();c.moveTo(trail[i-1].x,trail[i-1].y);c.lineTo(trail[i].x,trail[i].y);c.stroke();}
-    for(const [r,a] of [[W<600?170:260,.2],[34,.9]]){c.globalAlpha=a;c.drawImage(light,dot.x-r,dot.y-r,r*2,r*2);}c.globalAlpha=1;
-    c.fillStyle='#fff';c.beginPath();c.arc(dot.x,dot.y,5.5,0,7);c.fill();
+    const own=1-(window.finger?window.finger.a:0);trail.unshift({x:dot.x,y:dot.y});trail.length=Math.min(trail.length,20);c.lineCap='round';
+    for(let i=1;i<trail.length;i++){c.strokeStyle=`rgba(255,110,135,${.55*(1-i/20)*own})`;c.lineWidth=6*(1-i/20);c.beginPath();c.moveTo(trail[i-1].x,trail[i-1].y);c.lineTo(trail[i].x,trail[i].y);c.stroke();}
+    for(const [r,a] of [[W<600?170:260,.2],[34,.9]]){c.globalAlpha=a*own;c.drawImage(light,dot.x-r,dot.y-r,r*2,r*2);}c.globalAlpha=own;
+    c.fillStyle='#fff';c.beginPath();c.arc(dot.x,dot.y,5.5,0,7);c.fill();c.globalAlpha=1;
     requestAnimationFrame(draw);
   };
   const kick=()=>{if(!run){run=true;requestAnimationFrame(draw);}};
   addEventListener('pointermove',(e)=>{if(e.pointerType==='mouse')ptr={x:e.clientX,y:e.clientY};},{passive:true});
   document.addEventListener('pointerleave',(e)=>{if(e.pointerType==='mouse')ptr=null;});
-  // phones: the dot follows the finger, a little above it so it stays visible, and scrolling keeps working
-  let rest=0;const touch=(e)=>{const t=e.touches[0];if(!t)return;clearTimeout(rest);ptr={x:t.clientX,y:t.clientY-44,touch:true};kick();};
+  // phones: while the finger light is on it takes over from this dot, and the grid lights up around it
+  let rest=0;const touch=(e)=>{const t=e.touches[0];if(!t)return;clearTimeout(rest);ptr={x:t.clientX,y:t.clientY,touch:true};kick();};
   hero.addEventListener('touchstart',touch,{passive:true});hero.addEventListener('touchmove',touch,{passive:true});
-  for(const t of ['touchend','touchcancel'])hero.addEventListener(t,()=>{clearTimeout(rest);rest=setTimeout(()=>{ptr=null;},900);},{passive:true});
-  hero.addEventListener('pointerdown',(e)=>{const o=cv.getBoundingClientRect();waves.push({x:e.clientX-o.left,y:e.clientY-o.top,t:performance.now(),r:0,a:1});},{passive:true});
+  for(const t of ['touchend','touchcancel'])hero.addEventListener(t,()=>{clearTimeout(rest);rest=setTimeout(()=>{ptr=null;},1600);},{passive:true});
+  hero.addEventListener('pointerdown',(e)=>{if(e.pointerType!=='mouse')return;const o=cv.getBoundingClientRect();waves.push({x:e.clientX-o.left,y:e.clientY-o.top,t:performance.now(),r:0,a:1});},{passive:true});
   new IntersectionObserver((en)=>{seen=en[0].isIntersecting;if(seen)kick();}).observe(cv);
   document.addEventListener('visibilitychange',kick);addEventListener('resize',size);size();document.fonts?.ready.then(size);
 }
@@ -1147,5 +1147,41 @@ addEventListener('load',()=>setTimeout(()=>{const s=document.createElement('scri
 }
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e87f6f90b8d84cebbcb639fb8a70964d"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+// phones: a point of light under the finger, on a layer fixed to the screen, so scrolling never pulls it away
+{
+const F=window.finger={a:0};
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'ontouchstart' in window){
+  const cv=document.createElement('canvas'),c=cv.getContext('2d');cv.setAttribute('aria-hidden','true');cv.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;z-index:290;pointer-events:none';
+  const sprite=(n,st)=>{const k=document.createElement('canvas');k.width=k.height=n;const x=k.getContext('2d'),g=x.createRadialGradient(n/2,n/2,0,n/2,n/2,n/2);st.forEach(([o,q])=>g.addColorStop(o,`rgba(${q})`));x.fillStyle=g;x.fillRect(0,0,n,n);return k;};
+  const dot=sprite(64,[[0,'255,255,255,1'],[.22,'255,238,242,.95'],[.42,'255,110,140,.42'],[1,'255,59,92,0']]),halo=sprite(256,[[0,'255,92,120,.34'],[.4,'255,59,92,.12'],[1,'255,59,92,0']]);
+  let W=0,H=0,d=1,p=null,goal=null,idle=9,last=0,raf=0,trail=[],rings=[],sparks=[],dirty=null,down=false;
+  const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(w===W&&h===H)return;W=w;H=h;d=Math.min(W<704?1:1.5,devicePixelRatio||1);cv.width=W*d;cv.height=H*d;dirty=null;};
+  const wake=()=>{if(!raf){last=0;raf=requestAnimationFrame(loop);}};
+  const aim=(t)=>{goal=[t.clientX,t.clientY];if(!p||F.a<.02){p=[...goal];trail=[];}idle=0;wake();};
+  const hit=()=>{rings.push({x:goal[0],y:goal[1],t:0});for(let i=0;i<10;i++){const a=i/10*6.283+i*.7,v=60+(i*37%90);sparks.push({x:goal[0],y:goal[1],vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,t:0});}};
+  addEventListener('touchstart',(e)=>{if(!cv.isConnected)document.body.append(cv);fit();down=true;aim(e.touches[0]);if(e.touches.length===1)hit();},{passive:true});
+  addEventListener('touchmove',(e)=>aim(e.touches[0]),{passive:true});
+  for(const k of ['touchend','touchcancel'])addEventListener(k,(e)=>{down=e.touches.length>0;},{passive:true});
+  addEventListener('resize',()=>{if(cv.isConnected)fit();});
+  function loop(n){
+    raf=0;const dt=Math.min(.05,last?(n-last)/1000:.016);last=n;idle=down?0:idle+dt;
+    const e=1-Math.exp(-dt*14);p[0]+=(goal[0]-p[0])*e;p[1]+=(goal[1]-p[1])*e;
+    F.a+=((idle<1.6?1:0)-F.a)*(1-Math.exp(-dt*(idle<1.6?22:7)));if(idle>=1.6&&F.a<.01)F.a=0;
+    trail.push([p[0],p[1]]);if(trail.length>18)trail.shift();
+    paint(dt);if(F.a>0||rings.length||sparks.length)raf=requestAnimationFrame(loop);
+  }
+  function paint(dt){
+    const [x,y]=p,L=trail,A=F.a;c.setTransform(d,0,0,d,0,0);if(dirty)c.clearRect(...dirty);
+    let a=x-130,b=y-130,e=x+130,g=y+130;const inc=(u,v,r)=>{a=Math.min(a,u-r);b=Math.min(b,v-r);e=Math.max(e,u+r);g=Math.max(g,v+r);};
+    c.globalCompositeOperation='lighter';c.globalAlpha=A;c.drawImage(halo,x-128,y-128);
+    for(let i=1;i<L.length;i++){const q=i/L.length;c.strokeStyle=`rgba(255,150,170,${(q*q*.85).toFixed(3)})`;c.lineWidth=.6+q*3.2;c.beginPath();c.moveTo(L[i-1][0],L[i-1][1]);c.lineTo(L[i][0],L[i][1]);c.stroke();inc(L[i-1][0],L[i-1][1],5);}
+    c.globalAlpha=1;rings=rings.filter((r)=>(r.t+=dt)<.9);for(const r of rings){const q=1-(1-r.t/.9)**3,R=10+q*150;c.strokeStyle=`rgba(255,110,135,${((1-q)*.8).toFixed(3)})`;c.lineWidth=1+(1-q)*5;c.beginPath();c.arc(r.x,r.y,R,0,7);c.stroke();inc(r.x,r.y,R+6);}
+    sparks=sparks.filter((s)=>(s.t+=dt)<.7);c.fillStyle='#ffd0d8';for(const s of sparks){s.vy+=160*dt;s.x+=s.vx*dt;s.y+=s.vy*dt;c.globalAlpha=1-s.t/.7;c.beginPath();c.arc(s.x,s.y,1.4,0,7);c.fill();inc(s.x,s.y,4);}
+    c.globalAlpha=A;c.drawImage(dot,x-20,y-20,40,40);c.globalAlpha=1;c.globalCompositeOperation='source-over';dirty=[a-1,b-1,e-a+2,g-b+2];
+  }
+}
+}
+</script>
 </body>
 </html>

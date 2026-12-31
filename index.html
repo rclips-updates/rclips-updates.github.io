@@ -38,8 +38,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 h1, h2, p { margin: 0; }
 h1, h2, .door b { letter-spacing: -.045em; line-height: .98; }
 :focus-visible { outline: 2px solid #ff8ea0; outline-offset: 3px; border-radius: 10px; }
-.cv { position: fixed; left: 0; top: 0; display: block; pointer-events: none; }
-body[data-view="home"] .cv { position: absolute; }
+.cv, .pw { position: fixed; left: 0; top: 0; display: block; pointer-events: none; }
+body[data-view="home"] :is(.cv, .pw) { position: absolute; }
+.pw { right: 0; height: 100lvh; overflow: hidden; }
+.pw div { position: absolute; left: 0; top: 0; will-change: transform; }
+.pw canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .55s linear; }
+.pw i { position: absolute; inset: 0; transform-origin: 0 0; background: linear-gradient(rgba(7, 7, 8, .96), rgba(7, 7, 8, .12) 50%, rgba(7, 7, 8, .1) 60%, rgba(7, 7, 8, .94)); will-change: transform; }
 .probe { position: absolute; visibility: hidden; width: 0; pointer-events: none; }
 
 .nav { position: fixed; top: 12px; left: 50%; z-index: 50; transform: translateX(-50%); width: calc(100% - 32px); max-width: 560px; padding: 6px 6px 6px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid var(--line); border-radius: 999px; background: rgba(14, 14, 16, .95); }
@@ -148,7 +152,7 @@ body[data-view="home"] .cv { position: absolute; }
 </style>
 </head>
 <body data-view="home">
-<canvas class="cv" aria-hidden="true"></canvas><i class="probe" style="height:100lvh"></i><i class="probe" style="height:100svh"></i>
+<div class="pw" aria-hidden="true" hidden><div></div><i></i></div><canvas class="cv" aria-hidden="true"></canvas><i class="probe" style="height:100lvh"></i><i class="probe" style="height:100svh"></i>
 <header class="nav">
   <a class="mark" href="#home" aria-label="R Editing, home" translate="no"><b aria-hidden="true">R</b>R Editing</a>
   <nav class="tabs" aria-label="Main" translate="no"><a href="#apps">Apps</a><a href="#scripts">Scripts</a></nav>
@@ -204,7 +208,7 @@ body[data-view="home"] .cv { position: absolute; }
 <script>
 {
 const $=(s)=>document.querySelector(s),$$=(s)=>[...document.querySelectorAll(s)];
-const cv=$('.cv'),screen2d=cv.getContext('2d',{alpha:false}),toyCv=$('.toy canvas'),toy2d=toyCv.getContext('2d'),probes=$$('.probe'),home=$('.home'),head=$('.home h1'),words=$$('.w'),cut=$('.cut'),word=$('.door--s b'),win=$('.js-win'),lab=$('.js-lab'),toy=$('.toy'),slots=$$('.slots i'),picks=$$('.cast button'),sets=$$('.sets button');
+const cv=$('.cv'),screen2d=cv.getContext('2d'),pw=$('.pw'),pwall=$('.pw div'),pveil=$('.pw i'),toyCv=$('.toy canvas'),toy2d=toyCv.getContext('2d'),probes=$$('.probe'),home=$('.home'),head=$('.home h1'),words=$$('.w'),cut=$('.cut'),word=$('.door--s b'),win=$('.js-win'),lab=$('.js-lab'),toy=$('.toy'),slots=$$('.slots i'),picks=$$('.cast button'),sets=$$('.sets button');
 // The wall: twelve places belong to the chosen character, six are scenery and the rest are the others in grey. [who, shot, place]
 const WALL=Array.from({length:40},(_,i)=>i%10===3||i%10===6||i%10===9?[(i*3+1)%10,i%6,(i/10|0)*3+(i%10/3|0)-1]:i%7===0?[-1,(i/7|0)%8,-1]:[(i*7+2)%10,(i*5+1)%6,-1]),N=WALL.length,RED='#ff3b5c',fw=240,fh=135;
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,ease=(t)=>t*t*(3-2*t),rnd=(n)=>{const x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x);};
@@ -227,13 +231,15 @@ function person(g,x,y,s,who,hi,lo){
 // Real shots. One small grey sheet for the wall, one strip of faces, and a file of six shots per character that is only fetched when that character is chosen
 const SRC={"mix":"/shots/mix.webp","faces":"/shots/faces.webp","c":["/shots/c0.webp","/shots/c1.webp","/shots/c2.webp","/shots/c3.webp","/shots/c4.webp","/shots/c5.webp","/shots/c6.webp","/shots/c7.webp","/shots/c8.webp","/shots/c9.webp"]},CAST=10,SIX=6,FACE=[[[138,73,29],[99,61,28],[136,29,9],[117,56,27],[138,74,27],[159,52,24]],[[103,41,19],[165,52,21],[105,49,21],[101,47,19],[75,45,24],[184,49,28]],[[135,56,32],[90,60,24],[172,52,19],[131,68,24],[98,56,35],[146,60,19]],[[81,64,24],[146,56,29],[79,66,22],[65,45,12],[68,56,22],[165,52,28]],[[84,56,21],[81,56,22],[98,56,20],[139,64,24],[75,56,25],[169,56,21]],[[140,60,21],[112,45,15],[114,56,21],[131,41,26],[99,58,22],[75,49,18]],[[100,68,22],[142,52,17],[94,49,36],[82,25,6],[165,41,13],[86,28,8]],[[112,56,39],[120,45,18],[82,49,22],[101,52,28],[98,52,29],[126,49,25]],[[79,60,25],[90,52,21],[139,60,22],[135,49,15],[131,49,36],[98,49,25]],[[100,82,22],[115,22,7],[71,68,24],[122,41,12],[105,68,33],[79,68,24]]];
 const MIX=new Image(),FACES=new Image(),own=[],asked=[];let real=false,GREY={},LIT={};
-const fetchCast=(n)=>asked[n]??=new Promise((ok)=>{const m=new Image(),end=()=>ok(!!own[n]);m.onload=()=>{own[n]=m;for(let k=0;k<SIX;k++)delete LIT[n*SIX+k];end();};m.onerror=()=>{asked[n]=null;end();};setTimeout(end,3500);m.src=SRC.c[n];});
+const fetchCast=(n)=>asked[n]??=new Promise((ok)=>{const m=new Image(),end=()=>ok(!!own[n]);m.onload=async()=>{let b=m;try{b=await createImageBitmap(m);}catch{}own[n]=b;for(let k=0;k<SIX;k++)delete LIT[n*SIX+k];end();};m.onerror=()=>{asked[n]=null;end();};setTimeout(end,3500);m.src=SRC.c[n];});
+// Long jobs are cut into short ones, a few milliseconds per frame, so nothing on screen ever waits for them
+let busy=0;const breathe=()=>performance.now()-busy<5?0:new Promise((ok)=>requestAnimationFrame(()=>setTimeout(()=>{busy=performance.now();ok();})));
 const grey=(w,n)=>GREY[w*SIX+n]??=frame(w,n,false),vivid=(w,n)=>LIT[w*SIX+n]??=frame(w,n,true);
 function photo(g,who,n,lit){
   g.imageSmoothingQuality='high';
   if(lit)g.drawImage(own[who],n%3*360+1,(n/3|0)*202+1,358,200,-1,-1,fw+2,fh+2);
   else{g.drawImage(MIX,(who<0?n:who)*180+1,(who<0?6:n)*101+1,178,99,-1,-1,fw+2,fh+2);g.fillStyle='rgba(8,8,10,.5)';g.fillRect(0,0,fw,fh);}
-  if(lit){const e=g.createRadialGradient(fw/2,fh*.46,fh*.34,fw/2,fh*.5,fw*.62);e.addColorStop(0,'rgba(255,40,78,0)');e.addColorStop(1,'rgba(255,40,78,.62)');g.fillStyle=e;g.fillRect(0,0,fw,fh);}
+  if(lit){const e=g.createRadialGradient(fw/2,fh*.46,fh*.34,fw/2,fh*.5,fw*.62);e.addColorStop(0,'rgba(255,40,78,0)');e.addColorStop(1,'rgba(255,40,78,.36)');g.fillStyle=e;g.fillRect(0,0,fw,fh);}
   const f=who<0?[120,60,20]:FACE[who][n];return [f[0]/240*fw,f[1]/135*fh,f[2]/135*fh];
 }
 function face(g,i,S){g.imageSmoothingQuality='high';g.drawImage(FACES,i*120,0,120,120,0,0,S,S);}
@@ -260,7 +266,7 @@ function frame(who,nth,lit){const i=who<0?nth*5:who*7+nth,real=lit?!!own[who]:MI
 }
 
 picks.forEach((b,i)=>{const k=document.createElement('canvas');k.width=k.height=160;const g=k.getContext('2d');g.fillStyle='#1d1d22';g.fillRect(0,0,160,160);person(g,80,70,35,i%3,'#ff8ea0','#d42a4b');b.append(k);b.onclick=()=>pick(i);});
-MIX.onload=()=>{GREY={};size();wake();};
+MIX.onload=async()=>{try{await MIX.decode();}catch{}GREY={};if(small())develop();else size();wake();};MIX.onerror=()=>{if(small())develop();};
 FACES.onload=()=>picks.forEach((b,i)=>face(b.querySelector('canvas').getContext('2d'),i,160));
 const small=()=>W<704;
 const sheet=(w,h)=>{const k=document.createElement('canvas');k.width=Math.max(1,Math.round(w));k.height=Math.max(1,Math.round(h));return k;};
@@ -269,38 +275,53 @@ const on2=(k,f,d=1)=>{const was=c;c=k.getContext('2d');c.setTransform(d,0,0,d,0,
 const LIGHT=on2(sheet(128,128),()=>{const g=c.createRadialGradient(64,64,0,64,64,64);for(let i=0;i<=8;i++)g.addColorStop(i/8,`rgba(255,59,92,${1-i/8})`);c.fillStyle=g;c.fillRect(0,0,128,128);});
 const HUSH=on2(sheet(128,128),()=>{const g=c.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(10,10,12,.93)');g.addColorStop(.55,'rgba(10,10,12,.86)');g.addColorStop(1,'rgba(10,10,12,0)');c.fillStyle=g;c.fillRect(0,0,128,128);});
 const veil=(rgb,stops)=>on2(sheet(2,256),()=>{const g=c.createLinearGradient(0,0,0,256);stops.forEach(([y,a])=>g.addColorStop(y,`rgba(${rgb},${a})`));c.fillStyle=g;c.fillRect(0,0,2,256);});
-const VA=veil('7,7,8',[[0,.96],[.36,.12],[.62,.1],[1,.94]]),VAp=veil('7,7,8',[[0,.96],[.5,.12],[.6,.1],[1,.94]]),VS=veil('10,10,12',[[0,.96],[.3,.1],[.6,.15],[1,.93]]),VSp=veil('10,10,12',[[0,.3],[.3,.1],[.6,.15],[1,.93]]);
+const VA=veil('7,7,8',[[0,.96],[.36,.12],[.62,.1],[1,.94]]),VS=veil('10,10,12',[[0,.96],[.3,.1],[.6,.15],[1,.93]]),VSp=veil('10,10,12',[[0,.3],[.3,.1],[.6,.15],[1,.93]]);
 function glow(x,y,r,a){if(a<=0)return;const was=c.globalAlpha;c.globalAlpha=was*Math.min(1,a);c.drawImage(LIGHT,x-r,y-r,r*2,r*2);c.globalAlpha=was;}
 
-let wallCv=null,wallAt=0,photos=null,strip=null,GRID=null,cover=null;
-function size(){
-  W=innerWidth;H=Math.round(probes[0].getBoundingClientRect().height)||innerHeight;HH=Math.round(probes[1].getBoundingClientRect().height)||innerHeight;HH=Math.max(HH,600);if(W<50||H<50)return;
-  D=low*Math.min(1.5,devicePixelRatio||1);cv.width=W*D;cv.height=H*D;cv.style.width=W+'px';cv.style.height=H+'px';frozen=false;photos=null;strip=null;cover=null;
+let wallCv=null,wallAt=0,photos={},roll=0,strip=null,GRID=null,cover=null;
+function size(keep){
+  cv.style.width=cv.style.height='0';W=document.documentElement.clientWidth;H=Math.round(probes[0].getBoundingClientRect().height)||innerHeight;HH=Math.round(probes[1].getBoundingClientRect().height)||innerHeight;HH=Math.max(HH,600);if(W<50||H<50)return;
+  D=low*Math.min(1.5,devicePixelRatio||1);cv.width=W*D;cv.height=H*D;cv.style.width=W+'px';cv.style.height=H+'px';frozen=false;strip=null;cover=null;
   const gp=small()?34:56;GRID=on2(sheet((W+gp)*D,H*D),()=>{c.strokeStyle='rgba(255,255,255,.03)';c.lineWidth=1;c.beginPath();for(let x=0;x<=W+gp;x+=gp){c.moveTo(x,0);c.lineTo(x,H);}for(let y=0;y<H;y+=gp){c.moveTo(0,y);c.lineTo(W+gp,y);}c.stroke();},D);
-  if(small()){ // phones: the wall is photographed once in grey and once per character, then only faded and moved
-    const w=W*1.14,shoot=(o)=>on2(sheet(w*D,H*D),()=>wall(w/2,H/2,w/2,1,0,o),D);photos={all:shoot(-2),of(n){if(!this[n]){for(const k of Object.keys(this))if(k>=0&&+k!==sel&&!lit[k])delete this[k];this[n]=shoot(n);}return this[n];}};
+  pw.hidden=!small();
+  if(small()){if(!keep){pwall.style.cssText=`width:${W*1.14}px;height:${H}px`;develop();}
   }else wallCv=sheet(W*D,H*D);
   wallAt=0;measure();
+}
+// Phones: the wall is photographed once in grey and once per character. Each photo is a layer of its own, so moving and fading them is free
+async function shoot(n){
+  const id=roll,d=Math.min(1.5,devicePixelRatio||1),w=W*1.14,h=H,k=sheet(w*d,h*d),rows=[];
+  if(n>=0)for(let i=0;i<SIX;i++){vivid(n,i);await breathe();}else for(const [q,i] of WALL){grey(q===sel?(q+5)%10:q,i);await breathe();}
+  if(id!==roll)return;if(n<0)tiles=[];
+  for(let r=-9;r<=9;r++){on2(k,()=>wall(w/2,h/2,w/2,1,0,n,r),d);await breathe();if(id!==roll)return;}
+  return k;
+}
+const light=()=>{for(const n in photos)if(photos[n].style)photos[n].style.opacity=n==='-2'||+n===sel?1:0;};
+async function develop(n=-2){
+  if(n===-2){if(!MIX.complete)return;roll++;photos={};pwall.replaceChildren();}
+  if(photos[n])return;photos[n]={};const id=roll,k=await shoot(n);if(!k||id!==roll)return;
+  const old=Object.keys(photos).filter((o)=>o>=0&&+o!==sel&&+o!==n&&photos[o].style);if(old.length>4){photos[old[0]].remove();delete photos[old[0]];}
+  photos[n]=k;pwall.append(k);getComputedStyle(k).opacity;light();if(n===-2&&own[sel])develop(sel);
 }
 function measure(){if(view!=='home')return;const a=head.getBoundingClientRect(),y=scrollY;box={top:a.top+y,bottom:a.bottom+y,word:word.getBoundingClientRect().top+y,w:words.map((w)=>{const b=w.getBoundingClientRect();return b.left+b.width*.4;})};}
 
 // APPS: the visitor stands inside a round wall of shots
-function wall(cx,cy,half,a,sec,only){
-  const F=Math.max(small()?W*.8:W*.36,250),A=.34,lim=Math.min(1.06,Math.atan(half/F)+A),th=F*A*9/16,pitch=th*1.09,rows=Math.ceil(H/pitch/2)+1,n=small()?8:10;tiles=[];cy-=par.y*22;
+function wall(cx,cy,half,a,sec,only,row){
+  const d=c.getTransform().a,F=Math.max(small()?W*.8:W*.36,250),A=.34,lim=Math.min(1.06,Math.atan(half/F)+A),th=F*A*9/16,pitch=th*1.09,rows=Math.ceil(H/pitch/2)+1,n=small()?22:14;if(row===undefined){tiles=[];cy-=par.y*22;}
   for(let r=-rows;r<=rows;r++){
-    const off=(calm?0:(r%2?1:-1)*sec*.018)+r*.41-par.x*(.05+(r%2?.035:0));
+    if(row!==undefined&&r!==row)continue;const off=(calm?0:(r%2?1:-1)*sec*.018)+r*.41-par.x*(.05+(r%2?.035:0));
     for(let j=Math.floor((-lim-off)/A);j<=Math.ceil((lim-off)/A);j++){
       const t0=j*A+off,t1=t0+A*.955,mid=(t0+t1)/2;if(t1<-lim||t0>lim)continue;
       const i=Math.floor(rnd(r*53+j*7.3+400)*N),[w0,nth,place]=WALL[i],mine=place>=0,w=!mine&&w0===sel?(w0+5)%10:w0,on=!mine||only===-2?0:only>=0?1:Math.max(...lit),zc=1/Math.cos(cl(mid,-1.2,1.2)),y=cy+r*pitch*zc,h=th*zc;if(y+h/2<0||y-h/2>H||(only>=0&&!mine))continue;
       const x0=cx+F*Math.tan(cl(t0,-1.3,1.3)),x1=cx+F*Math.tan(cl(t1,-1.3,1.3)),near=ptr&&view==='home'&&only===undefined?cl(1-Math.hypot((x0+x1)/2+shift.x-ptr.x,y-ptr.y)/(H*.42)):0,shade=cl(mix(.5,1,cl(Math.abs(mid)/.7))+near*.7,0,1.45);
-      const pl=(((j+r*4)%SIX)+SIX)%SIX;tiles.push({mine,x0,x1,y,h});const base=grey(w,nth),over=!on?[]:only>=0?[[vivid(only,pl),1]]:lit.flatMap((v,q)=>v>.03?[[vivid(q,pl),v]]:[]);
+      const pl=(((j+r*4)%SIX)+SIX)%SIX;if(!(only>=0))tiles.push({mine,x0,x1,y,h});const base=grey(w,nth),over=!on?[]:only>=0?[[vivid(only,pl),1]]:lit.flatMap((v,q)=>v>.03?[[vivid(q,pl),v]]:[]);
       for(let k=0;k<n;k++){
         const a0=mix(t0,t1,k/n),a1=mix(t0,t1,(k+1)/n),z0=1/Math.cos(a0),z1=1/Math.cos(a1),z=(z0+z1)/2,X=cx+F*Math.tan(a0),X2=cx+F*Math.tan(a1),hh=th*z,yy=cy+r*pitch*z-hh/2,k2=r*pitch*(z1-z0)/(X2-X);
-        const q=base.k.width/n;c.setTransform(D,D*k2,0,D,0,-D*k2*(X+X2)/2); // each strip leans with the wall
+        const q=base.k.width/n;c.setTransform(d,d*k2,0,d,0,-d*k2*(X+X2)/2); // each strip leans with the wall
         if(on<.97){c.globalAlpha=1;c.drawImage(base.k,k*q,0,q,base.k.height,X,yy,X2-X+.8,hh);}
         for(const [o,v] of over){c.globalAlpha=v>=.97?1:v;c.drawImage(o.k,k*q,0,q,base.k.height,X,yy,X2-X+.8,hh);}
       }
-      c.setTransform(D,0,0,D,0,0);
+      c.setTransform(d,0,0,d,0,0);
       // one shade over the whole shot, so the strips never show
       {const m=r*pitch,q=th/2+2.5,at=(k,d)=>{const t=mix(t0-.004,t1+.008,k/n);c.lineTo(cx+F*Math.tan(t),cy+(m+d)/Math.cos(t));};c.globalAlpha=1-cl(a*mix(shade*mix(.64,.42,on),mix(.75,1,shade),on));c.fillStyle='#070708';c.beginPath();for(let k=0;k<=n;k++)at(k,-q);for(let k=n;k>=0;k--)at(k,q);c.fill();}
       if(on>.3&&a>.5){const m=over.reduce((p,o)=>o[1]>p[1]?o:p)[0],sw=(x1-x0)/fw,sh=h/fh,bw=m.s*2.8*sw,bh=m.s*3.1*sh,bx=x0+m.x*sw-bw/2,by=y-h/2+m.y*sh-bh/2+m.s*.1*sh,l=bw*.26;c.globalAlpha=a*on*.9;c.strokeStyle='#ff3b5c';c.lineWidth=2;c.beginPath();for(const [u,v,p,q] of [[bx,by,1,1],[bx+bw,by,-1,1],[bx,by+bh,1,-1],[bx+bw,by+bh,-1,-1]]){c.moveTo(u+l*p,v);c.lineTo(u,v);c.lineTo(u,v+l*q);}c.stroke();}
@@ -363,7 +384,14 @@ function layers(x0,y0,a,sec){
 
 let wish=0;
 function pick(n){ // the file of that character first, then the change
-  wish=n;swapAt=performance.now();picks.forEach((b,i)=>b.setAttribute('aria-pressed',i===n));fetchCast(n).then(()=>{if(wish!==n)return;sel=n;frozen=false;swapAt=performance.now();if(photos)delete photos[n];if(view==='apps')launch();wake();});
+  wish=n;swapAt=performance.now();picks.forEach((b,i)=>b.setAttribute('aria-pressed',i===n));fetchCast(n).then(async()=>{
+    for(let i=0;i<SIX;i++){vivid(n,i);await breathe();}
+    if(small()){ // at home the change waits until its photo is ready, in the app window it never waits
+      if(view==='home'){await develop(n);if(wish!==n)return;}
+      else if(wish===n)setTimeout(develop,900,n);
+    }
+    if(wish!==n)return;sel=n;frozen=false;swapAt=performance.now();if(small())light();if(view==='apps')launch();wake();
+  });
 }
 function launch(){ // the chosen character's shots leave the wall for the app window
   const src=tilesOf(),count=$('.js-n'),run=launch.run=(launch.run||0)+1;let landed=0;
@@ -395,7 +423,7 @@ const stretch=(k,x,y,w,h,a)=>{c.globalAlpha=a;c.drawImage(k,x,y,w,h);c.globalAlp
 function draw(now){
   raf=0;if(!(W>50))return;const gapMs=now-last,dt=Math.min(50,gapMs||16),sec=now/1000,ph=small();last=now;
   // still too heavy for this device? draw with fewer pixels
-  if(low===1&&!calm&&!frozen&&gapMs<400){slow=slow*.96+gapMs*.04;if(slow>30&&++draw.n>70){low=.67;size();}}
+  if(low===1&&!calm&&!frozen&&gapMs<400){slow=slow*.96+gapMs*.04;if(slow>36&&++draw.n>70){low=.67;size(true);}}
   const kH=HH/H,goal=view!=='home'?sGoal:over==='a'?(ph?.56*kH:.62):over==='s'?(ph?.46*kH:.38):ph?.52*kH:.5;
   if(intro){ // the playhead crosses the screen once and writes the headline
     if(intro===1)intro=now;const e=now-intro-150,t=cl(e/950),u=cl((e-950)/800),end=u>=1;s=ph?kH*(.33+.34*ease(t)-.15*ease(u)):.33+.29*ease(t)-.12*ease(u);words.forEach((w,i)=>{if(t>(i+1)/8)w.classList.add('on');});if(end)intro=0;
@@ -416,14 +444,14 @@ function draw(now){
 draw.n=0;
 
 function scene(now,sec,dt,ph){
-  c.setTransform(D,0,0,D,0,0);c.globalAlpha=1;c.fillStyle='#070708';c.fillRect(0,0,W,H);
+  c.setTransform(D,0,0,D,0,0);c.globalAlpha=1;if(ph)c.clearRect(0,0,W,H);else{c.fillStyle='#070708';c.fillRect(0,0,W,H);}
   const sp=ph?H*s:W*s;
   if(view==='home'&&Math.abs(sp-(scene.sp??-9))>.2){home.style.setProperty('--s',sp.toFixed(1)+'px');scene.sp=sp;}
   // Apps side
   if(s>.002){c.save();c.beginPath();ph?c.rect(0,0,W,sp):c.rect(0,0,sp,H);c.clip();const a=mix(.17,1,ga);
-    if(ph){shift={x:-W*.07+(calm?0:Math.sin(sec*.16)*W*.06),y:sp*.5-H/2};const put=(k,o)=>{if(o>.01)stretch(k,shift.x,shift.y,W*1.14,H,a*o);};put(photos.all,1);for(let i=0;i<CAST;i++)if(lit[i]>.01)put(photos.of(i),lit[i]);}
-    else{shift={x:(sp-W)/2,y:0};if(now-wallAt>(view==='home'?24:60)||!wallAt){wallAt=now;on2(wallCv,()=>{c.fillStyle='#070708';c.fillRect(0,0,W,H);wall(W/2,H*.5,W/2,1,sec);},D);}stretch(wallCv,shift.x,0,W,H,a);}
-    if(ga>0)stretch(ph?VAp:VA,0,0,W,ph?sp:H,ga);c.restore();}
+    if(ph)shift={x:-W*.07+(calm?0:Math.sin(sec*.16)*W*.06),y:sp*.5-H/2};
+    else{shift={x:(sp-W)/2,y:0};if(now-wallAt>(view!=='home'?60:slow>22?24:11)||!wallAt){wallAt=now;on2(wallCv,()=>{c.fillStyle='#070708';c.fillRect(0,0,W,H);wall(W/2,H*.5,W/2,1,sec);},D);}stretch(wallCv,shift.x,0,W,H,a);}
+    if(ga>0&&!ph)stretch(VA,0,0,W,H,ga);c.restore();if(ph){pwall.style.transform=`translate3d(${shift.x.toFixed(2)}px,${shift.y.toFixed(2)}px,0)`;pwall.style.opacity=a;pveil.style.transform=`scaleY(${sp/pw.clientHeight})`;pveil.style.opacity=ga;}}
   // Scripts side
   if(s<.998){const x0=ph?0:sp,y0=ph?sp:0;c.save();c.beginPath();c.rect(x0,y0,W-x0,H-y0);c.clip();c.fillStyle='#0a0a0c';c.fillRect(x0,y0,W-x0,H-y0);ph?slide(sp,mix(.22,1,ga),sec):layers(sp,0,mix(.22,1,ga),sec);
     if(ph&&ga===1&&Math.abs(vel)<.0005){ // phones, line at rest: every still shade in one picture
@@ -452,7 +480,7 @@ function wake(){if(!raf)raf=requestAnimationFrame(draw);}
 new IntersectionObserver((e)=>{toyOn=e[e.length-1].isIntersecting;if(toyOn){fitToy();wake();}}).observe(toy);
 
 // a phone's address bar sliding away is not a new size
-addEventListener('resize',()=>{const h=Math.round(probes[0].getBoundingClientRect().height);if(innerWidth===W&&h===H)return;size();fitToy();wake();});
+addEventListener('resize',()=>{const h=Math.round(probes[0].getBoundingClientRect().height);if(document.documentElement.clientWidth===W&&h===H)return;size();fitToy();wake();});
 if(calm)addEventListener('scroll',wake,{passive:true});
 document.addEventListener('visibilitychange',wake);
 addEventListener('hashchange',()=>show(location.hash.slice(1)));

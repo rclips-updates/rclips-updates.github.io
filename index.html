@@ -40,9 +40,18 @@ h1, h2, .door b { letter-spacing: -.045em; line-height: .98; }
 :focus-visible { outline: 2px solid #ff8ea0; outline-offset: 3px; border-radius: 10px; }
 .cv, .pw { position: fixed; left: 0; top: 0; display: block; pointer-events: none; }
 body[data-view="home"] :is(.cv, .pw) { position: absolute; }
-.pw { right: 0; height: 100lvh; overflow: hidden; }
+.pw { right: 0; height: 100lvh; overflow: hidden; isolation: isolate; }
 .pw div { position: absolute; left: 0; top: 0; will-change: transform; }
-.pw canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .55s linear; }
+/* the slow drift of the photos runs on the graphics card, so work in the script can never make it stutter */
+.pw .sway { width: 100%; height: 100%; transform: translate3d(-7vw, 0, 0); }
+@media (prefers-reduced-motion: no-preference) { .pw .sway { animation: sway 19.6s cubic-bezier(.37, 0, .63, 1) infinite alternate; } }
+body:not([data-view="home"]) .sway { animation-play-state: paused; }
+@keyframes sway { from { transform: translate3d(-1vw, 0, 0); } to { transform: translate3d(-13vw, 0, 0); } }
+.pw canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 1; opacity: 0; visibility: hidden; transition: opacity 0s .9s, visibility 0s .9s; }
+/* the new photo fades in over the old one, which stays whole underneath until it is covered, so the wall never dims */
+.pw canvas.on { z-index: 2; opacity: 1; visibility: visible; transition: opacity .9s cubic-bezier(.45, 0, .55, 1); }
+.pw canvas.base { z-index: 0; }
+.pw i { z-index: 3; }
 .pw i { position: absolute; inset: 0; transform-origin: 0 0; background: linear-gradient(rgba(7, 7, 8, .96), rgba(7, 7, 8, .12) 50%, rgba(7, 7, 8, .1) 60%, rgba(7, 7, 8, .94)); will-change: transform; }
 .probe { position: absolute; visibility: hidden; width: 0; pointer-events: none; }
 
@@ -149,10 +158,16 @@ body[data-view="home"] :is(.cv, .pw) { position: absolute; }
 }
 @media (max-width: 24rem) { .tabs a { padding: 0 14px; } .nav { padding-left: 12px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* Going between the home page and the Rclips page is one soft fade, with the bar on top staying in place. Older browsers just open the page */
+@view-transition { navigation: auto; }
+.nav { view-transition-name: nav; }
+::view-transition-group(*) { animation-duration: .42s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .42s; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
 </style>
 </head>
 <body data-view="home">
-<div class="pw" aria-hidden="true" hidden><div></div><i></i></div><canvas class="cv" aria-hidden="true"></canvas><i class="probe" style="height:100lvh"></i><i class="probe" style="height:100svh"></i>
+<div class="pw" aria-hidden="true" hidden><div><div class="sway"></div></div><i></i></div><canvas class="cv" aria-hidden="true"></canvas><i class="probe" style="height:100lvh"></i><i class="probe" style="height:100svh"></i>
 <header class="nav">
   <a class="mark" href="#home" aria-label="R Editing, home" translate="no"><b aria-hidden="true">R</b>R Editing</a>
   <nav class="tabs" aria-label="Main" translate="no"><a href="#apps">Apps</a><a href="#scripts">Scripts</a></nav>
@@ -208,13 +223,13 @@ body[data-view="home"] :is(.cv, .pw) { position: absolute; }
 <script>
 {
 const $=(s)=>document.querySelector(s),$$=(s)=>[...document.querySelectorAll(s)];
-const cv=$('.cv'),screen2d=cv.getContext('2d'),pw=$('.pw'),pwall=$('.pw div'),pveil=$('.pw i'),toyCv=$('.toy canvas'),toy2d=toyCv.getContext('2d'),probes=$$('.probe'),home=$('.home'),head=$('.home h1'),words=$$('.w'),cut=$('.cut'),word=$('.door--s b'),win=$('.js-win'),lab=$('.js-lab'),toy=$('.toy'),slots=$$('.slots i'),picks=$$('.cast button'),sets=$$('.sets button');
+const cv=$('.cv'),screen2d=cv.getContext('2d'),pw=$('.pw'),pwall=$('.pw div'),sway=$('.sway'),pveil=$('.pw i'),toyCv=$('.toy canvas'),toy2d=toyCv.getContext('2d'),probes=$$('.probe'),home=$('.home'),head=$('.home h1'),words=$$('.w'),cut=$('.cut'),word=$('.door--s b'),win=$('.js-win'),lab=$('.js-lab'),toy=$('.toy'),slots=$$('.slots i'),picks=$$('.cast button'),sets=$$('.sets button');
 // The wall: twelve places belong to the chosen character, six are scenery and the rest are the others in grey. [who, shot, place]
 const WALL=Array.from({length:40},(_,i)=>i%10===3||i%10===6||i%10===9?[(i*3+1)%10,i%6,(i/10|0)*3+(i%10/3|0)-1]:i%7===0?[-1,(i/7|0)%8,-1]:[(i*7+2)%10,(i*5+1)%6,-1]),N=WALL.length,RED='#ff3b5c',fw=240,fh=135;
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,ease=(t)=>t*t*(3-2*t),rnd=(n)=>{const x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x);};
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,VIEWS=['apps','scripts'];
 let c=screen2d; // whatever is being drawn on right now
-let W=0,H=0,D=1,low=1,HH=0,view='home',s=1,sGoal=.5,sel=0,lit=[1,0,0,0,0,0,0,0,0,0],tiles=[],ptr=null,dotY=0,last=0,swapAt=0,over=null,raf=0,curve=[.6,0,.2,1],want=[.6,0,.2,1],grab=-1,first=true,ga=1,frozen=false,toyOn=false,box=null,shift={x:0,y:0},slow=0,par={x:0,y:0},drag=null,intro=0,was=0,vel=0,flash=0;
+let W=0,H=0,D=1,low=1,HH=0,view='home',s=1,sGoal=.5,sel=0,lit=[1,0,0,0,0,0,0,0,0,0],fade={sel:0,at:0,from:1},tiles=[],ptr=null,dotY=0,last=0,swapAt=0,over=null,raf=0,curve=[.6,0,.2,1],want=[.6,0,.2,1],grab=-1,first=true,ga=1,frozen=false,toyOn=false,box=null,shift={x:0,y:0},slow=0,par={x:0,y:0},drag=null,intro=0,was=0,vel=0,flash=0;
 
 // One character as flat shapes, lit from the left. 0: long swept hair, 1: flat top and high collar, 2: ponytail
 function person(g,x,y,s,who,hi,lo){
@@ -296,12 +311,13 @@ async function shoot(n){
   for(let r=-9;r<=9;r++){on2(k,()=>wall(w/2,h/2,w/2,1,0,n,r),d);await breathe();if(id!==roll)return;}
   return k;
 }
-const light=()=>{for(const n in photos)if(photos[n].style)photos[n].style.opacity=n==='-2'||+n===sel?1:0;};
+// the wall keeps the last character until the photo of the next one is ready
+const light=()=>{const ok=photos[sel]?.style;for(const n in photos)if(photos[n].style)if(n==='-2')photos[n].classList.add('on');else if(ok)photos[n].classList.toggle('on',+n===sel);};
 async function develop(n=-2){
-  if(n===-2){if(!MIX.complete)return;roll++;photos={};pwall.replaceChildren();}
-  if(photos[n])return;photos[n]={};const id=roll,k=await shoot(n);if(!k||id!==roll)return;
-  const old=Object.keys(photos).filter((o)=>o>=0&&+o!==sel&&+o!==n&&photos[o].style);if(old.length>4){photos[old[0]].remove();delete photos[old[0]];}
-  photos[n]=k;pwall.append(k);getComputedStyle(k).opacity;light();if(n===-2&&own[sel])develop(sel);
+  if(n===-2){if(!MIX.complete)return;roll++;photos={};sway.replaceChildren();}
+  if(photos[n])return photos[n].wait;let done;photos[n]={wait:new Promise((ok)=>done=ok)};const id=roll,k=await shoot(n);done();if(!k||id!==roll)return;
+  const old=Object.keys(photos).filter((o)=>o>=0&&+o!==sel&&+o!==n&&photos[o].style);if(old.length>CAST){photos[old[0]].remove();delete photos[old[0]];}
+  photos[n]=k;if(n<0)k.className='base';sway.append(k);getComputedStyle(k).opacity;light();if(n===-2&&own[sel])develop(sel);
 }
 function measure(){if(view!=='home')return;const a=head.getBoundingClientRect(),y=scrollY;box={top:a.top+y,bottom:a.bottom+y,word:word.getBoundingClientRect().top+y,w:words.map((w)=>{const b=w.getBoundingClientRect();return b.left+b.width*.4;})};}
 
@@ -314,7 +330,7 @@ function wall(cx,cy,half,a,sec,only,row){
       const t0=j*A+off,t1=t0+A*.955,mid=(t0+t1)/2;if(t1<-lim||t0>lim)continue;
       const i=Math.floor(rnd(r*53+j*7.3+400)*N),[w0,nth,place]=WALL[i],mine=place>=0,w=!mine&&w0===sel?(w0+5)%10:w0,on=!mine||only===-2?0:only>=0?1:Math.max(...lit),zc=1/Math.cos(cl(mid,-1.2,1.2)),y=cy+r*pitch*zc,h=th*zc;if(y+h/2<0||y-h/2>H||(only>=0&&!mine))continue;
       const x0=cx+F*Math.tan(cl(t0,-1.3,1.3)),x1=cx+F*Math.tan(cl(t1,-1.3,1.3)),near=ptr&&view==='home'&&only===undefined?cl(1-Math.hypot((x0+x1)/2+shift.x-ptr.x,y-ptr.y)/(H*.42)):0,shade=cl(mix(.5,1,cl(Math.abs(mid)/.7))+near*.7,0,1.45);
-      const pl=(((j+r*4)%SIX)+SIX)%SIX;if(!(only>=0))tiles.push({mine,x0,x1,y,h});const base=grey(w,nth),over=!on?[]:only>=0?[[vivid(only,pl),1]]:lit.flatMap((v,q)=>v>.03?[[vivid(q,pl),v]]:[]);
+      const pl=(((j+r*4)%SIX)+SIX)%SIX;if(!(only>=0))tiles.push({mine,x0,x1,y,h});const base=grey(w,nth),over=!on?[]:only>=0?[[vivid(only,pl),1]]:[...lit.keys()].filter((q)=>q!==sel).concat(sel).flatMap((q)=>lit[q]>.03?[[vivid(q,pl),lit[q]]]:[]);
       for(let k=0;k<n;k++){
         const a0=mix(t0,t1,k/n),a1=mix(t0,t1,(k+1)/n),z0=1/Math.cos(a0),z1=1/Math.cos(a1),z=(z0+z1)/2,X=cx+F*Math.tan(a0),X2=cx+F*Math.tan(a1),hh=th*z,yy=cy+r*pitch*z-hh/2,k2=r*pitch*(z1-z0)/(X2-X);
         const q=base.k.width/n;c.setTransform(d,d*k2,0,d,0,-d*k2*(X+X2)/2); // each strip leans with the wall
@@ -324,7 +340,7 @@ function wall(cx,cy,half,a,sec,only,row){
       c.setTransform(d,0,0,d,0,0);
       // one shade over the whole shot, so the strips never show
       {const m=r*pitch,q=th/2+2.5,at=(k,d)=>{const t=mix(t0-.004,t1+.008,k/n);c.lineTo(cx+F*Math.tan(t),cy+(m+d)/Math.cos(t));};c.globalAlpha=1-cl(a*mix(shade*mix(.64,.42,on),mix(.75,1,shade),on));c.fillStyle='#070708';c.beginPath();for(let k=0;k<=n;k++)at(k,-q);for(let k=n;k>=0;k--)at(k,q);c.fill();}
-      if(on>.3&&a>.5){const m=over.reduce((p,o)=>o[1]>p[1]?o:p)[0],sw=(x1-x0)/fw,sh=h/fh,bw=m.s*2.8*sw,bh=m.s*3.1*sh,bx=x0+m.x*sw-bw/2,by=y-h/2+m.y*sh-bh/2+m.s*.1*sh,l=bw*.26;c.globalAlpha=a*on*.9;c.strokeStyle='#ff3b5c';c.lineWidth=2;c.beginPath();for(const [u,v,p,q] of [[bx,by,1,1],[bx+bw,by,-1,1],[bx,by+bh,1,-1],[bx+bw,by+bh,-1,-1]]){c.moveTo(u+l*p,v);c.lineTo(u,v);c.lineTo(u,v+l*q);}c.stroke();}
+      if(on>.3&&a>.5){const m=over.reduce((p,o)=>o[1]>=.5?o:p)[0],sw=(x1-x0)/fw,sh=h/fh,bw=m.s*2.8*sw,bh=m.s*3.1*sh,bx=x0+m.x*sw-bw/2,by=y-h/2+m.y*sh-bh/2+m.s*.1*sh,l=bw*.26;c.globalAlpha=a*on*.9;c.strokeStyle='#ff3b5c';c.lineWidth=2;c.beginPath();for(const [u,v,p,q] of [[bx,by,1,1],[bx+bw,by,-1,1],[bx,by+bh,1,-1],[bx+bw,by+bh,-1,-1]]){c.moveTo(u+l*p,v);c.lineTo(u,v);c.lineTo(u,v+l*q);}c.stroke();}
     }
   }
   c.globalAlpha=1;
@@ -383,6 +399,8 @@ function layers(x0,y0,a,sec){
 }
 
 let wish=0;
+// at home a new character comes every two seconds, so the next one is made ready while this one shows
+const ahead=(n)=>fetchCast(n).then(async()=>{for(let i=0;i<SIX;i++){vivid(n,i);await breathe();}if(small())develop(n);});
 function pick(n){ // the file of that character first, then the change
   wish=n;swapAt=performance.now();picks.forEach((b,i)=>b.setAttribute('aria-pressed',i===n));fetchCast(n).then(async()=>{
     for(let i=0;i<SIX;i++){vivid(n,i);await breathe();}
@@ -390,25 +408,30 @@ function pick(n){ // the file of that character first, then the change
       if(view==='home'){await develop(n);if(wish!==n)return;}
       else if(wish===n)setTimeout(develop,900,n);
     }
-    if(wish!==n)return;sel=n;frozen=false;swapAt=performance.now();if(small())light();if(view==='apps')launch();wake();
+    if(wish!==n)return;sel=n;frozen=false;swapAt=performance.now();if(small())light();if(view==='apps')launch(true);else if(view==='home'&&!calm)ahead((n+1)%CAST);wake();
   });
 }
-function launch(){ // the chosen character's shots leave the wall for the app window
-  const src=tilesOf(),count=$('.js-n'),run=launch.run=(launch.run||0)+1;let landed=0;
+function launch(swap){ // the chosen character's shots leave the wall for the app window
+  const src=tilesOf(),count=$('.js-n'),run=launch.run=(launch.run||0)+1;swap=swap&&!calm&&slots.every((b)=>b.firstElementChild);let landed=swap?slots.length:0;
   const tell=()=>{if(run===launch.run)count.textContent=landed+(landed===1?' clip':' clips');};
   const rects=slots.map((b)=>b.getBoundingClientRect());
   slots.forEach((slot,n)=>{
-    [...slot.children].forEach((o)=>calm?o.remove():o.animate([{opacity:1},{opacity:0}],{duration:220,fill:'forwards'}).finished.then(()=>o.remove(),()=>o.remove()));
+    if(!swap)[...slot.children].forEach((o)=>calm?o.remove():o.animate([{opacity:1},{opacity:0}],{duration:220,fill:'forwards'}).finished.then(()=>o.remove(),()=>o.remove()));
     const e=document.createElement('span'),k=sheet(small()?240:384,small()?135:216);e.className='clip';e.style.cssText=`--d:${(5+rnd(n)*4).toFixed(1)}s;--o:-${(rnd(n+1)*6).toFixed(1)}s`;
     k.getContext('2d').drawImage(vivid(sel,n).k,0,0,k.width,k.height);e.append(k,document.createElement('b'));slot.append(e);
+    // another character: each new shot fades in over the old one, one after the other
+    if(swap){e.animate([{opacity:0},{opacity:1}],{duration:520,delay:n*70,easing:'cubic-bezier(.45,0,.55,1)',fill:'backwards'}).finished.then(()=>{while(e.previousSibling)e.previousSibling.remove();},()=>{});return;}
     const b=rects[n];if(calm||!b.width){landed++;return;}
     const t=src.length?src[Math.floor(n*src.length/slots.length)]:null,dx=(t?(t.x0+t.x1)/2:W/2)-b.left-b.width/2,dy=(t?t.y:H/2)-b.top-b.height/2,z=t?Math.min(t.x1-t.x0,300)/b.width:1,turn=n%2?8:-8;
     e.animate([{transform:`translate(${dx}px,${dy}px) scale(${z})`,opacity:0},{opacity:1,offset:.12},{transform:`translate(${dx*.3}px,${dy*.3-H*.06}px) scale(${mix(1,z,.35)}) rotate(${turn}deg)`,offset:.42},{transform:'none',opacity:1}],{duration:820,delay:n*42+120,easing:'cubic-bezier(.3,.6,.25,1)',fill:'backwards'}).finished.then(()=>{landed++;tell();},()=>{});
   });
   tell();
 }
-function tilesOf(){return tiles.filter((t)=>t.mine).map((t)=>({...t,x0:t.x0+shift.x,x1:t.x1+shift.x,y:t.y+shift.y})).filter((t)=>t.x1>0&&t.x0<W&&t.y>0&&t.y<H);}
+function tilesOf(){if(small())shift.x=new DOMMatrix(getComputedStyle(sway).transform).m41;return tiles.filter((t)=>t.mine).map((t)=>({...t,x0:t.x0+shift.x,x1:t.x1+shift.x,y:t.y+shift.y})).filter((t)=>t.x1>0&&t.x0<W&&t.y>0&&t.y<H);}
+// the Rclips page is fetched as soon as it is likely to be opened, so it opens from the browser's own cache
+let got=false;const ready=()=>{if(got||navigator.connection?.saveData)return;got=true;setTimeout(()=>fetch('/rclips/',{priority:'low'}).catch(()=>{got=false;}),900);};
 function show(v){
+  if(v==='apps')ready();
   view=VIEWS.includes(v)?v:'home';sGoal=view==='apps'?1:view==='scripts'?0:.5;
   if(view==='apps'){document.body.dataset.view=view;if(!tiles.length&&!small())on2(wallCv,()=>wall(W/2,H*.5,W/2,1,0),D);launch();}
   else document.body.dataset.view=view;
@@ -431,9 +454,9 @@ function draw(now){
   else{s=calm?goal:s+(goal-s)*(1-Math.exp(-dt/(view==='home'?210:170)));if(Math.abs(goal-s)<.0004)s=goal;}
   vel+=((s-was)/dt*16-vel)*.5;was=s;flash*=Math.exp(-dt/220);
   const far=ptr&&view==='home'&&!calm&&!ph,px=far?ptr.x/W*2-1:0,py=far?ptr.y/H*2-1:0;par.x+=(px-par.x)*(1-Math.exp(-dt/260));par.y+=(py-par.y)*(1-Math.exp(-dt/260));
-  ga+=((view==='home'?1:0)-ga)*(calm?1:1-Math.exp(-dt/200));if(view!=='home'&&ga<.006)ga=0;
-  if(view==='home'&&!calm&&now-swapAt>4200)pick((sel+1)%4);
-  for(let i=0;i<CAST;i++){const t=+(i===sel);lit[i]+=(t-lit[i])*(calm?1:1-Math.exp(-dt/160));if(Math.abs(t-lit[i])<.01)lit[i]=t;}
+  ga+=((view==='home'?1:0)-ga)*(calm?1:1-Math.exp(-dt/200));if(view!=='home'&&ga<.006){ga=0;roamer.a=0;}
+  if(view==='home'&&!calm&&now-swapAt>1950)pick((sel+1)%CAST);
+  if(sel!==fade.sel)fade={sel,at:now,from:lit[sel]};if(lit[sel]<1||fade.at){const v=calm?1:mix(fade.from,1,ease(cl((now-fade.at)/(view==='home'?900:450))));lit[sel]=v;if(v===1){lit=lit.map((_,i)=>+(i===sel));fade.at=0;}}
   for(let i=0;i<4;i++)curve[i]+=(want[i]-curve[i])*(calm?1:1-Math.exp(-dt/(grab<0?110:20)));
   if(!frozen)scene(now,sec,dt,ph);
   // inside a room the backdrop stops once it has settled, so scrolling costs nothing
@@ -443,15 +466,27 @@ function draw(now){
 }
 draw.n=0;
 
+// The same red dot as on the Rclips page: it floats around by itself, leaves a trail and lights small points near it. It goes to the mouse, and on phones it steps back while the finger light is on
+const roamer={x:0,y:0,a:0,trail:[]};
+function roam(sec,dt,ph){
+  const o=roamer,top=Math.min(H,HH),tx=ptr&&!drag?ptr.x:W/2+Math.sin(sec*.55)*W*.38,ty=ptr&&!drag?ptr.y+scrollY:top*.5+Math.sin(sec*.9)*top*.3,k=1-Math.exp(-dt/110);
+  if(!o.a){o.x=tx;o.y=ty;o.trail=[];}
+  o.a+=(1-o.a)*(1-Math.exp(-dt/400));o.x+=(tx-o.x)*k;o.y+=(ty-o.y)*k;o.trail.unshift([o.x,o.y]);o.trail.length=Math.min(o.trail.length,20);
+  const A=o.a*ga*(1-(window.finger?window.finger.a:0));if(A<.02)return;
+  const gap=ph?26:34,R=ph?150:210,lo=(v)=>gap/2+Math.ceil((v-R-gap/2)/gap)*gap;
+  for(let y=lo(o.y);y<o.y+R;y+=gap)for(let x=lo(o.x);x<o.x+R;x+=gap){const n=1-Math.hypot(x-o.x,y-o.y)/R;if(n<=0)continue;c.globalAlpha=A*n*.85;c.fillStyle='#ff6f8c';const z=1+n*1.9;c.fillRect(x-z/2,y-z/2,z,z);}
+  c.lineCap='round';c.strokeStyle='#ff6e87';for(let i=1;i<o.trail.length;i++){c.globalAlpha=A*.55*(1-i/20);c.lineWidth=6*(1-i/20);c.beginPath();c.moveTo(...o.trail[i-1]);c.lineTo(...o.trail[i]);c.stroke();}c.lineCap='butt';
+  c.globalAlpha=A;glow(o.x,o.y,ph?150:230,.22);glow(o.x,o.y,34,.9);c.fillStyle='#fff';c.beginPath();c.arc(o.x,o.y,5.5,0,7);c.fill();c.globalAlpha=1;
+}
 function scene(now,sec,dt,ph){
   c.setTransform(D,0,0,D,0,0);c.globalAlpha=1;if(ph)c.clearRect(0,0,W,H);else{c.fillStyle='#070708';c.fillRect(0,0,W,H);}
   const sp=ph?H*s:W*s;
   if(view==='home'&&Math.abs(sp-(scene.sp??-9))>.2){home.style.setProperty('--s',sp.toFixed(1)+'px');scene.sp=sp;}
   // Apps side
   if(s>.002){c.save();c.beginPath();ph?c.rect(0,0,W,sp):c.rect(0,0,sp,H);c.clip();const a=mix(.17,1,ga);
-    if(ph)shift={x:-W*.07+(calm?0:Math.sin(sec*.16)*W*.06),y:sp*.5-H/2};
+    if(ph)shift={x:0,y:sp*.5-H/2};
     else{shift={x:(sp-W)/2,y:0};if(now-wallAt>(view!=='home'?60:slow>22?24:11)||!wallAt){wallAt=now;on2(wallCv,()=>{c.fillStyle='#070708';c.fillRect(0,0,W,H);wall(W/2,H*.5,W/2,1,sec);},D);}stretch(wallCv,shift.x,0,W,H,a);}
-    if(ga>0&&!ph)stretch(VA,0,0,W,H,ga);c.restore();if(ph){pwall.style.transform=`translate3d(${shift.x.toFixed(2)}px,${shift.y.toFixed(2)}px,0)`;pwall.style.opacity=a;pveil.style.transform=`scaleY(${sp/pw.clientHeight})`;pveil.style.opacity=ga;}}
+    if(ga>0&&!ph)stretch(VA,0,0,W,H,ga);c.restore();if(ph){pwall.style.transform=`translate3d(0,${shift.y.toFixed(2)}px,0)`;pwall.style.opacity=a;pveil.style.transform=`scaleY(${sp/pw.clientHeight})`;pveil.style.opacity=ga;}}
   // Scripts side
   if(s<.998){const x0=ph?0:sp,y0=ph?sp:0;c.save();c.beginPath();c.rect(x0,y0,W-x0,H-y0);c.clip();c.fillStyle='#0a0a0c';c.fillRect(x0,y0,W-x0,H-y0);ph?slide(sp,mix(.22,1,ga),sec):layers(sp,0,mix(.22,1,ga),sec);
     if(ph&&ga===1&&Math.abs(vel)<.0005){ // phones, line at rest: every still shade in one picture
@@ -474,6 +509,7 @@ function scene(now,sec,dt,ph){
     c.fillStyle='#fff';c.beginPath();c.arc(q[0],q[1],drag?10:7,0,7);c.fill();
     if(!ph){const m=Math.floor(s*42*60+sec%60),tc=[0,Math.floor(m/60),m%60].map((v)=>String(v).padStart(2,'0')).join(':'),y=H-34;c.fillStyle=RED;c.beginPath();c.roundRect(sp-39,y-14,78,27,8);c.fill();c.fillStyle='#fff';c.font='700 13px "Schibsted Grotesk","Segoe UI",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(tc,sp,y);}
     c.globalAlpha=1;}
+  if(!calm&&!intro&&ga>.02)roam(sec,dt,ph);
   if(flash>.02&&!calm){c.globalAlpha=flash*.16;c.fillStyle=RED;c.fillRect(0,0,W,H);c.globalAlpha=1;}
 }
 function wake(){if(!raf)raf=requestAnimationFrame(draw);}

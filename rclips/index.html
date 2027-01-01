@@ -326,8 +326,9 @@ kbd { display: inline-grid; place-items: center; min-width: 26px; height: 26px; 
 .close h2 { font-size: clamp(2.5rem, 6vw, 5.25rem); font-weight: 900; letter-spacing: -0.045em; }
 .close h2 span { color: var(--red); }
 .close p { margin-top: 20px; font-size: 1.125rem; color: #b4b4ba; }
-.close .btn { margin-top: 34px; }
-.mast { margin-top: clamp(56px, 7vw, 90px); font-size: 19vw; line-height: .8; font-weight: 900; letter-spacing: -0.06em; white-space: nowrap; color: transparent; background: linear-gradient(180deg, rgba(255, 59, 92, .5), rgba(255, 59, 92, 0) 82%); -webkit-background-clip: text; background-clip: text; user-select: none; }
+.close .btn { margin-top: 34px; max-width: calc(100% - 32px); }
+@media (max-width: 22.5rem) { .close .btn { padding-inline: 12px; font-size: .9375rem; gap: 8px; } }
+.close .mast { margin-top: clamp(56px, 7vw, 90px); font-size: 19vw; line-height: .8; font-weight: 900; letter-spacing: -0.06em; white-space: nowrap; color: transparent; background: linear-gradient(180deg, rgba(255, 59, 92, .5), rgba(255, 59, 92, 0) 82%); -webkit-background-clip: text; background-clip: text; user-select: none; }
 
 .legal { display: none; padding-block: 96px; border-top: 1px solid var(--line); }
 .legal:target { display: block; }
@@ -760,7 +761,7 @@ kbd { display: inline-grid; place-items: center; min-width: 26px; height: 26px; 
       <a href="https://www.tiktok.com/@itsredediting" target="_blank" rel="noopener">TikTok</a>
       <a href="https://t.me/reditingapp" target="_blank" rel="noopener">Telegram</a>
     </nav>
-    <p>Help: <a class="js-contact" href="mailto:support@rediting.com">support@rediting.com</a> · &copy; 2026 R Editing</p>
+    <p>Help: <a class="js-contact" href="mailto:support@rediting.com">support@rediting.com</a> · &copy; 2027 R Editing</p>
   </div>
 </footer>
 
